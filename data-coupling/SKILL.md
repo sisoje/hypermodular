@@ -888,8 +888,12 @@ test. Data is the abstraction.
   opens a screen of another feature by calling the navigation
   contract with a route and data, `navService.showDetail(bookId)`. It
   does not construct that screen, and it does not know which node
-  answers. The contract's closures write navigation state the root
-  owns, and which node answers a route is composed up the tree. A
+  answers. The navigation contract is a set of closures, like any
+  other contract. What a closure does is defined in the levels above
+  the node that calls it, where the navigation state it writes lives.
+  In general that state is a navigation path, owned above and bound
+  to the `NavigationStack`, and the closure appends a route to it.
+  The node's log holds the call and nothing of what follows it. A
   node's own sheet or stack is its own state, lifted only when
   another node must drive it. A system event a node subscribes to, a
   notification tap, a deep link, does not by itself make navigation

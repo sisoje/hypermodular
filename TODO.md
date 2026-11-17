@@ -3190,6 +3190,18 @@
     call too, which reading every scenario for every view did not.
     The fixtures plant that case and a view no scenario names, beside
     a pair that is set and raises nothing.
+  - **F115, navigation is a set of closures.** 2026-11-17. A cold
+    read of `comprehension-prompt-5.md` called the navigation contract
+    from both places, as the skill asks, and then listed as a gap that
+    the skill does not say which node answers a route. The owner:
+    "navigation should just be set of closures... and what the closure
+    is doing is defined in levels above!? whats so unclear?". So it
+    is a contract like any other. The node calls a closure, its log
+    holds that call, and what the closure does is defined above it.
+    The sentence that said which node answers a route "is composed up
+    the tree" is replaced by that. And on the state behind it: "in
+    general we use navigation path and so on". The state is a
+    navigation path owned above, and the closure appends a route.
   - **The test array**, ruled: the whole log, one equality, so an
     unnamed call fails; where the requirement names no order the test
     sorts those entries into one fixed order before comparing (F31);
