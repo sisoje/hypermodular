@@ -1,14 +1,13 @@
 import SwiftUI
-import SwiftData
 
-// A scenario that asks the query service itself. Nothing is reported.
+// A scenario of the list. The store's delete logs, and the query the
+// list asks is set to a fixed result.
 struct BookListScenario: View {
-    @Environment(\.bookQueries) private var bookQueries: BookQueries
+    @TestAction private var delete: (Book) -> Void = { _ in }
 
     var body: some View {
-        QueryView(bookQueries.sorted(false)) { $books in
-            Text("\(books.count)")
-        }
-        .modelContainer(for: Book.self, inMemory: true)
+        BookList()
+            .environment(\.bookStore, BookStore(delete: delete))
+            .environment(\.bookQueries.sorted) { _ in .result([Book(title: "Dune")]) }
     }
 }

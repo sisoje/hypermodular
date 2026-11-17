@@ -3166,6 +3166,30 @@
     `App`, which has no scenario. And a fixed result ignores the
     values a query is asked with, so no test shows that a node asks
     with the right ones.
+  - **F114, a call no scenario sets is reported.** 2026-11-17. The
+    owner, on what left with the maps: "what is lost do you think we
+    need to put somewhere". The answer given was one thing, the check
+    that every call a node makes is in some log, as one more check of
+    `habits.py`, and he said "ok do your best". A contract's default
+    is a no-op, so a call for which no scenario sets a value is made
+    in the app and no log holds it, and comparing the whole log
+    cannot show it. The script now reports it from the Swift alone.
+    For each closure of a contract that a view calls, it looks in the
+    scenarios that name the view for the member, as an argument of
+    the contract's initializer or as a key path. A view no scenario
+    names is read against every scenario. A contract is a key
+    declared with `@Entry`, so the layer is among the folders read. A
+    query asked from the query service is a read and is not reported,
+    and neither is a call in the file of the `App` or of a
+    `ViewModifier`, the root's wiring. It is a warning. Measured on
+    the output of 21 earlier runs, five garden apps and sixteen
+    address apps, with 62 such calls in all: nothing reported. On a
+    copy of a garden app with one logger taken out of a node's
+    scenario it reports that call. On a copy where a node calls a
+    closure that only another node's scenario sets it reports that
+    call too, which reading every scenario for every view did not.
+    The fixtures plant that case and a view no scenario names, beside
+    a pair that is set and raises nothing.
   - **The test array**, ruled: the whole log, one equality, so an
     unnamed call fails; where the requirement names no order the test
     sorts those entries into one fixed order before comparing (F31);

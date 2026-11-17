@@ -607,7 +607,9 @@ The sequence of names is the same either way.
   write, and no protocol kept so that one could be. A logging binding records the name and the
   new value before storing. A logging closure records its payload and
   forwards nowhere. A contract's no-op default already stubs all three
-  shapes, and a scenario overrides every closure the node calls. A scenario
+  shapes, and a scenario overrides every closure the node calls. A
+  closure it leaves unset runs the no-op, so the call is made and no
+  log holds it, and `scripts/habits.py` reports that call. A scenario
   sets loggers for what crosses the node's own edge and drives the node, no
   deeper; a child calling a logged contract would land in the same log.
   A node that reads the store is handed its records. The scenario
@@ -1110,8 +1112,9 @@ breaking it saves time or is the more practical thing to do.
 Practicality outranks the rule. The one who breaks it says which rule
 and why, where it is broken. `scripts/habits.py` reads the Swift for
 three of the habits below, a `Task` nobody holds, a lifecycle
-modifier in a view, and a query written in a view, and for an
-`@AppStorage` below the root, and reports each one it finds.
+modifier in a view, and a query written in a view. It also reports an
+`@AppStorage` below the root, and a closure of a contract that a node
+calls and no scenario of the node sets.
 
 - **A ViewModel, or any `@Observable` or `ObservableObject` owning a
   screen's state and actions.** A node is already a transformation of

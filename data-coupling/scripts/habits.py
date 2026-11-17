@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""habits: four habits of the code skill, read from the Swift.
+"""habits: five habits of the code skill, read from the Swift.
 
   a Task nobody holds (F37)          a Task expression that is not assigned,
                                      returned, or awaited
@@ -8,11 +8,22 @@
                                      a file that declares no ViewModifier. A
                                      plain .task is not reported
   a query written in a view (F110)   a @Query property or LazyQuery.query
+  a call no scenario sets (F114)     a closure of a contract that a view
+                                     calls, dbService.deleteBook(book), and
+                                     that no scenario naming the view sets,
+                                     as an argument of the contract's
+                                     initializer or by key path. A view no
+                                     scenario names is read against every
+                                     scenario. A contract is a key declared
+                                     with @Entry. A query asked is a read and
+                                     is not reported, and neither is a call
+                                     in a file that declares the App or a
+                                     ViewModifier, the root's wiring
   @AppStorage below the root (F32)   @AppStorage in a file that declares no App
 
-The first three are warnings, since a rule may be broken on purpose,
+The first four are warnings, since a rule may be broken on purpose,
 and a run reports each one it leaves standing with the reason. The
-fourth is an error. The reading is textual. The code is written by the
+fifth is an error. The reading is textual. The code is written by the
 method, so its forms are few.
 
 Usage: habits.py DIR [DIR ...]   (exit 1 on any error)
@@ -27,6 +38,12 @@ ASSIGNMENT = re.compile(r"^\s*(?:(?:case\b[^:]*|default)\s*:\s*)?(?:(?:let|var)\
 LIFECYCLE = re.compile(r"\.(?:task\s*\(\s*id\s*:|onChange\s*\(|onAppear\b|onOpenURL\b|onContinueUserActivity\b)")
 QUERY_IN_VIEW = re.compile(r"@Query\b|\bLazyQuery\s*\.\s*query\b")
 APP = re.compile(r"@main\b|:\s*App\b")   # the file that declares the root
+MODIFIER = re.compile(r":\s*ViewModifier\b")   # the root's forwarding modifier, and the modifiers that set contracts
+ENTRY = re.compile(r"@Entry\s+(?:(?:public|package|internal)\s+)?var\s+(\w+)")   # a contract's key
+ENVIRONMENT = re.compile(r"@Environment\(\\\.(\w+)\)\s*(?:(?:private|fileprivate|internal|public)\s+)?var\s+(\w+)")
+QUERY_MEMBER = re.compile(r"\bvar\s+(\w+)\s*:[^\n]*->\s*LazyQuery\s*<")   # a member of a query service
+QUERY_ASKED = re.compile(r"\bQueryView\s*\(\s*$")   # QueryView(service.member(...)), a query asked from the service
+SCENARIO = re.compile(r"\b(?:struct|class|enum)\s+\w+Scenario\b")
 
 errors, warnings = [], []
 
@@ -44,11 +61,10 @@ def assigned_through_map(before):
     while closed.search(statement): statement = closed.sub("", statement)
     return bool(ASSIGNMENT.search(re.split(r"[{;]", statement)[-1]))
 
-def check(p):
-    text = strip_comments(p.read_text())
+def check(p, text):
     lines = text.splitlines()
     shown = lambda ln: ln.strip()[:48]
-    if not re.search(r":\s*ViewModifier\b", text):   # the root's forwarding modifier is the one place for them
+    if not MODIFIER.search(text):   # the root's forwarding modifier is the one place for them
         for ln in lines:
             if LIFECYCLE.search(ln):
                 warnings.append(f"{p.name}: a lifecycle modifier in a view, '{shown(ln)}' (F77 to F81: the action that causes the work does it; a value the app does not control is heard in one modifier at the root)")
@@ -70,10 +86,33 @@ def check(p):
             if "@AppStorage" in ln:
                 errors.append(f"{p.name}: @AppStorage below the root, '{shown(ln)}' (F32: the root owns the keys, a feature receives a binding)")
 
+def check_calls(texts):
+    """A contract's default is a no-op, so a call no scenario sets a value for runs in the app and is in no
+    log. Each closure of a contract that a view calls is looked for in the scenarios that name the view,
+    as an argument label of the contract's initializer or as a key path to the member."""
+    contracts = {key for t in texts.values() for key in ENTRY.findall(t)}
+    queries = {member for t in texts.values() for member in QUERY_MEMBER.findall(t)}
+    scenarios = [t for t in texts.values() if SCENARIO.search(t)]
+    for p, text in texts.items():
+        if p.stem.endswith("Scenario") or APP.search(text) or MODIFIER.search(text): continue
+        own = [s for s in scenarios if re.search(rf"\b{re.escape(p.stem)}\b", s)]
+        read, whose = ("\n".join(own), f" of {p.stem}") if own else ("\n".join(scenarios), "")
+        reported = set()
+        for key, name in ENVIRONMENT.findall(text):
+            if key not in contracts: continue
+            for m in re.finditer(rf"\b{name}\.(\w+)\s*\(", text):
+                member = m.group(1)
+                if member in queries or QUERY_ASKED.search(text[:m.start()]) or (key, member) in reported: continue
+                if not re.search(rf"[(,]\s*{member}\s*:|\\\.{key}\.{member}\b", read):
+                    reported.add((key, member))
+                    warnings.append(f"{p.name}: a call no scenario{whose} sets, '{key}.{member}' (F114: an unset contract runs its no-op default, so the call is in no log)")
+
 def main(dirs):
     files = [p for d in dirs for p in sorted(Path(d).rglob("*.swift"))
              if not any(part.startswith(".") or part in SKIPPED_DIRS for part in p.relative_to(d).parts)]
-    for p in files: check(p)
+    texts = {p: strip_comments(p.read_text()) for p in files}
+    for p, text in texts.items(): check(p, text)
+    check_calls(texts)
     for e in errors: print(f"ERROR    {e}")
     for w in warnings: print(f"WARNING  {w}")
     print(f"\n{len(files)} Swift files, {len(errors)} errors, {len(warnings)} warnings")

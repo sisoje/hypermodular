@@ -28,8 +28,9 @@ writes an app's Xcode project. There is no build step. The
 deliverable is the doctrine. The one piece of code is
 `data-coupling/scripts/habits.py`, which reads the Swift and reports
 a `Task` nobody holds, a lifecycle modifier in a view, a query
-written in a view, and `@AppStorage` below the root (`scripts/test.sh`
-beside it runs its fixtures). No map of an app is drawn and kept
+written in a view, a closure of a contract that a node calls and no
+scenario of the node sets, and `@AppStorage` below the root
+(`scripts/test.sh` beside it runs its fixtures). No map of an app is drawn and kept
 (F113). The code is kept as nodes of dependencies, each node naming
 what it is handed and what it reads, so the tree and the dependencies
 are read off the code, and a drawing is made from the code when

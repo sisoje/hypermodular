@@ -276,8 +276,9 @@ brief or the machine gives.
 - **The habit check** runs from the repo root over every source
   folder, `python3 <this skill>/scripts/habits.py Packages App`, and
   passes at zero errors. A warning left standing is reported with its
-  reason. It skips build folders, `.build`, `DerivedData`,
-  `SourcePackages`.
+  reason. It finds the contracts in the layer, so the layer's folder
+  is among those it reads. It skips build folders, `.build`,
+  `DerivedData`, `SourcePackages`.
 - **Plain tests** of pure calculations and transformers are in
   `AppCore/Tests/`, run with `swift test`. No view runtime. The
   package builds for the Mac to run them, so a modifier that exists

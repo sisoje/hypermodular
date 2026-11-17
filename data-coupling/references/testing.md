@@ -314,7 +314,12 @@ changes what the node declares.
 **The log is exhaustive by construction.** A core captures nothing it
 was not handed, so its parameters are its only channel outward.
 Instrument them all and no effect escapes unlogged. The effect needs no
-witness. A write re-creates the node. The value that wrote dies in
+witness. A contract read from the environment is the channel a
+scenario can leave out with no word from the compiler. Its default is
+a no-op, so a call the scenario set no value for is made and no log
+holds it. `scripts/habits.py` reads the Swift for that, each closure
+of a contract a node calls against the scenarios that name the node.
+A write re-creates the node. The value that wrote dies in
 the wave it triggers, while an action it started runs on, and the
 writes after its awaits land in the successor's storage. So a write's
 consequence does not come back to the value that made it. The result
