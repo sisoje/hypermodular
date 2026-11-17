@@ -381,9 +381,9 @@ filtered `@Query` re-fetching once per keystroke in the parent. And
 value changes. swift-core-flow's `QueryView` builds the live query in
 `body`, rebuilds it only when its dependencies change, and hands
 content the result as plain data. A query made in the view is
-`QueryUtilities.lazyQuery` bound to a name, `let sorted =
-QueryUtilities.lazyQuery { (descending: Bool) in Query(…) }` asked
-with `QueryView(sorted(descending))`. Its arguments are its
+`LazyQuery.query` bound to a name, `let sorted = LazyQuery.query {
+(descending: Bool) in Query(…) }` asked with
+`QueryView(sorted(descending))`. Its arguments are its
 dependencies. A value the expression captures and does not take as an
 argument is a change the query does not follow, with no error and no
 warning. And the store's predicate and sort are in the view.
@@ -475,8 +475,8 @@ It is a plain test, with no view and no host:
 - **A `LazyQuery` that holds a query is made only by calling a member
   of the service and read only by `QueryView`.** Nothing else can open
   one or build one, so a query does not travel without the values it
-  was asked with. The one public initializer, `LazyQuery(result:)`,
-  makes a fixed result, which holds no query.
+  was asked with. `LazyQuery.result` makes a fixed result, which
+  holds no query.
 - **The service holds queries and nothing else.** Every stored
   property is a function that answers a `LazyQuery`. The store's
   writes are another contract, which stays writes only.
@@ -485,13 +485,13 @@ It is a plain test, with no view and no host:
   asked with. It serves previews and scenarios as any contract's no-op
   does.
 - **A scenario sets the query its node asks to a fixed result, by
-  name.** `.environment(\.queryService.books) { _ in LazyQuery(result:
-  QueryResult(wrappedValue: [dune])) }`. `QueryView` hands that result
-  to the content. No `Query` is built, no store is read, and no
-  container is needed. A member is a `var`, so one is set alone and
-  the others keep their queries, and two queries of one result type
-  get their own records. A `QueryResult` with a `fetchError:` is the
-  error branch. A child that reads the store has the member it asks
+  name.** `.environment(\.queryService.books) { _ in .result([dune]) }`.
+  `QueryView` hands that result to the content. No `Query` is built,
+  no store is read, and no container is needed. A member is a `var`,
+  so one is set alone and the others keep their queries, and two
+  queries of one result type get their own records.
+  `.result([], fetchError: …)` is the error branch. A child that
+  reads the store has the member it asks
   set the same way. A read does not log, so no logger is set for it.
   Or `.modelContainer(for:inMemory:)` seeds a real container, and the
   default service fetches every record from it, unsorted. Under

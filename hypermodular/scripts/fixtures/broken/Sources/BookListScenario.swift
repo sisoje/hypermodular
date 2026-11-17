@@ -5,7 +5,7 @@ import SwiftData
 // map by design; the checker must not warn about its QueryView.
 struct BookListScenario: View {
     var body: some View {
-        let byTitle = QueryUtilities.lazyQuery { Query(sort: \Book.title) }
+        let byTitle = LazyQuery.query { Query(sort: \Book.title) }
         QueryView(byTitle()) { $books in
             Text("\(books.count)")
         }

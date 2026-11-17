@@ -30,7 +30,7 @@ the two planted stale labels that is nine code errors and one
 warning. Six more warnings are planted for habits no map can show,
 two `Task`s nobody holds, two lifecycle modifiers in a view, and two
 queries written in a view. The broken list and its scenario keep
-a `QueryUtilities.lazyQuery` made in the view, which
+a `LazyQuery.query` made in the view, which
 takes the `· @Query` line as before and is warned about (F110). One
 of the two tasks is made in a closure handed to `map`, on a line
 whose only `=` is a default argument (F106).

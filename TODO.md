@@ -3084,6 +3084,24 @@
     place compile with no diagnostic, and the plain test of the
     descriptor passes. The rulings above keep the older forms as they
     were written.
+  - **F112, swift-core-flow 1.4.3, and the briefs name the checkout
+    again.** 2026-11-17. The library's two forms are shorter and
+    `QueryUtilities` is gone. A query made lazy is `LazyQuery.query`.
+    A fixed result is `LazyQuery.result`, which takes the value the
+    query would answer, `.environment(\.queryService.books) { _ in
+    .result([dune]) }`, and `.result([], fetchError: …)` is the error
+    branch. The skills, the checker's F110 warning with its fixtures,
+    and question 3 of `comprehension-prompt-4.md` use them, and the
+    install lines say 1.4.3. The owner: "in your prompts use the
+    ../CoreFlow reference since it is painful to use versioning and
+    approval each time". The address, addresses, and garden briefs
+    say again that swift-core-flow is the package at `<COREFLOW>`,
+    linked by that path, which reverses F108 for the briefs. The
+    skills keep the URL. Measured against the 1.4.3 checkout: the
+    three-module package of F111 in the new forms compiles and its
+    test passes, and the address list app linked by the path, with
+    `.result(addresses)` in its scenario, builds with no approval
+    asked and passes its 8 UI tests.
   - **The test array**, ruled: the whole log, one equality, so an
     unnamed call fails; where the requirement names no order the test
     sorts those entries into one fixed order before comparing (F31);

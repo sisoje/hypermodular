@@ -7,7 +7,7 @@ struct BookList: View {
     @AppStorage("sortDescending") private var localCopy = false   // planted: F32, a key below the root
 
     var body: some View {
-        let sorted = QueryUtilities.lazyQuery { (descending: Bool) in
+        let sorted = LazyQuery.query { (descending: Bool) in
             Query(sort: \Book.title, order: descending ? .reverse : .forward)
         }
         QueryView(sorted(settings.sortDescending.wrappedValue)) { $books in

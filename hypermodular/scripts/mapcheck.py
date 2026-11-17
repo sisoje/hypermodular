@@ -53,7 +53,7 @@ the type's body, then compared both ways:
                 .onContinueUserActivity in a file that declares no
                 ViewModifier. A plain .task is not reported; and a
                 query written in a view (F110), which is a @Query
-                property or QueryUtilities.lazyQuery
+                property or LazyQuery.query
 
 Usage: mapcheck.py [repo-root] [--write] [--sources DIR ...]   (exit 1 on any error)
 """
@@ -186,9 +186,9 @@ CLOSURE_PROP = re.compile(r"^\s*(?:@\w+(?:\([^)]*\))?\s+)*(?:(?:private|filepriv
 BINDING = re.compile(r"^\s*@Binding\s+(?:(?:private|fileprivate|internal|public)\s+)?var\s+(\w+)")
 MATERIALIZERS = [("@Query", "@Query"), ("@SceneStorage", "@SceneStorage"),
                  ("@FocusState", "@FocusState"), ("@AppStorage", "@AppStorage"), ("ProcessInfo", "@ProcessInfo")]
-QUERY_BY_HAND = re.compile(r"\bQueryUtilities\s*\.\s*lazyQuery\b")   # QueryUtilities.lazyQuery, a query written in the view
+QUERY_BY_HAND = re.compile(r"\bLazyQuery\s*\.\s*query\b")   # LazyQuery.query, a query written in the view
 QUERY_ASKED = re.compile(r"\bQueryView\s*\(\s*$")             # QueryView(service.member(...)), a query asked from the service
-QUERY_IN_VIEW = re.compile(r"@Query\b|\bQueryUtilities\s*\.\s*lazyQuery\b")
+QUERY_IN_VIEW = re.compile(r"@Query\b|\bLazyQuery\s*\.\s*query\b")
 
 SKIPPED_DIRS = {".build", "DerivedData", "SourcePackages"}   # build output is never the app's source
 TASK = re.compile(r"\bTask\s*(?:\.detached\s*)?[({]")

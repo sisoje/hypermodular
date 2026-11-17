@@ -595,12 +595,11 @@ The evidence block is the same either way.
   deeper; a child calling a logged contract would land in the same log.
   A node that reads the store is handed its records. The scenario
   sets the query the node asks to a fixed result, by name,
-  `.environment(\.queryService.books) { _ in LazyQuery(result:
-  QueryResult(wrappedValue: [dune])) }`. No `Query` is built, no store
-  is read, and no container is needed. Or it seeds a
-  `.modelContainer`, and the entry's default fetches every record
-  from it, unsorted. A read does not log, so neither way adds an
-  entry to the log.
+  `.environment(\.queryService.books) { _ in .result([dune]) }`. No
+  `Query` is built, no store is read, and no container is needed. Or
+  it seeds a `.modelContainer`, and the entry's default fetches every
+  record from it, unsorted. A read does not log, so neither way adds
+  an entry to the log.
 - **The test is the hosted scenario.** A scenario is a view that owns
   real `@State`, hands the core logged bindings and closures, sets its
   contracts with `.environment(...)`, and is driven with real input in
@@ -1040,9 +1039,8 @@ and why, where it is broken.
   common forms with what replaces each are in
   `references/data-flow.md`, "A value built from an input".
 - **A query written in a feature.** A `@Query` property, or a query
-  made lazy in the view, `let sorted = QueryUtilities.lazyQuery {
-  (descending: Bool) in Query(…) }` asked with
-  `QueryView(sorted(descending))`. The store's predicate and sort are
+  made lazy in the view, `let sorted = LazyQuery.query { (descending:
+  Bool) in Query(…) }` asked with `QueryView(sorted(descending))`. The store's predicate and sort are
   in the view. The arguments are the dependencies, and a value the
   expression captures and does not take as an argument is a change
   the query does not follow, with no error. A read of the store is
@@ -1051,8 +1049,8 @@ and why, where it is broken.
   is worked on, and `@Shell` makes it an input meanwhile. That is the
   order of a conversion and not a break of this rule. The checker
   with `--sources` warns on a `@Query` property and on a
-  `QueryUtilities.lazyQuery`, which is also the list of the reads
-  still to convert.
+  `LazyQuery.query`, on the form and not on a captured value, which
+  is also the list of the reads still to convert.
 - **A `Task` nobody holds.** `Button("Save") { Task { try await save()
   } }` starts work that nothing cancels. It outlives the node, a second
   tap runs a second copy beside the first, and its writes land in a
@@ -1228,7 +1226,7 @@ The articles' terms. Use them. They make discussion precise in a way
 | reshaping | a wave that changes structure, not only values; the rare case |
 | reference | `@Binding`, `@Environment`, or `@Query`: holds no state. A binding is a `get`/`set` pair an ancestor built and handed in at the initializer; an environment value is one an ancestor set above with `.environment(...)`; a query is a filtered read of the store the root opened |
 | query service | the contract of the store's reads, a struct under `@LazyQueries`. A member takes the values a query depends on and answers a lazy query. The root sets it, and its default is `defaultQueries` |
-| lazy query | a `LazyQuery`, the query not built yet together with the values it was asked with. The values are its dependencies, so `QueryView` builds it again only when one of them changes. Or a fixed result, `LazyQuery(result:)`, which a scenario sets and which holds no query |
+| lazy query | a `LazyQuery`, the query not built yet together with the values it was asked with. The values are its dependencies, so `QueryView` builds it again only when one of them changes. Or a fixed result, `LazyQuery.result`, which a scenario sets and which holds no query |
 | machinery | Apple's UI-runtime wrappers that hold no suppliable data (gestures, focus, namespaces, metrics) |
 | furniture | a view inside a node that is not a node itself, a row, a button, a design-system piece. It gets no node on the map, and what it calls is in the node's contract |
 | shell / core | the view owning the live property wrappers and services, one wherever the I/O is / the feature as pure transformation, values and closures in, children and boundary events out |

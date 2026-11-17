@@ -372,7 +372,7 @@ query asked from the query service, `QueryView(queryService.books(…))`
 in a node's Swift, is a read and takes the read line,
 `· queryService.books`, with `queryService` a cylinder. A query
 written in the view, a `@Query` property or a
-`QueryUtilities.lazyQuery` made in it, is materialization and takes the
+`LazyQuery.query` made in it, is materialization and takes the
 `· @Query` line, and it is a warning too, since a read of the store is
 asked from the query service (F110). The reading is textual, the
 code is written by the method, so its forms are few. `scripts/test.sh`
