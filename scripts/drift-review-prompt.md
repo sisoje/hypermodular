@@ -29,7 +29,7 @@ The five early commits are exported as complete trees under `<EARLY>/`:
 
 Read the five in order, every file, and keep notes of every distinct idea: a rule, a principle, a notation choice, a claim about what the method is for, who reads it, what it refuses to do. Use the commit messages and the TODO.md evolution to see what the authors themselves considered the ideas.
 
-Then read the current state in `<REPO>/`: `README.md`, `AGENTS.md`, `hypermodular/SKILL.md`, `data-coupling/SKILL.md`, `hypermodular/references/notation.md`, `hypermodular/references/evidence.md`, the docstring at the top of `hypermodular/scripts/mapcheck.py` and `hypermodular/scripts/fixtures/README.md` (the checker, which the early commits only imagined), and `TODO.md` (the running log of findings and rulings). Also read the companion skill for the macro library the method leans on, `<COREFLOW>/skill/SKILL.md`. The current repo has a second skill, `data-coupling/`, that did not exist early.
+Then read the current state in `<REPO>/`: `README.md`, `AGENTS.md`, `data-coupling/SKILL.md`, `data-coupling/references/testing.md`, the docstring at the top of `data-coupling/scripts/habits.py` and `data-coupling/scripts/fixtures/README.md` (a check of the code, which the early commits only imagined), and `TODO.md` (the running log of findings and rulings). Also read the companion skill for the macro library the method leans on, `<COREFLOW>/skill/SKILL.md`. The early skill, `hypermodular/`, has left the current repo, and `data-coupling/`, which did not exist early, holds the method.
 
 Report, as your final message, in markdown, no preamble:
 

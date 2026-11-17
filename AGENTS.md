@@ -1,80 +1,67 @@
 # AGENTS.md: hypermodular
 
 This repo defines the hypermodular method (Top-Down Development).
-`hypermodular/SKILL.md` is the source of truth for the maps and
-`data-coupling/SKILL.md` for the code. This file is your working
-summary. What wins, in order: a ruling recorded in `TODO.md`, then
-the two skills, then this file, then the owner's articles the skills
-were distilled from. Flag a disagreement, do not obey it. Any rule in
-either skill may be broken whenever breaking it saves time or is the
+`data-coupling/SKILL.md` is the source of truth. This file is your
+working summary. What wins, in order: a ruling recorded in `TODO.md`,
+then the skill, then this file, then the owner's articles the skill
+was distilled from. Flag a disagreement, do not obey it. Any rule in
+the skill may be broken whenever breaking it saves time or is the
 more practical thing to do. Practicality outranks the rule. The break
 is said out loud, with the rule and the reason. The skill's
 `references/` hold the detail:
-`architecting.md` (new app or feature), `reverse-engineering.md`
-(legacy codebase), `notation.md` (the complete grammar and the
-checker), `evidence.md` (declaring behavior as a log),
-`coreflow-example-validation.md` (a worked run with every finding).
+`data-flow.md` (the runtime model), `shell-core.md` (cutting a view),
+`testing.md` (the execution log and the test host), `modules.md` (the
+data coupling layer and the module graph), `converting.md` (a
+codebase that already exists), `app-structure.md` (what goes where on
+disk).
 
 ## What this repo is
 
-A top-down app-making engine for agents, as two skills and a method,
-and a third small skill, `xcode-project/`, for the one tool the engine
-needs that agents do not know, Apple's `xcrun xcodeproj`, with which a
-`generate.sh` writes an app's Xcode project.
-`hypermodular/` models apps as depth-1
-Mermaid maps (`APP-MAP.md` at the repo root, one directory per node
-under `Maps/` holding its `MAP.md` and a file per flow). The maps are the architecture doc, the agent work fence, and
-the review surface, all at once. `data-coupling/` is the code side: how
-a SwiftUI node is written, cut into shell and core, tested by its
-execution log, and how an app's modules meet through one data layer.
-The maps describe what the code does. `data-coupling/SKILL.md` is the
-authority on how the code looks. There is no build step. The
+A top-down app-making engine for agents, as a method in one skill
+and a second small skill beside it. `data-coupling/` is the method:
+how an app is built top-down as nodes of dependencies, how a SwiftUI
+node is written, cut into shell and core, tested by its execution
+log, and how an app's modules meet through one data layer.
+`xcode-project/` is for the one tool the engine needs that agents do
+not know, Apple's `xcrun xcodeproj`, with which a `generate.sh`
+writes an app's Xcode project. There is no build step. The
 deliverable is the doctrine. The one piece of code is
-`hypermodular/scripts/mapcheck.py`, the registry check, the maps alone
-and with `--sources` the maps against the Swift, where it also warns
-on a `Task` nobody holds, on a lifecycle modifier in a view, and on a
-query written in a view (`scripts/test.sh` runs its fixtures).
+`data-coupling/scripts/habits.py`, which reads the Swift and reports
+a `Task` nobody holds, a lifecycle modifier in a view, a query
+written in a view, and `@AppStorage` below the root (`scripts/test.sh`
+beside it runs its fixtures). No map of an app is drawn and kept
+(F113). The code is kept as nodes of dependencies, each node naming
+what it is handed and what it reads, so the tree and the dependencies
+are read off the code, and a drawing is made from the code when
+someone asks for one.
 
-## The three rules (follow them in any mapped repo)
+## The three rules (follow them in any repo built this way)
 
 1. **Build top-down.** Implement a node only after its parent exists.
-   New features are drawn on the map before any code is written.
-2. **Respect the map.** When working on a node, touch only that node's
-   code and the capabilities named in its own label. Need something not
-   on the map? Stop, propose a map change, get the diff agreed. The map
-   diff is the design review.
+   The parent dictates the child's signature, and a service's
+   signature is dictated by its callers.
+2. **Respect the contract.** A node's contract is in its code, what
+   its initializer takes and what it reads from the environment. When
+   working on a node, touch only that node's code and the
+   capabilities its contract names. Need something it does not name?
+   Stop, propose the change to the node's initializer or to a
+   contract in the layer, get the diff agreed. That diff is the
+   design review.
 3. **Evidence, not effects.** Declare a node's behavior as data before
-   implementing: values in, ordered execution log out. Every
+   implementing: values in, ordered execution log out, as the array
+   its test expects. Every
    source-of-truth write and every boundary call, sync or `async
    throws`, logs. Reads do not. A write logs iff it lands in a source
    of truth the node owns or was handed, whoever holds the pen. No mock
    object is written, and effects behind a boundary are not observed. What Apple's framework
    promises is not tested, only the app's use of it. A boundary in
-   a spec is a logger. Checking a node is comparing two values.
+   a test is a logger. Checking a node is comparing two values.
 
 ## One law: depth 1, the cure for death by a thousand mocks
 
 Boundaries log one step deep. Dependencies enter the flow only at the
-root. Maps draw only one level. Every artifact describes one boundary,
-its own.
-
-## Notation cheat sheet
-
-| Mark | Meaning |
-|------|---------|
-| `A --> B` | Data flow: parent hands facts, bindings, and callbacks down. Also root to Dependencies box (setting a value is normal data flow). |
-| `A -->\|cond\| B` | A presence condition: the child exists while the labeled value holds. Arrows on the same deciding value are alternatives, on different values independent. Unlabeled arrows are composition (children coexist). |
-| `Node["Name<br/>· @SceneStorage<br/>· dep.func()<br/>· dep.value<br/>· $sortByAuthor<br/>· onSave"]` | Label = name, then one contract line per line, each starting `· ` (the name is the text before the first `·`). Five kinds. `· @Source` materializes (`@` is the marker; a source of truth that outlives the node: scene storage, focus, which the system owns and the node writes, or a `@Query` in a view not yet converted; reads log nothing, writes log like any write). `· dep.func()` calls a capability and logs; the parens are the mark. `· dismiss()`, a sealed action Apple sets, is a call with no cylinder, and so is a flow the node calls, `· deeplink()`. `· dep.value` reads a let or binding off a dependency and does not log. A read of the store is one, `· queryService.books`, a query asked from the query service. `· $path` writes a binding the node was handed, `$sortByAuthor` from the parent or `$settings.city` off a cylinder; the write logs and the checker reports a block that does not name it. Bare `· name` calls back a parent-supplied closure. A name-only label receives everything and calls nothing. |
-| `svc[(svc)]` | Dependency cylinder. Named for the boundary, not the tech (`dbService`, not `swiftData`). |
-| `subgraph Dependencies` | One solid unfilled box holding all cylinders, ordered top to bottom in the order the root sets them. Derived services list their ingredients, which sit above them. |
-| `A ~~~ B` | Invisible link. Orders the dependency column. |
-| `%% Root: X · Parent: Y (../MAP.md)` | First line of every mermaid block. Self-describing placement. |
-| `%% Whole: X` | The whole app in one diagram, first in `APP-MAP.md`. `mapcheck.py --write` draws it by merging the depth-1 blocks on node names. Not written by hand. A stale one is a checker error. |
-| `%% Evidence: X · Parent: Y (../MAP.md)` + `%% Given: …` + `sequenceDiagram` | Diagram 4, one per acceptance criterion whose log crosses the node's edge. In-arrows are the when (`User`, `System`, or a child's callback), out-arrows the log in order, dashed arrows supplied data, `loop` a count unnamed, `Note` silence. Targets are contract lines or stored properties (own state, materialized sources). Quote mermaid-reserved names (`"title"`). Lives in a flow file of its own, `Maps/<Node>/<Criterion>.md`, one block per file. Own-state-only criteria stay arrays in the test. |
-
-Style: mermaid id = node name (the name is the merge key). No
-colors, no fills (`fill:none` on the Dependencies box, the one
-subgraph), no emoji, no status marks.
+root. A node knows one level, itself and the children it creates.
+Every artifact describes one boundary, its own.
 
 ## Hard rules
 
@@ -91,14 +78,12 @@ subgraph), no emoji, no status marks.
   closures that mutate through those same values. A SwiftUI node is not a
   physical view the way a UIKit view is. It only transforms its
   dependencies, so there is nothing to attach a ViewModel to.
-- **One tree per shipped `@main`** in `APP-MAP.md`; a test host is
-  none. Names unique across the repo. Built-but-unmounted components go
-  under `## Unmounted`.
-- **No cross-feature arrows.** Navigation across features is a call to
-  `navService` with a route and data. The caller does not know which node
-  answers. A node's own sheet or stack is its own state, lifted only
-  when another node must drive it. A system event the stack's owner
-  subscribes to is not a cross-feature call.
+- **No node constructs a screen of another feature.** Navigation
+  across features is a call to `navService` with a route and data. The
+  caller does not know which node answers. A node's own sheet or stack
+  is its own state, lifted only when another node must drive it. A
+  system event the stack's owner subscribes to is not a cross-feature
+  call.
 - **Four keys decide a design: construction, usage, actions,
   mockability.** Whatever the root can name it builds and hands down
   as a projection, `@AppStorage` by its key, the container, the
@@ -187,63 +172,57 @@ subgraph), no emoji, no status marks.
   The query service is a contract in the layer, a struct under
   swift-core-flow's `@LazyQueries`. Each member takes the values one
   query depends on and answers a `LazyQuery`, the query not built yet
-  together with those values. The root sets it, so it is a cylinder,
-  `queryService`, and its `@Entry` default is `defaultQueries`, which
+  together with those values. The root sets it, and its `@Entry`
+  default is `defaultQueries`, which
   the macro writes. A node asks, `QueryView(queryService.books(
   sortByAuthor))`, and the arguments are the query's dependencies, so
-  no list of them is written. The label line is
-  `· queryService.books`, a read. The query expression is written
+  no list of them is written. The query expression is written
   once, in the dependency that wraps the store, and tested there.
   A `@Query` written into a view is what a view not yet converted
-  has. That one is native materialization. The root does not set it,
-  so it has no cylinder and is tagged `· @Query`. The root's
-  `@AppStorage` reaches features as bindings, through the init or a
-  `settings` cylinder. Only consumption couples: a call logs, a read
+  has. The root's
+  `@AppStorage` reaches features as bindings, through the init or the
+  `settings` contract. Only consumption couples: a call logs, a read
   does not. `dbService` is writes only; a write may return a result, an
   id or an error.
 - **A node is a collapsed subtree.** View furniture (rows, buttons,
-  design-system pieces) does not get a node. The contract is what crosses
-  the node's edge. A subtree splits out only when it joins the app
+  design-system pieces) is not a node. The contract is what crosses
+  the node's edge. A subtree is a node of its own only when it joins the app
   lifecycle on its own (own outliving state, appearance work,
   navigation destination, own boundary call or callback).
-- **Shell/core split is implementation detail** and is not drawn.
+- **The shell/core cut is implementation detail.**
   The cut is by hand or with `@Shell`, judged per view, and
   `data-coupling/references/shell-core.md` says how.
-- **Leaves get no structure map.** A map earns its existence by having
-  arrows. A leaf's contract lives in its parent's map. A leaf whose
-  evidence crosses its edge gets a directory of flow files and no
-  `MAP.md`.
-- **Contracts are duplicated on purpose** (parent's map and own map,
-  identical). A mismatch between copies is an unreviewed design change.
-  A contract change touches both maps in the same commit.
 
 ## Workflows
 
-- **Mapping an existing codebase**: walk instantiation from the entry
-  point (solid arrows), attribute each I/O call to the node that decides
-  it, apply the cut rules while walking, extract shared types and
-  services into the coupling diagram, verify values are set at the root
-  only. Present the map plus the findings.
-- **New app**: maps first, then evidence, then code laid out as
+- **New app**: the tree decided and agreed, then each node's logs
+  declared, then code laid out as
   `data-coupling/references/app-structure.md` gives it, the layer,
   `AppCore`, one package per dependency, the one-file app target under
   `App/`, the test host, and the UI-test bundle, the Xcode project
   written by `App/generate.sh` as `xcode-project/SKILL.md` teaches.
-- **New feature in a mapped repo**: add nodes and arrows to the map
-  first, agree the diff, then build root-down, evidence declared before
-  code.
-- **Converting an existing codebase**: map it first, then one node at
-  a time. A view with its own wrappers gets `@Shell` as it stands. A
+  Built root-down, the dependencies last.
+- **New feature**: decide the nodes it adds and the contracts it
+  needs, propose any change to an existing node's initializer or to a
+  contract in the layer first, then build root-down, the logs declared
+  before code.
+- **Converting an existing codebase**: read the code first. Walk
+  instantiation from the entry point, attribute each I/O call to the
+  node that decides it, apply the rule for a node while walking, check
+  that values are set at the root only, and report the findings. Then
+  one node at a time. A view with its own wrappers gets `@Shell` as it
+  stands. A
   view driven by an object is modeled again from its screen, and the
   object is taken apart by the table in
   `data-coupling/references/converting.md`. The service behind it is
-  wrapped in a contract at the root and not rewritten.
-- **Maintenance**: the map is code. Update affected maps (structure or
-  evidence) in the same commit as the change, and run `mapcheck.py`
-  with `--sources` on the code.
-  Reverse-engineering does not invent evidence: draw a block only where a
-  pinned log already exists. Read `APP-MAP.md` before reading code. If
-  map and code disagree, say so. Do not work around it without saying.
+  wrapped in a contract at the root and not rewritten. A log is not
+  read out of legacy code. Declare one only where a pinned log
+  already exists.
+- **Maintenance**: a change that moves a decision, changes a contract,
+  or changes what a node does at its edge changes that node's declared
+  logs in the same commit, and `habits.py` runs on the code. If the
+  code and a declared log disagree, say so. Do not work around it
+  without saying.
 
 ## Prose
 
@@ -259,18 +238,21 @@ lifecycle modifiers, and an event from the external system, and its
 design task is a brief in a manager's words. `comprehension-prompt-4.md`
 covers how the store is read, the query service, where a query is
 written and tested, and a view not yet converted, with a brief that
-tempts a query written in the view. The mapping skill's test is
-`hypermodular/scripts/comprehension-prompt.md`. Hand any of them,
+tempts a query written in the view. `comprehension-prompt-5.md` covers
+the order of work, what a node is, what a node may touch, the root of
+the running tree, and where one event sits in a parent's log and a
+child's, with a brief that tempts one screen built in two places. Hand
+any of them,
 verbatim and with nothing else, to a model that has not read the skill
 (`codex exec -C . -s read-only -m <model> - < that file`, or a fresh
 subagent), then fix every sentence it misreads. Every wrong answer is
 a sentence to improve, wherever the fault lies, a line the model did
 not find included. A judgment the skill leaves to the core's need is
-not an error. The engine run is `scripts/engine-run-prompt.md`: both
-skills, a one-paragraph brief, an empty directory, and the agent
-draws, checks, declares, and builds. Grade it by `mapcheck.py`, `swift
-build`, and whether the declared arrays are the ones its scenarios
-produce. `scripts/engine-run-prompt-coreflow.md` is the same brief cut
+not an error. The engine run is `scripts/engine-run-prompt.md`: the
+skill, a one-paragraph brief, an empty directory, and the agent
+decides the tree, declares the logs, and builds. Grade it by
+`habits.py`, `swift build`, and whether the declared arrays are the
+ones its scenarios produce. `scripts/engine-run-prompt-coreflow.md` is the same brief cut
 with `@Shell`, depending on the sibling `../CoreFlow` checkout.
 `scripts/engine-run-prompt-garden.md` is a brief the method did not
 shape, in the product's words, for finding what the rules cannot
@@ -281,7 +263,9 @@ store, a list of addresses kept in SwiftData, added from a form over
 the list, deleted by a swipe, and sorted in an order the user can
 reverse. Those three are written as a
 brief is given to a person: the skills to read, the app in the
-product's words, the machine's limits, and what to report. The
+product's words, the machine's limits, and what to report. Each says
+that swift-core-flow is the sibling `../CoreFlow` checkout, linked by
+its path (F112). The
 language is that of a manager who knows the tech stack he wants. The
 architecture is up to the rules and the agent. A prompt that tests
 whether a rule is recognized is written the same way, and it asks no

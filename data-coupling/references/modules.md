@@ -203,7 +203,7 @@ effects in its type, and pure logic has none.
 
 The default is the minimal no-op. An environment value's default is
 `.init()` with do-nothing closures, not a `static let live`. The default is what previews and tests get. It already stubs every shape
-of I/O, and a scenario overrides every closure the node's label names. What the
+of I/O, and a scenario overrides every closure the node calls. What the
 default of a closure that must return a value does is of no
 importance. It throws where the closure throws, and where it cannot
 throw it is a `fatalError`. An empty collection will do where the

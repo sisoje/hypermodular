@@ -3102,6 +3102,52 @@
     test passes, and the address list app linked by the path, with
     `.result(addresses)` in its scenario, builds with no approval
     asked and passes its 8 UI tests.
+  - **F113, the maps leave the method.** 2026-11-17. The owner, on
+    2026-11-16 after the expenses run: "ok we will remove maps in
+    future". On 2026-11-17: "we spoke about eliminating map md files
+    because code be so nice that maps can be recreated so we dont want
+    to drags maps along the code", and the code "should be so clean
+    that any agent can draw it, as long as we keep code nicely as
+    nodes of dependencies". On the mapping skill's folder: "we dont
+    need it we have skill and references". The measurement behind it
+    is the expenses run of 2026-11-16, a 21k-line app worked on with
+    maps and without. Both runs touched the same five files and made
+    the same design. The run with maps cost about 35% more tokens and
+    45% more time, and 280k tokens to draw the map the first time. So
+    no map of an app is drawn and kept. The code is kept as nodes of
+    dependencies, each node naming what it is handed and what it
+    reads, and a drawing is made from the code when someone asks for
+    one. The mapping skill, `hypermodular/`, is deleted, its
+    `SKILL.md`, five references, checker, fixtures, and cold-read
+    prompt. The last commit that holds it is `02aaa61`. The repo and
+    the method keep the name. What only that skill held moved into the
+    code skill first, in code terms. "Build: top-down" in `SKILL.md`
+    has the three rules and the order of work, with rule 2 as
+    "Respect the contract", a node's contract being what its
+    initializer takes and what it reads from the environment. The
+    same file has what a node is, navigation across features, the
+    root of the running tree, a contract named for its boundary, a
+    consequence every write carries as the root's composition (F33),
+    and the method's reach. `testing.md` has, from `evidence.md`, the
+    call as the event, a workflow as a rule, one event in two logs, a
+    call made on appearance, Cooper's rule, and why the log is
+    complete. `converting.md` has the walk of an existing codebase,
+    from `reverse-engineering.md`. The checks that read only the
+    Swift are `data-coupling/scripts/habits.py`, a `Task` nobody
+    holds, a lifecycle modifier in a view, a query written in a view,
+    and `@AppStorage` below the root, with their fixtures and test.
+    `AGENTS.md`, `README.md`, the five engine prompts, and the drift
+    review name no map, and `comprehension-prompt-5.md` is the cold
+    read of the passages that moved. What left with the maps and has
+    no place in the code: the notation, the labels and their double
+    entry, the whole-app diagram, unmounted components, unbuilt
+    leaves, the dependency box read as a health metric, the `loop`
+    form of a block, and the checker's comparison of a label with the
+    Swift. That comparison reported a call a node made with no line
+    on its label. The compiler holds a parent's call site and a
+    child's initializer together, and a call for which a scenario
+    sets no logger is no longer reported by anything. The rulings
+    above keep the maps as they were written.
   - **The test array**, ruled: the whole log, one equality, so an
     unnamed call fails; where the requirement names no order the test
     sorts those entries into one fixed order before comparing (F31);

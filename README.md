@@ -2,20 +2,21 @@
 
 **TDD is dead. Long live TDD: Top-Down Development.**
 
-One map, one module, one boundary. An architecture method where the app
-is modeled as small Mermaid maps that live in the repo, guide AI agents,
-and cannot rot, because the global view is derived, not maintained.
+One node, one module, one boundary. An architecture method where an
+app is built top-down as nodes of dependencies. Each node is declared
+by the log it must produce before its code is written, and tested
+alone with nothing under it.
 
-This repo is a top-down app-making engine for agents, in three skills.
-`hypermodular/` is the maps: draw the app, develop top-down, declare
-evidence. `data-coupling/` is the code: how a SwiftUI node is written,
-cut into shell and core, tested by its execution log, and how an app's
-modules meet through one data layer. `xcode-project/` is the project
-file, written by a script with Apple's `xcrun xcodeproj`. Point
-Claude, or any agent that reads a `SKILL.md`, at any one and it knows
-that part of the method. Point it at all three and it writes the app,
-root down, each node proven by its log before the next is started, or
-with the child whose callback its block starts with.
+This repo is a top-down app-making engine for agents, in two skills.
+`data-coupling/` is the method: how an app is built from the root
+down, how a SwiftUI node is written, cut into shell and core, tested
+by its execution log, and how an app's modules meet through one data
+layer. `xcode-project/` is the project file, written by a script with
+Apple's `xcrun xcodeproj`. Point Claude, or any agent that reads a
+`SKILL.md`, at either one and it knows that part of the method. Point
+it at both and it writes the app, root down, each node proven by its
+log before the next is started, or with the child whose callback its
+criterion starts with.
 
 ## The idea
 
@@ -24,14 +25,14 @@ refactor, deserved to die. What is worth keeping is the part that keeps
 an AI agent honest: feedback it cannot talk its way out of.
 Hypermodular delivers that with two declarations instead of rituals.
 
-- **Structure before code.** The app is a tree of behavior, drawn before
-  it is built. Development flows from the root to the leaves. An
-  unbuilt node is a bare leaf on the map: mapped, reachable, empty.
-  That is finished design, not missing work.
+- **Structure before code.** The app is a tree of behavior, decided
+  before it is built. Development flows from the root to the leaves.
+  The parent dictates the child's signature, and a node is implemented
+  only after its parent exists.
 - **Evidence, not effects.** A node's behavior is declared as data:
   these values in, this execution log out. The log is its writes and
   boundary calls, in order, with their payloads. No mock objects. A
-  boundary in a spec is a logger, and checking a node is comparing two
+  boundary in a test is a logger, and checking a node is comparing two
   values.
 
 ## One law: depth 1, the cure for death by a thousand mocks
@@ -40,120 +41,77 @@ Every artifact describes one boundary, its own.
 
 - A logged boundary does not simulate deeper than one step (mock depth 1).
 - Dependencies enter the flow at exactly one place, the root.
-- A map draws exactly one level, a node and its immediate children.
+- A node knows exactly one level, itself and the children it creates.
 
-Same law, three shadows. It keeps mocks, dependencies, and
-documentation honest at the same time.
+Same law, three shadows. It keeps mocks, dependencies, and structure
+honest at the same time.
 
-## The four diagrams
+## A node
 
-Every mapped node answers four questions with small Mermaid diagrams:
-its structure in a `MAP.md` under `Maps/`, its evidence in a file per
-flow beside it, and the app's coupling and dependencies in
-`APP-MAP.md` at the repo root.
+A feature needs only its data, read off the screen. The rows are a
+`let`, the toggle is a `@Binding`, the destructive swipe is a closure.
+Nothing behind it exists and the feature compiles.
 
-**1. Structure tree.** What is it made of? Solid arrows are data flow.
-The parent hands the child facts, bindings, and callbacks. A node's
-label carries its whole outbound contract, one `·`-bulleted line per
-capability.
-`· queryService.books` reads the store through the query service,
-`· dbService.deleteBook()` calls. The name stays the first line, whatever the renderer does.
-
-```mermaid
-%% Root: Landing · Parent: App (../../APP-MAP.md)
-flowchart TD
-    Landing["Landing<br/>· loginState.isLoggedIn"] -->|!isLoggedIn| LoginScreen
-    Landing -->|isLoggedIn| Tabs
+```swift
+struct BookShelf: View {
+    let books: [Book]                 // a sorted fetch, eventually
+    @Binding var sortByAuthor: Bool   // storage, eventually
+    let onDelete: (Book) -> Void      // a service, eventually
+    var body: some View { … }
+}
 ```
 
-A labeled arrow is a presence condition; arrows on the same deciding
-value are alternatives. No diamonds.
-LoginScreen is an unbuilt leaf. Nobody knows or cares yet what is
-inside, and that is the point of top-down.
+The node names everything it depends on, at its initializer or at an
+environment read. A dependency is an environment value, a plain struct
+composed of closures, lets, or bindings, set by the root. No protocols,
+no classes, but for the three protocol cases and the two class cases
+the skill names. Even navigation is a dependency.
+`navService.showDetail(id)` is a call whose caller does not know which
+node answers, and no node constructs a screen of another feature. The
+state a route writes lives at the root. A node's own sheet or stack is
+its own state.
 
-**2. Data coupling layer.** What vocabulary is shared? Models and
-service signatures, consumption recorded with `..>`. Coupling is
-consumption, not visibility. Everything is visible to everyone. Only use
-creates a line.
+## Evidence
 
-**3. Dependencies.** What does the app ask of the world? All services
-as cylinders in one box, set by the root with one plain arrow. Setting
-a value is normal data flow. The column is ordered top to bottom in the
-order the root sets them. A derived service lists its ingredients,
-which must sit above it. Every dependency is an environment value: a
-plain struct composed of closures, lets, or bindings. No protocols, no
-classes, but for the three protocol cases and the two class cases the
-code skill names.
+What does a node do at its edge? One log per acceptance criterion.
+"Given no connection, when the user searches, then it reports offline
+and writes no books" is a construction, a stimulus, and one equality
+check:
 
-```mermaid
-%% Root: App · Dependencies
-flowchart LR
-    subgraph Dependencies
-        direction TB
-        searchAPI[(searchAPI)]
-        dbService[(dbService)]
-        queryService[(queryService)]
-        navService[(navService)]
-        searchAPI ~~~ dbService ~~~ queryService ~~~ navService
-    end
-    App --> Dependencies
-    classDef deps fill:none
-    class Dependencies deps
+```
+["isLoading true", "search dune", "isLoading false", "error offline"]
 ```
 
-Even navigation is a dependency. `navService.showDetail(id)` is a call
-whose caller does not know which node answers, and cross-feature arrows
-are forbidden. The state a route writes lives at the root, and callers
-get closures. A node's own sheet or stack is its own state.
-
-**4. Evidence.** What does it do at its edge? One sequence diagram per
-acceptance criterion that crosses a boundary. Arrows into the node are
-the *when*. Arrows out are the log, one entry each, in order. The test
-asserts those names, whole and in order, and each value as its author
-sees fit. Behavior renders in the PR next
-to structure. A diagram and a test that disagree are an unreviewed
-change.
-
-```mermaid
-%% Evidence: Search · Parent: Tabs (../MAP.md)
-%% Given: searchAPI offline
-sequenceDiagram
-    User->>Search: submit "dune"
-    Search->>isLoading: true
-    Search->>searchAPI.search: dune
-    searchAPI.search-->>Search: throws offline
-    Search->>isLoading: false
-    Search->>error: offline
-```
+The test hosts the node in a scenario that hands it logging bindings
+and logging closures, drives it with real input, and compares the two
+arrays. Refactor the node and the log cannot change. Only a changed
+requirement can.
 
 ## Hypermodular
 
-One mermaid is one module is one boundary. No map knows more than one
-level. The whole app reconstructs by merging nodes on their names, so
-the global architecture view is derived and not maintained by hand.
-Hand-maintained architecture docs rot. A derived view can only reveal
-disagreements between maps, which are exactly the bugs you want
-surfaced.
+One node is one module is one boundary. A node knows one level, what
+it is handed and the children it creates. Each node is tested alone,
+and the composition works because every edge between two nodes is
+data.
 
-Contracts are duplicated on purpose. A node's full label appears in its
-parent's map and in its own. That is double-entry bookkeeping. The
-merge compares the copies, and a mismatch is a detected, unreviewed
-design change.
+No map of the app is drawn and kept. Hand-maintained architecture docs
+rot. The code is kept as nodes of dependencies, so the tree, each
+node's contract, and the app's dependencies are read off the code, and
+a drawing of them is made from the code when someone asks for one.
 
 ## Use it
 
-- **Claude app / Cowork**: save `hypermodular/SKILL.md` and
-  `data-coupling/SKILL.md` as skills, then ask Claude to "map this project", "plan this app top-down", or
-  "review this view".
-- **Claude Code CLI**: symlink (or copy) this repo's `hypermodular/`,
-  `data-coupling/`, and `xcode-project/` folders into `~/.claude/skills/`, and swift-core-flow's
-  `skill/` folder as `swift-core-flow` if you build with the macros, or
-  work in a repo containing `APP-MAP.md`. `AGENTS.md` here teaches the rules to any
-  agent that reads it (Cursor, Codex), and `CLAUDE.md` is one line
-  importing it.
-- **Reverse-engineering**: point the skill at an existing codebase and
-  it extracts the maps. The first map of a legacy project is a free
-  architecture review.
+- **Claude app / Cowork**: save `data-coupling/SKILL.md` as a skill,
+  then ask Claude to "plan this app top-down", "review this view", or
+  "convert this screen".
+- **Claude Code CLI**: symlink (or copy) this repo's `data-coupling/`
+  and `xcode-project/` folders into `~/.claude/skills/`, and
+  swift-core-flow's `skill/` folder as `swift-core-flow` if you build
+  with the macros. `AGENTS.md` here teaches the rules to any agent that
+  reads it (Cursor, Codex), and `CLAUDE.md` is one line importing it.
+- **An existing codebase**: point the skill at it and it walks the
+  code from the entry point down and reports what it finds. The first
+  walk of a legacy project is a free architecture review.
 
 ## The shelf
 
@@ -170,15 +128,13 @@ design change.
   mechanics: macros for the functional-core / imperative-shell split,
   the execution log, and a hosted UI-test host that asserts it.
   Its `skill/SKILL.md` is the adoption skill, the method mechanized.
-- **data-coupling** (this repo, `data-coupling/`), the code: the node
-  model, lifting, the shell/core cut by hand or with `@Shell`, the
-  execution log, the data coupling layer and the module graph, and
-  converting a codebase that already exists.
+- **data-coupling** (this repo, `data-coupling/`), the method: the
+  order of work, the node model, lifting, the shell/core cut by hand or
+  with `@Shell`, the execution log, the data coupling layer and the
+  module graph, and converting a codebase that already exists.
 - **xcode-project** (this repo, `xcode-project/`), the project file:
   a `generate.sh` that writes an app's Xcode project from nothing with
   Apple's `xcrun xcodeproj`.
-- **hypermodular** (this repo, `hypermodular/`), the method: draw the
-  maps, develop top-down, let evidence keep everyone honest.
 
 ## Origin
 

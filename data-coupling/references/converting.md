@@ -1,27 +1,77 @@
 # Converting: a codebase that already exists
 
-The legacy job on the code side. The app works, it was written around
-objects, and it is to come under the method without stopping.
-`hypermodular/references/reverse-engineering.md` maps such a codebase.
-This file converts its code. Map first. The map gives every feature an
-address, and its findings, a value set below the root, a decision in a
-surprising node, are the worklist.
+The legacy job. The app works, it was written around objects, and it
+is to come under the method without stopping. Read the code first, by
+the walk below. The walk gives every feature an address, and its
+findings, a value set below the root, a decision in a surprising
+node, are the worklist.
 
 Read this when a ViewModel, a store, a coordinator, a reducer, or a
 dependency container is in front of you and the task is to bring the
 screen it serves under the method, or to add a feature beside it.
+
+## The walk
+
+A layered codebase, UI, ViewModel, service, repository, networking,
+has a vertical axis, and it means existence, what had to be built
+before what. The method's vertical means authority, who decides and
+what they ask of the world. The two do not line up, and the nodes are
+not bent to mirror the layers that happen to be there. A feature
+smeared across five layers, present everywhere and constructible
+nowhere, becomes one node with an address, and the layers it was
+smeared across become, at most, contracts the root sets. Find the
+decisions, not the directories.
+
+Walk the instantiation graph from the entry point downward, every
+`@main`, then what each constructs, then what those construct. Each
+shipped `@main` is the root of a tree of its own, and a test host is
+none. Apply the rule for a node while walking, not after an
+inventory. A subtree is a node of its own only when it joins the app
+lifecycle on its own, and everything else collapses into its parent
+as furniture (`SKILL.md`, "Build"). Find every I/O touchpoint,
+network, storage, environment, timers, notifications, launch
+arguments, and attribute each to the node that decides it. The
+service behind it becomes a contract, named for the boundary and not
+for the technology.
+
+A ViewModel, a store, or a presenter found on the walk is the node's
+contract in object form, and it is read as one. It holds state and
+the behavior that mutates it and nothing else. Each stored property
+is own state or a binding the node was handed, each method that calls
+a service is a call to a contract, each method that writes shared
+state is a write through a binding, and each closure the parent gave
+it is a callback. The object itself is no node and no contract. The
+view it drove and the object are one node, and the table below takes
+it apart.
+
+Then check that values are set at the root only. Every place a
+service enters the environment below the root is a finding, the most
+common one in a layered codebase and the one most worth reporting
+first. Report what the walk found before converting anything: which
+nodes the features turned out to be, which of them had been spread
+across layers with nothing to construct, more contracts than the
+feature count suggests, modules that share so many types that they
+are one module in disguise, a decision that lives in a surprising
+node, components nobody mounts. Say what each would take to fix, and
+leave the ruling to the owner. Nothing is drawn and kept. The
+findings are the worklist.
+
+A log is not read out of legacy code. One is declared only where the
+code already carries a pinned log, an existing test that asserts a
+sequence. The behavior of legacy code is what it does, not what
+someone decided.
 
 ## One node at a time
 
 Nothing is rewritten at once, and the app ships after every step. A
 converted node's edge is data, values, bindings, and closures, so it
 sits beside code that is not converted yet and neither side knows. The
-unit of work is one node of the map.
+unit of work is one node.
 
 A node's criteria are agreed with the owner before it is converted, and
-declared as evidence, as the hypermodular skill has it. The code is
-not the source of a criterion. Legacy code shows what it does, not
-what someone decided.
+declared as logs before its code changes (`SKILL.md`, "Build"). The
+code is not the source of a criterion. Legacy code shows what it
+does, not what someone decided.
 
 ## Two kinds of legacy view
 
@@ -84,9 +134,9 @@ The reducer is the view. An `Effect` is an awaited closure, and a
 
 ## The order for one node
 
-1. Find the node on the map and read its label. The label lists what
-   the converted node may call and write.
-2. Agree its criteria and declare the evidence.
+1. Find the node on the walk and list what it calls and writes. That
+   list is what the converted node may call and write.
+2. Agree its criteria and declare the logs.
 3. Write the core from the screen. It compiles against nothing.
 4. For each service the object called, add the closure to a contract
    in the layer, with its no-op default. The node that calls it
@@ -97,10 +147,10 @@ The reducer is the view. An `Effect` is an awaited closure, and a
 6. At the root, set the contract's live value by wrapping the service
    that already exists in the contract's closures. The service is not
    touched.
-7. Write the scenario, drive it, and make the log match the evidence.
+7. Write the scenario, drive it, and make the log match the
+   declaration.
 8. Point the parent at the new node. Delete the object, its protocol,
    its mock, and the tests that asserted its published state.
-9. Update the map in the same commit.
 
 ## Worked example
 
@@ -244,8 +294,8 @@ A closure the root sets is a plain call into the service. It starts no
   child as before, object and all, until the child's turn.
 - **A contract and a root that is not yet the root.** A contract is set
   at the root from the first node that reads it. Where the app has been
-  setting values lower down, that is a finding the map already lists,
-  and each conversion moves one contract up.
+  setting values lower down, that is a finding the walk already
+  lists, and each conversion moves one contract up.
 
 ## What the old habits propose instead
 
@@ -263,9 +313,9 @@ breaks a rule `SKILL.md` already states.
   view.
 - **A protocol for the service**, so it can be mocked.
 - **Converting the services first, from the bottom up.** The layers are
-  the order things were built in. The map's order is authority, and a
-  contract's signature comes from the node that calls it, so the nodes
-  go first and the cylinders last.
+  the order things were built in. The method's order is authority, and
+  a contract's signature comes from the node that calls it, so the
+  nodes go first and the dependencies last.
 - **A coordinator renamed a router.** Navigation across features is one
   call to a contract.
 
@@ -279,8 +329,7 @@ nothing, and practicality outranks the rule.
 
 ## Checklist
 
-- [ ] The node was on the map, and its evidence was declared, before
-      its code changed.
+- [ ] The node's logs were declared before its code changed.
 - [ ] No object owns the screen's state or its actions. No
       `@StateObject`, `@ObservedObject`, or `@EnvironmentObject` is
       left in the node.
@@ -290,4 +339,4 @@ nothing, and practicality outranks the rule.
       layer, set at the root, and the service behind it is unchanged.
 - [ ] Nothing starts work at creation, and every `Task` is held.
 - [ ] The object, its protocol, its mock, and its state-asserting tests
-      are deleted in the same commit, and the map is updated in it.
+      are deleted in the same commit.

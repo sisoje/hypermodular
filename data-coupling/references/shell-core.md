@@ -357,7 +357,7 @@ screen. Its entire relationship to the outside world is a handful of
 these, all visible in its property list. No hidden service locator, no
 ambient singleton, nothing a comment has to remind you to register. A
 contract's no-op default is all three shapes stubbed, and a test
-overrides every closure the node's label names.
+overrides every closure the node calls.
 
 `async` is the I/O marker for what the core awaits. A black hole is
 synchronous because the core does not await it. The root's closure
@@ -671,7 +671,7 @@ Capturing the view keeps the storage alive and defeats the teardown
 cancel. Capture the contract, `[photoService]`, and call
 `photoService.load(item)` inside it, not the closure,
 `[load = photoService.load]`, which reads as a read of the contract
-and not as the call the label names. A child that starts the work receives the slot as a
+and not as a call to it. A child that starts the work receives the slot as a
 `Binding<Task<Void, Never>?>`, `$save`, and its write cancels and logs
 the same way.
 
@@ -725,10 +725,10 @@ own.
     core is written by hand from the screen, the shell is written by
     hand above it, and that shell carries `@Shell`. The macro's cut of
     the shell proves the real shell, its state writes, its wiring into
-    the core, and its contract calls, in one log. The evidence blocks
+    the core, and its contract calls, in one log. The declared logs
     are proven on the shell's generated `Core`, so the scenario is owed
     to that one. The hand-written core is constructed from literals in
-    its preview, and gets a scenario of its own only when a block is
+    its preview, and gets a scenario of its own only when a log is
     declared on it. A hand-written shell without the macro is proven
     only through its contracts.
   - Without the library the cut is by hand.

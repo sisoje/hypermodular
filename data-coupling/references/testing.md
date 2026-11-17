@@ -54,7 +54,7 @@ By the shape of the boundary (`shell-core.md`):
 | async effect that can fail | a stub per edge case (a value, an error, a delay), one test each |
 
 A contract's no-op default already stubs all three shapes. A test
-overrides every closure the node's label names. The test wants the evidence,
+overrides every closure the node calls. The test wants the evidence,
 not the effect.
 
 ## Direct construction, and why it is not the test
@@ -248,7 +248,7 @@ assertion would be testing SwiftUI itself.
 
 **Assert the order the criterion names.** Where two writes are
 interchangeable the test sorts them into one fixed order before
-comparing, duplicates kept, and the block shows that order. Over-specify and the
+comparing, by name and then by value, duplicates kept. Over-specify and the
 test breaks on refactors again, at depth one.
 
 **Silence is evidence.** No `books` entry means the failure wrote
@@ -361,7 +361,7 @@ a view-layer observer replaying history.
   stub's answer as its default, and handed to the contract,
   `AddressService(save: save)`. The wrapper exists so that no scenario
   writes a logger by hand, and no payload is formatted to make the log
-  read like the block.
+  read as the criterion spells it.
 - **`@TestFocusState`** keeps native focus behavior and logs
   programmatic writes. `@TestEnvironment(\.dismiss)` logs each call
   and runs the real action. That is the "did it really dismiss" test

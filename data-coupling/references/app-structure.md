@@ -10,11 +10,6 @@ again per app.
 
 ```
 AddressForm/
-  APP-MAP.md                         the whole app, drawn by the checker, then the root's three diagrams
-  Maps/
-    AddressScreen/MAP.md             one folder per node, named for the node,
-    AddressScreen/Save.md            a file per flow, one evidence block each
-    AddressScreen/AddressForm/Save.md   each child's inside its parent's; a leaf has flows and no MAP.md
   Packages/
     DataCoupling/                    the layer: Models/ Values/ Enums/ Services/
     AppCore/                         the nodes, their cores, transformers, and rules
@@ -31,18 +26,17 @@ AddressForm/
   .gitignore                         xcuserdata/, *.xcworkspace, DerivedData/, .build/
 ```
 
-The root of the repository shows what the app is made of, the root
-map, the maps, and the packages. The app itself is one thin folder
-among them, `App/`, since it is only the composition root. The rest
+The root of the repository shows what the app is made of, the
+packages. The app itself is one thin folder beside them, `App/`,
+since it is only the composition root. The rest
 of the app is `AppCore`, every node from the top one down and the
 scenarios, shells and cores alike. It knows no implementation exists,
 which makes it the app's core, and the app target, the one place that
 builds the live values, is its shell. The Xcode
 project is written into `App/` by the script beside it, and both are
-committed. The node maps are one folder, `Maps/`, apart from the code,
-and `APP-MAP.md` is the one map file at the root. Every package is a
-folder under `Packages/`, and every dependency is a folder under
-`Packages/Dependencies/`.
+committed. Every package is a folder under `Packages/`, and every
+dependency is a folder under `Packages/Dependencies/`. No map of the
+app is kept. The tree and the dependencies are read off the code.
 
 ## Who sees whom
 
@@ -165,8 +159,8 @@ struct AddressFileInjector: ViewModifier {
 - **Its logic is internal functions** the closures call, here
   `write(_:to:)`, each taking its inputs as parameters.
 - **The modifier's type is named for its package**,
-  `AddressFileInjector`. The map checker reads a type by its name, so
-  two types of one name in two packages read as one.
+  `AddressFileInjector`. A type is found by its name, so two
+  modifiers in two packages do not share one.
 - **A derived dependency** declares `@Environment` reads of its
   ingredients on that modifier. Their contracts and entries are in the
   layer, so it imports no other dependency.
@@ -266,7 +260,7 @@ synchronized with disk, so a new file needs no change to the script. A
 new dependency is one `pkg add-local` and one `pkg link`.
 
 No scheme is written. Xcode creates one per target. From `App/`, the
-app builds and the evidence tests run with these two commands, the
+app builds and the log tests run with these two commands, the
 second building the test host first.
 
 ```sh
@@ -279,11 +273,11 @@ brief or the machine gives.
 
 ## The test side
 
-- **The checker** runs from the repo root over every source folder,
-  `python3 <mapping skill>/scripts/mapcheck.py . --sources Packages App`,
-  and passes at zero errors and nothing unverified. `--write` is added
-  after a map changes, to redraw the whole-app diagram. It skips build
-  folders, `.build`, `DerivedData`, `SourcePackages`.
+- **The habit check** runs from the repo root over every source
+  folder, `python3 <this skill>/scripts/habits.py Packages App`, and
+  passes at zero errors. A warning left standing is reported with its
+  reason. It skips build folders, `.build`, `DerivedData`,
+  `SourcePackages`.
 - **Plain tests** of pure calculations and transformers are in
   `AppCore/Tests/`, run with `swift test`. No view runtime. The
   package builds for the Mac to run them, so a modifier that exists
@@ -292,8 +286,9 @@ brief or the machine gives.
   package, run with `swift test` there. It calls the internal function
   the closure calls, `write(_:to:)`, through `@testable import`, and
   the real file is written.
-- **Evidence tests** are the UI-test bundle, one test class per node,
-  one method per evidence block. The bundle's application is the test
+- **Log tests** are the UI-test bundle, one test class per node,
+  one method per acceptance criterion, each asserting the log the
+  criterion declares. The bundle's application is the test
   host, whose whole `main.swift` is `HostApp<TestScenario>.main()`.
   They run in the iPhone simulator, not against a Mac app, and
   nothing scripts the Mac's own interface.
@@ -327,8 +322,7 @@ brief or the machine gives.
       function, and a test target with its integration test.
 - [ ] The app target is one `@main` file in `App/`, with no exports
       file.
-- [ ] `APP-MAP.md` is at the repo root, and every node's map is under
-      `Maps/`, one folder per node.
+- [ ] `habits.py` reports no error over `Packages` and `App`.
 - [ ] The project is written by `App/generate.sh` with `xcrun
       xcodeproj`, both are committed, and the test host and the
       UI-test bundle sit beside the app target.

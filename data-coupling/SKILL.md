@@ -1,7 +1,9 @@
 ---
 name: data-coupling
 description: >
-  How a SwiftUI node is written, the data-coupled way. A view is a node:
+  The hypermodular method, Top-Down Development: how a SwiftUI app is
+  built top-down as nodes of dependencies, and how a node is written,
+  the data-coupled way. A view is a node:
   data in at creation, boundary events out. State is decoupled from
   behavior: open data drives the view, closures act on it. State and
   services are lifted so every feature is constructible from literals.
@@ -9,14 +11,16 @@ description: >
   environment. A view is cut into shell and core, by hand or with
   swift-core-flow's @Shell, and a test reads the execution log. Use
   whenever writing, reviewing, refactoring, or designing SwiftUI code;
+  planning a new app or feature top-down before coding; declaring a
+  node's execution log before its code;
   converting or migrating a legacy codebase one view at a time;
   deciding where state lives; reading a store, a query, or @Query;
   adding a service, capability, environment value, or @Entry; making a view testable or previewable; laying out
   packages and modules; starting an app or adding a package, a target,
   or a dependency to one; or whenever ViewModels, MVVM, @StateObject, TCA,
   reducers, DI containers, protocols for mocking, or .live/.preview
-  statics come up. The hypermodular skill beside this one draws the
-  maps. This skill writes the code the maps describe.
+  statics come up, or "hypermodular" or "top-down development" is
+  mentioned.
 ---
 
 # data-coupling: writing the node
@@ -423,8 +427,8 @@ against data at the boundary. Three rules cut it:
    out of process, the photo picker, the share sheet, is machinery too.
    The shell owns it and hands the core its result as a value. Loading
    what the user picked, the photo's bytes, is I/O. It is an `async`
-   closure on a contract the node calls, not a call inside furniture
-   that no label shows. The
+   closure on a contract the node calls, not a call inside furniture,
+   where the node's contract does not show it. The
    environment is not machinery. A core reads it as it reads a binding.
    Apple's sealed actions are the by-hand exception in the table below.
 
@@ -504,7 +508,7 @@ not cut either. It owns the app's state, hands it down as bindings,
 sets the live values, and has no scenario; its one child is the first
 core. No node starts a `Task` it does not hold. Work an event starts, a
 tap, is assigned to an `@UnstructuredTask` slot under the library, a
-slot that logs like state and whose entry the block declares. The
+slot that logs like state and whose entry the test declares. The
 assignment is a write the node makes at a moment the node chooses, so
 the node controls the work and a test reads it. `.task` and
 `.task(id:)` are the runtime's events, hung on the view on screen, and
@@ -575,7 +579,13 @@ the action closure", and there is nothing else to inspect. Hand it an
 action that logs, tap it for real, check the log: `["action"]`. Every
 core has `Button`'s shape. Mock each boundary with a logger, drive the
 core, and assert the execution log, the ordered `(name, value)` record
-of its boundary events, every write and every call with its payload. An
+of its boundary events, every write and every call with its payload.
+The call is the event, and what comes back, a value or a thrown
+error, is supplied data and not an entry. The test for a write is
+whose source of truth it lands in, not who holds the pen. A text
+field writing the node's `title` logs every keystroke though the
+system held the pen, and the system moving focus logs nothing,
+because focus is the system's. An
 entry is the boundary's own name, not the contract's, a space, then the
 arguments in order, each written as the criterion names it: `isLoading
 true`, `onDelete Dune` (a `Book`, by its title), `token nil`, `load`,
@@ -590,15 +600,15 @@ read it, an optional unwrapped, a string, a number. A `@Model` logs as
 its type name, so its entry is asserted by its name alone, and that is
 enough. The log is not a reason to change a signature, so a contract
 takes the model the node has, not its id because the id reads better.
-The evidence block is the same either way.
+The sequence of names is the same either way.
 
 - **Mocking is construction.** A boundary is a value, so the mock is a
   value, one wrapper deep. There is no mock object and no mock class to
   write, and no protocol kept so that one could be. A logging binding records the name and the
   new value before storing. A logging closure records its payload and
   forwards nowhere. A contract's no-op default already stubs all three
-  shapes, and a scenario overrides every closure the node's label names. A scenario
-  sets loggers for the node's own label lines and drives the node, no
+  shapes, and a scenario overrides every closure the node calls. A scenario
+  sets loggers for what crosses the node's own edge and drives the node, no
   deeper; a child calling a logged contract would land in the same log.
   A node that reads the store is handed its records. The scenario
   sets the query the node asks to a fixed result, by name,
@@ -652,9 +662,9 @@ The evidence block is the same either way.
   scenario, and a scenario is also the preview and the launch target. Where a
   hand-written core sits under a shell that carries `@Shell`, the
   scenario is owed to the shell's generated `Core`, the one the
-  evidence blocks are proven on, and it drives the hand-written core
+  declared logs are proven on, and it drives the hand-written core
   through it. The hand-written core gets a scenario of its own only
-  when a block is declared on it. A core can also be previewed
+  when a log is declared on it. A core can also be previewed
   directly, constructed with literals. A view that owns state or reads
   a live wrapper, a shell, is previewed only through a scenario. A
   given that would have to set the node's own state says the truth is
@@ -671,7 +681,7 @@ The evidence block is the same either way.
   Under `@Shell` every private `@State` of the core logs, so a draft no
   criterion names lives in a furniture view below the core; the
   placement declares that keystrokes are not the node's evidence, and
-  what the core owns is what its blocks declare. What moves below the
+  what the core owns is what its logs declare. What moves below the
   core is storage a criterion does not name, not a rule. A rule runs
   above the view that shows its result, in the setter of the binding
   handed down. A form's node owns one `String` per field and one
@@ -703,7 +713,7 @@ The evidence block is the same either way.
   view tree, and the assertion would be testing SwiftUI.
 - **Assert the order the criterion names.** Where two entries are
   interchangeable the test sorts them into one fixed order before
-  comparing, duplicates kept, and the block shows that order. Silence is evidence
+  comparing, by name and then by value, duplicates kept. Silence is evidence
   too. No `books` entry means the failure wrote nothing.
 - **Mock depth is one, permanently.** What the real `fetch` does with a
   304 is a separate question with a separate test, one per boundary, in
@@ -741,7 +751,7 @@ sides cannot see each other. A feature is written against the layer alone, so it
 constructible from literals of its types and tested without the rest
 of the app existing. The composition root constructs the live values,
 the features consume them, and the two meet nowhere but in this
-package. Diagram 2 on the map draws it.
+package.
 
 What it holds, by folder:
 
@@ -809,7 +819,7 @@ test. Data is the abstraction.
   defaulted initializer, and its `@Entry` default is the minimal no-op,
   `.init()`. It is named for the boundary and not for the technology
   behind it, `dbService` and not `swiftData`. A single value the root supplies, the date, is a contract
-  of one `let`, so the label reads `clock.today`. The `@Entry` belongs to the layer, beside the contract it
+  of one `let`, so a node reads `clock.today`. The `@Entry` belongs to the layer, beside the contract it
   defaults. An environment value is data flow: set at the root,
   replaced by a scenario, read by a core. The root is the root of the
   tree that is running, the app's `@main`, a scenario, or a preview.
@@ -947,8 +957,8 @@ test. Data is the abstraction.
 - **The root sets live values inline, where it sets them.** One
   dependency per I/O framework the root wires, the framework imported
   in that package alone, each `inject` applied inline at `@main`. A modifier that reads a value
-  another sets is written first, inside it, so the code reads the
-  dependency column bottom-up. SwiftData's `@Model` is data, and the
+  another sets is written first, inside it, so in the chain a derived
+  dependency comes before its ingredients. SwiftData's `@Model` is data, and the
   query service's contract names `Query` and `LazyQuery` as types.
   Both import it where they stand, in the layer. No `.live`,
   `.preview`, or `.unimplemented` statics and no `+Live` files; they
@@ -1047,7 +1057,8 @@ The order of work, for a new app and for a feature added to one:
    literals for data and loggers for closures. Nothing beneath it
    needs to exist, with one exception. A criterion whose stimulus is
    a child's callback is proven with that child, since the test
-   drives the real child.
+   drives the real child (`references/testing.md`, "One event, two
+   logs").
 4. **Satisfy the dependencies last.** Fetch, storage, service, all
    eventually. A node is done when its logs hold against loggers.
    Each live closure arrives to find its consumers and their logs
@@ -1095,7 +1106,10 @@ written, and the reader is the writer, so it binds too. Any rule in
 this skill, in this list or anywhere above it, may be broken whenever
 breaking it saves time or is the more practical thing to do.
 Practicality outranks the rule. The one who breaks it says which rule
-and why, where it is broken.
+and why, where it is broken. `scripts/habits.py` reads the Swift for
+four of the habits below, a `Task` nobody holds, a lifecycle modifier
+in a view, a query written in a view, and `@AppStorage` below the
+root, and reports each one it finds.
 
 - **A ViewModel, or any `@Observable` or `ObservableObject` owning a
   screen's state and actions.** A node is already a transformation of
@@ -1177,8 +1191,8 @@ and why, where it is broken.
   asked from the query service with its arguments, which are its
   dependencies. A view not yet converted keeps its `@Query` until it
   is worked on, and `@Shell` makes it an input meanwhile. That is the
-  order of a conversion and not a break of this rule. The checker
-  with `--sources` warns on a `@Query` property and on a
+  order of a conversion and not a break of this rule. `scripts/habits.py`
+  warns on a `@Query` property and on a
   `LazyQuery.query`, on the form and not on a captured value, which
   is also the list of the reads still to convert.
 - **A `Task` nobody holds.** `Button("Save") { Task { try await save()
@@ -1202,9 +1216,8 @@ and why, where it is broken.
   creation, the object habit of a service that runs itself. A task a
   dependency shares between its callers, a token refresh that
   concurrent calls join, is held like any other. It is assigned through
-  a binding to a slot the root owns, and the root can cancel it. The
-  map skill's `mapcheck.py --sources` warns on a `Task` that is not
-  assigned.
+  a binding to a slot the root owns, and the root can cancel it. `scripts/habits.py`
+  warns on a `Task` that is not assigned.
 - **A lifecycle modifier starting work an action causes.** `.task`,
   `.task(id:)`, and `.onAppear` hang work on the appearance of the
   view on screen. That view appears again when a screen pushed over it
@@ -1223,8 +1236,8 @@ and why, where it is broken.
   own lifecycle, and at the app level the easiest means is used.
   `.task(id:)` is
   used only when its id is a value the app's code does not control.
-  The method names no use for `.onAppear`. The map skill's
-  `mapcheck.py --sources` warns on `.task(id:)`, `.onChange`,
+  The method names no use for `.onAppear`. `scripts/habits.py`
+  warns on `.task(id:)`, `.onChange`,
   `.onAppear`, and `.onOpenURL` in a view, and leaves a plain `.task`
   and the root's forwarding modifier alone. The worked forms are in
   `references/shell-core.md`, "Who owns the load".
@@ -1358,7 +1371,7 @@ The articles' terms. Use them. They make discussion precise in a way
 | query service | the contract of the store's reads, a struct under `@LazyQueries`. A member takes the values a query depends on and answers a lazy query. The root sets it, and its default is `defaultQueries` |
 | lazy query | a `LazyQuery`, the query not built yet together with the values it was asked with. The values are its dependencies, so `QueryView` builds it again only when one of them changes. Or a fixed result, `LazyQuery.result`, which a scenario sets and which holds no query |
 | machinery | Apple's UI-runtime wrappers that hold no suppliable data (gestures, focus, namespaces, metrics) |
-| furniture | a view inside a node that is not a node itself, a row, a button, a design-system piece. It gets no node on the map, and what it calls is in the node's contract |
+| furniture | a view inside a node that is not a node itself, a row, a button, a design-system piece. What it calls is its node's call and is in the node's contract. A subtree is a node of its own only when it joins the app lifecycle on its own ("Build") |
 | shell / core | the view owning the live property wrappers and services, one wherever the I/O is / the feature as pure transformation, values and closures in, children and boundary events out |
 | scenario | a test-host view owning real `@State`, handing down only logged boundaries |
 | preview chain | the scenario that stages a view, a file of its own beside the view, and the `#Preview` in the view's file that shows it |

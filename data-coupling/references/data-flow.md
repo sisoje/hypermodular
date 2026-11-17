@@ -658,7 +658,7 @@ method's own claim, and it is the first place to doubt.
 |---|---|---|
 | A node is a transformation, coupled to the others only by the values that flow | a process in a dataflow network, coupled only by streams of values. A Kahn process may keep state of its own and runs on. A node value keeps none and is made again each wave | Kahn 1974; Wadge and Ashcroft 1985; Morrison |
 | Data coupling, the loosest coupling that works | data coupling | Yourdon and Constantine 1979 |
-| The map, a node, an arrow, and the dependencies at the app's edge | a data flow diagram, a process, a data flow, and the terminators, the sources and sinks outside the system. Its data store is the one dependency that is the store | DeMarco 1978 |
+| The tree of nodes, what a parent hands a child, and the dependencies at the app's edge | a data flow diagram, a process, a data flow, and the terminators, the sources and sinks outside the system. Its data store is the one dependency that is the store | DeMarco 1978 |
 | Hide a design decision, how a thing is represented or done. Do not hide the state | information hiding. Parnas hides the decision that may change. Leaving the state open is this method's reading | Parnas 1972 |
 | What can be computed from a source of truth is computed and not stored. A seed is a stored copy | accidental state, state that could be derived, against essential state | Moseley and Marks 2006 |
 | A wave re-runs the transformations whose inputs changed | change propagation, the mechanism in general. It says nothing of SwiftUI's own scheduling | Acar 2005 |
