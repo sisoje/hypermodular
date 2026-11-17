@@ -3147,7 +3147,25 @@
     on its label. The compiler holds a parent's call site and a
     child's initializer together, and a call for which a scenario
     sets no logger is no longer reported by anything. The rulings
-    above keep the maps as they were written.
+    above keep the maps as they were written. Measured on fresh
+    Sonnet at medium effort. The five cold reads of the code skill
+    gave 6 of 6, 6 of 6, 10 of 10, 8 of 8, and on
+    `comprehension-prompt-5.md` 8 of 8, with the author page of its
+    brief opened through `navService` from both tabs. The address
+    list brief drew no map. `habits.py` read 20 files with 0 errors
+    and 0 warnings, the store's 2 tests passed, `generate.sh` twice
+    was byte-identical, the app built for the simulator, and its 11
+    UI tests passed, each gate rerun by hand. That run took 496
+    seconds and 192k tokens. The same brief with the maps, earlier
+    the same day, took 926 seconds and 234k tokens and had 8 UI
+    tests. The run wrote its logs in the same pass as the code,
+    corrected two of them to what the runtime did, and said so. Two
+    gaps the reads found are older than this ruling. The skill does
+    not say how the navigation contract is built or which node
+    answers a route, so a load started through it was put in the
+    `App`, which has no scenario. And a fixed result ignores the
+    values a query is asked with, so no test shows that a node asks
+    with the right ones.
   - **The test array**, ruled: the whole log, one equality, so an
     unnamed call fails; where the requirement names no order the test
     sorts those entries into one fixed order before comparing (F31);

@@ -898,7 +898,9 @@ test. Data is the abstraction.
   state is lifted, and `navService` appears, when another node must
   open the same destination, or when the event must be handled while
   the stack's owner is not mounted. Then the listener sits in a node
-  that is mounted, and that node calls `navService`.
+  that is mounted, and that node calls `navService`. A screen that
+  shows because state changed, the login screen after the token is
+  cleared, is a projection of that state and takes no route.
 - **Data carries no behavior.** Models are stored `var` properties
   with defaults and a public initializer, so `.init()` is the empty
   one. A conformance that adds no behavior is fine on a model,
@@ -1043,8 +1045,8 @@ The order of work, for a new app and for a feature added to one:
    alternatives and name the decisions, and say what you were unsure
    of, a cut, a capability that might be two, a node that might be
    furniture. Those are the owner's to rule on. Where nobody is there
-   to agree it, as in an engine run, the agent decides and reports
-   the tree as its proposal.
+   to agree it, as when an agent builds an app from a brief alone,
+   the agent decides and reports the tree as its proposal.
 2. **Declare the logs.** For every node, one expected log for each
    acceptance criterion, before any code. A node that calls a
    contract or a callback, or writes a binding it was handed, and has
@@ -1107,9 +1109,9 @@ this skill, in this list or anywhere above it, may be broken whenever
 breaking it saves time or is the more practical thing to do.
 Practicality outranks the rule. The one who breaks it says which rule
 and why, where it is broken. `scripts/habits.py` reads the Swift for
-four of the habits below, a `Task` nobody holds, a lifecycle modifier
-in a view, a query written in a view, and `@AppStorage` below the
-root, and reports each one it finds.
+three of the habits below, a `Task` nobody holds, a lifecycle
+modifier in a view, and a query written in a view, and for an
+`@AppStorage` below the root, and reports each one it finds.
 
 - **A ViewModel, or any `@Observable` or `ObservableObject` owning a
   screen's state and actions.** A node is already a transformation of
