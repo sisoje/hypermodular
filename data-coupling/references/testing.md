@@ -205,7 +205,8 @@ constructed, from values, with nothing under it.
 
 The stateless feature couples to nothing but data, and that makes the
 product owner's words literal code. *Given* names constructor
-arguments and stubs. *When* names an interaction, a closure call driven directly
+arguments, stubs, what a query delivers, and what a source the node
+materializes holds. *When* names an interaction, a closure call driven directly
 or by a real tap. *Then* names boundary events. "Given an empty
 library, when the user submits a title, then the book is saved" is a
 construction, a tap, and a log assertion, with no translation through
@@ -230,6 +231,12 @@ The system moving focus logs nothing, because focus is the system's.
 Programmatic focus moves are the component's own decisions, and those
 log.
 
+**The call is the event.** A boundary call logs under the closure's
+name with its arguments, whatever the closure's shape, a
+fire-and-forget command, an `async throws` fetch, a returning query
+to the world. What comes back, a value or a thrown error, is supplied
+data and not an entry.
+
 **Test the action, not the aftermath.** SwiftUI views are ephemeral
 values. The runtime owns the state, and the model is view, action, next
 view. A core test verifies that an action executed with the right
@@ -247,6 +254,31 @@ test breaks on refactors again, at depth one.
 **Silence is evidence.** No `books` entry means the failure wrote
 nothing. Record the behavior as-is. Two writes per keystroke is
 `TextField`'s behavior, and the log keeps it.
+
+**A workflow is a rule.** When a later call consumes an earlier
+call's result, or a failure triggers a compensating call, the node
+that decides the later call declares both in one log. The stub
+supplies the result or the failure, and the compensation is the next
+entry. A log of the happy path alone is not it. A multi-step protocol
+is a node of its own exactly when the rule for a node makes it one.
+
+**One event, two logs.** A parent and its child are tested apart,
+and the same physical event is in both logs, at different edges. The
+user swipes a book away. In `BookShelf`'s log that is `onDelete
+Dune`, a callback it was handed. In `Library`'s log it is
+`deleteBook Dune`, a call at the parent's edge. The child owns its
+callback and the parent owns the call. They are separate tests of
+separate nodes and not double-counting. A parent's log names what
+crosses the parent's edge, and the child is furniture from there.
+The callback is the one way an event reaches a parent from inside
+its own tree, so the parent's scenario hosts the real child and the
+test drives it. A flow's event reaches a listener from outside its
+own tree, and a control in the scenario produces it.
+
+**A call made on appearance is in every log of the node.** The first
+load of the screen at launch is such a call. The scenario mounts the
+node each time and the whole log is compared, so every test of that
+node has the call at its start.
 
 **Mock depth is one, permanently.** Everything that enters a core is a
 value, closures included, so every mock is a value. The mock of
@@ -271,12 +303,23 @@ collaborators, internal conversations a refactor is free to reshuffle.
 The log names only the events the acceptance criterion already names.
 Refactor the core and the log cannot change. Only a changed requirement
 can. Interaction was not the brittleness. Interaction with internals
-was.
+was. This is Cooper's rule, test the public interface because
+internals have no refactoring-stable contract, inherited and not
+refuted. Data coupling gives every node such a contract, its
+initializer and its boundary events, so the rule applies at every
+node, and none is tested through its internals. Moving state across
+the core's edge, into or out of furniture, is not a refactor. It
+changes what the node declares.
 
 **The log is exhaustive by construction.** A core captures nothing it
 was not handed, so its parameters are its only channel outward.
 Instrument them all and no effect escapes unlogged. The effect needs no
-witness.
+witness. A write re-creates the node. The value that wrote dies in
+the wave it triggers, while an action it started runs on, and the
+writes after its awaits land in the successor's storage. So a write's
+consequence does not come back to the value that made it. The result
+arrives as a successor's creation inputs, because the network is
+reactive so the nodes do not have to be.
 
 ## Getting the log across the process boundary
 

@@ -40,8 +40,8 @@ node at one moment, its creation, through the initializer or the
 environment. Everything else it does, a write or a call, is a boundary
 event. That is the whole model, and everything in
 this skill is that model applied: to where state lives, to what a
-service is, to how a view is cut and tested, and to how the modules of
-an app meet.
+service is, to how a view is cut and tested, to how the modules of
+an app meet, and to the order an app is built in.
 
 Three sources this file was distilled from. What wins, in order: a
 ruling recorded in the repo's `TODO.md`, then this file, then the
@@ -165,6 +165,13 @@ below is one of them applied.
    missing, and the call site shows it before any test runs. The
    construction is the scenario's, where the environment resolves; a
    unit bundle constructs the same core and sees only defaults.
+
+The method's reach is set by material, not by framework. It holds
+wherever the unit is a value constructible from literals. SwiftUI made
+the view one, which is why this skill is written in SwiftUI. It fails
+on any node built from objects that own state and the behavior that
+mutates it, a ViewModel, however reactive the pipeline around them. A
+model class read as data is a value to it.
 
 ## Model: a node in a network
 
@@ -800,10 +807,14 @@ test. Data is the abstraction.
   there to project.
 - **A contract is a struct of closures, lets, or bindings** with a
   defaulted initializer, and its `@Entry` default is the minimal no-op,
-  `.init()`. A single value the root supplies, the date, is a contract
+  `.init()`. It is named for the boundary and not for the technology
+  behind it, `dbService` and not `swiftData`. A single value the root supplies, the date, is a contract
   of one `let`, so the label reads `clock.today`. The `@Entry` belongs to the layer, beside the contract it
   defaults. An environment value is data flow: set at the root,
-  replaced by a scenario, read by a core. A closure in the environment
+  replaced by a scenario, read by a core. The root is the root of the
+  tree that is running, the app's `@main`, a scenario, or a preview.
+  It sets every app-provided value its tree reads, and nothing below
+  it sets one. A closure in the environment
   is fine. It cannot be compared, so setting a contract again
   invalidates the nodes that read it, and a contract is set high in
   the tree, at the root, where that is rare. The nodes that consume it dictate its signature, not the
@@ -861,6 +872,23 @@ test. Data is the abstraction.
   can tell. The contract exists before anything implements it, so a
   feature is built and tested against the struct before a server
   answers. `grep URLSession` finds one file.
+- **Navigation across features is a call to a contract.** A node
+  opens a screen of another feature by calling the navigation
+  contract with a route and data, `navService.showDetail(bookId)`. It
+  does not construct that screen, and it does not know which node
+  answers. The contract's closures write navigation state the root
+  owns, and which node answers a route is composed up the tree. A
+  node's own sheet or stack is its own state, lifted only when
+  another node must drive it. A system event a node subscribes to, a
+  notification tap, a deep link, does not by itself make navigation
+  cross-feature. The node that owns the stack may subscribe and write
+  its own navigation state. Moving that decision out of the node,
+  into a router or a service beneath it so that the view only
+  displays, is the object reflex. The node is the transformation. The
+  state is lifted, and `navService` appears, when another node must
+  open the same destination, or when the event must be handled while
+  the stack's owner is not mounted. Then the listener sits in a node
+  that is mounted, and that node calls `navService`.
 - **Data carries no behavior.** Models are stored `var` properties
   with defaults and a public initializer, so `.init()` is the empty
   one. A conformance that adds no behavior is fine on a model,
@@ -894,7 +922,11 @@ test. Data is the abstraction.
   dependency derived from contracts already set, a sync engine built
   on the backend and the store, is a package there too. It reads its
   ingredients from the environment by their types in the layer, so it
-  imports no other dependency. A dependency imports the layer, platform
+  imports no other dependency. A consequence every write carries, a
+  reminder scheduled for each saved record, is the root's composition,
+  a derived `dbService` built over `reminderService` as its
+  ingredient, and not the same call repeated in each node that
+  writes. A dependency imports the layer, platform
   frameworks, and the transport or SDK library it wraps, and nothing
   else of yours. It imports neither `AppCore` nor another
   dependency. The package boundary is what holds that. A modifier file
@@ -939,10 +971,108 @@ test. Data is the abstraction.
   read. A closure can only be called. A contract is not split for size.
   A struct of three hundred closures holds no state and no invariant,
   and a node that calls one is coupled to one signature. A smaller
-  record sliced off for a feature is taste, not rescue.
+  record sliced off for a feature is taste, not rescue. Read
+  consumption diagnostically. Features that consume many of the same
+  types are one feature in disguise, and a type consumed everywhere
+  is core domain, expensive to change.
 
 The graph, the composition root, flow versus injection, the capability
 shapes, and when a protocol wins are in `references/modules.md`.
+
+## Build: top-down
+
+TDD here means Top-Down Development. An app is a tree of behavior
+that someone with authority decided, the product owner, the designer,
+whoever owns what the thing is. It is not an object graph and not a
+backlog. The owner decides the structure, the structure dictates the
+signatures, and the implementations satisfy them. Development flows
+from the root toward the leaves, and each node's log is declared
+before its code. Three rules hold the order.
+
+1. **Build top-down.** Implement a node only after its parent exists.
+   The vertical axis is authority, not existence. The parent dictates
+   the child's signature and the child satisfies it. A service's
+   signature is dictated by its callers, not by its implementation. A
+   change of mind at the top has one place to land, and everything
+   below that no longer fits stops compiling instead of drifting. A
+   feature has an address. It is a node, a type in a file of its
+   name.
+2. **Respect the contract.** A node's contract is in its code, what
+   its initializer takes and what it reads from the environment. When
+   working on a node, touch only that node's own code and the
+   capabilities its contract names. Needing one it does not name
+   means stopping and proposing the change first, to the node's
+   initializer or to a contract in the layer. That diff is the design
+   review.
+3. **Evidence, not effects.** A node's behavior is declared as data,
+   these values in, this execution log out. Declare the log before
+   implementing, as the array a test of the node expects, one test
+   for each acceptance criterion. Implementation means making the
+   declaration hold. Do not observe effects behind a boundary, and do
+   not simulate behavior. A stub that returns supplied data simulates
+   nothing. A boundary in a test is a logger, and checking a node is
+   comparing two values.
+
+**A node is a collapsed subtree.** A screen with all its furniture,
+the rows, the buttons, the design-system pieces, is one node, and the
+node's contract is what crosses its edge. A row or a button that
+calls a closure handed to it is still furniture, and the call is its
+node's. A subtree is a node of its own only when it joins the app
+lifecycle on its own, with own outliving state, appearance work, a
+navigation destination, or its own boundary call or callback. A view
+modifier follows the same rule. It is a node only if it calls a
+contract or a callback, and one with own state alone is furniture. A
+transformer is not a node either. It lives inside the node whose
+state it reads.
+
+The order of work, for a new app and for a feature added to one:
+
+1. **Decide the tree.** Which nodes there are, what each is handed,
+   and which contracts the app needs. Agree it with the owner before
+   anything is built. A list of the nodes is cheap to change, so offer
+   alternatives and name the decisions, and say what you were unsure
+   of, a cut, a capability that might be two, a node that might be
+   furniture. Those are the owner's to rule on. Where nobody is there
+   to agree it, as in an engine run, the agent decides and reports
+   the tree as its proposal.
+2. **Declare the logs.** For every node, one expected log for each
+   acceptance criterion, before any code. A node that calls a
+   contract or a callback, or writes a binding it was handed, and has
+   no declared log is not ready to build. A node that only reads, a
+   decision node that shows one child or another, has no log and owes
+   none.
+3. **Build root-down**, laid out as `references/app-structure.md`
+   gives it. For each node, its declared logs hold, the test compares
+   two values and passes, before the next node is started. Hand it
+   literals for data and loggers for closures. Nothing beneath it
+   needs to exist, with one exception. A criterion whose stimulus is
+   a child's callback is proven with that child, since the test
+   drives the real child.
+4. **Satisfy the dependencies last.** Fetch, storage, service, all
+   eventually. A node is done when its logs hold against loggers.
+   Each live closure arrives to find its consumers and their logs
+   already written, and is tested once, for real, in the one
+   integration test of its package.
+
+The alternative is the one everybody knows. Build from the bottom, and
+you do not know when a layer is finished. Nothing above it exists yet
+to ask it for anything, so its shape is a guess, and the guess is
+checked only when the screen finally runs. Top-down inverts that. Each
+implementation arrives to find its consumer, and its consumer's log,
+already written, so it is finished the moment that log holds.
+
+A change that moves a decision, changes a contract, adds a
+capability, or changes what a node does at its edge changes that
+node's declared logs in the same commit. Where an app asks for
+something no rule covers, no rule is made up on the spot. The thing
+is built the plainest way that fits the rules that do apply, and the
+gap is reported, with the place in the skill that fell short.
+
+Nothing is drawn and kept beside the code. The code is kept as nodes
+of dependencies, each node naming what it is handed and what it reads,
+so the tree, the contracts, and the dependencies are read off the
+code. A drawing of them is made from the code when someone asks for
+one, and it is not kept.
 
 ## swift-core-flow
 
