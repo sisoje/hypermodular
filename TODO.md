@@ -3218,6 +3218,14 @@
     made by the server is this case. Both are in the table of older
     names. A garden run after it wrote four store writes that return
     nothing, every gate green.
+  - **F117, what is random is the shell's.** 2026-11-17. The garden
+    run after F116 gave its model a default of `UUID()`, unsure that
+    it was allowed. The owner: "generally random things like uuid and
+    date need to be isolated dude its a shell... so some service
+    maybe?". The skill had this for the date and not for an id. A new
+    id is kept out of a node and out of a model's default, and a
+    contract can answer it, so a scenario can fix it. No run has built
+    that form yet.
   - **The test array**, ruled: the whole log, one equality, so an
     unnamed call fails; where the requirement names no order the test
     sorts those entries into one fixed order before comparing (F31);

@@ -671,6 +671,7 @@ method's own claim, and it is the first place to doubt.
 | A binding is handed where the receiver writes. What it only reads is a fact | least privilege. Each part is given the least access that its job needs, here the read without the write | Saltzer and Schroeder 1975 |
 | A read of the store is a query asked from a service, apart from the contract that writes. The values it is asked with are its dependencies, and it is built again only when one of them changes | command and query separation, a query answers and changes nothing, a command changes and answers nothing, and a memo function, a function that keeps its last result under the arguments it was called with. Keeping the query unbuilt until a view asks, and making its arguments the key, is this method's | Meyer 1988; Michie 1968 |
 | A closure of a contract either does something or answers something, and not both. A write returns nothing, and the id a later step needs is in the data the node hands over | command and query separation, held for every operation and not only the store's. A create that returns the id the server made is the known case against it, and the answer given there is that the caller supplies the id and the create returns nothing | Meyer 1988; Fowler 2005; Seemann 2014 |
+| The date, a new id, a random number are the shell's, and reach the core as data a scenario can fix | non-determinism is impurity. Code that is not deterministic is kept with the I/O, apart from the pure code that decides | Wlaschin 2020; Seemann 2020 |
 
 ## Where the model came from
 

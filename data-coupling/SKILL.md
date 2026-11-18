@@ -1147,7 +1147,11 @@ calls and no scenario of the node sets.
   written to the temporary directory, is still a contract. The clock is
   not a constant to use directly either. The current date is a fact an
   ancestor owns and hands down, a `let` or an environment value, not a
-  closure the node calls, so a scenario can fix it. A delay the node
+  closure the node calls, so a scenario can fix it. A new id is not a
+  constant either. A UUID is random, and what is random or changes
+  with time is the shell's, like I/O. It is kept out of a node and
+  out of a model's default, and a contract can answer it, so a
+  scenario can fix it. A delay the node
   awaits is an async effect, a closure the scenario stubs to return at
   once or not at all. A repeating tick is a stream that a contract's
   closure returns. Its default finishes at once, and a scenario feeds
