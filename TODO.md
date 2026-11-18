@@ -3202,6 +3202,22 @@
     the tree" is replaced by that. And on the state behind it: "in
     general we use navigation path and so on". The state is a
     navigation path owned above, and the closure appends a route.
+  - **F116, a closure does or answers, and not both.** 2026-11-17. A
+    garden run made the store's insert return the id it minted, on the
+    sentence in `AGENTS.md` that a write may return a result. That
+    sentence came from a run on 2026-11-09 and was no ruling. The
+    view discarded the value. The owner: "it looks wrong why view
+    needs return value, because view may not even be there any longer
+    after the insert?", and "function that does something and returns
+    something is not normal, it does side effects and we want to
+    isolate core from shell". The sentence is replaced. A closure that
+    does has a side effect and returns nothing, one that answers
+    changes nothing, and the id a later step needs is in the data the
+    node hands over. Read against the literature on his word. It is
+    Meyer's command and query separation, and Seemann's post on ids
+    made by the server is this case. Both are in the table of older
+    names. A garden run after it wrote four store writes that return
+    nothing, every gate green.
   - **The test array**, ruled: the whole log, one equality, so an
     unnamed call fails; where the requirement names no order the test
     sorts those entries into one fixed order before comparing (F31);

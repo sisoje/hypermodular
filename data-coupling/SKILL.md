@@ -557,7 +557,14 @@ in and how a test stands in for it:
 The core's need decides the shape. Awaited, it is an async effect.
 Fired and forgotten, a black hole. The same `save` can be either.
 `async` is the I/O marker for what the core awaits. A black hole is
-synchronous because the core does not await it. The root's closure
+synchronous because the core does not await it. A closure either
+does something or answers something, and not both. One that does, a
+write, a send, a schedule, has a side effect and returns nothing. The
+node may not be there any longer when the work is done, so nothing
+comes back to it. One that answers, a load, a search, changes nothing
+and returns what the node awaits. What a later step needs from a
+write, the id of a new record, is in the data the node hands over.
+The root's closure
 starts no `Task` for it. Creation is not lifecycle. The root builds
 values and sets them, and that is all a closure set there does when it
 is called, a plain call into the service. Work is started by a node,
@@ -1418,6 +1425,12 @@ source its row names.
 - Scott Wlaschin, [Six approaches to dependency injection](https://fsharpforfunandprofit.com/posts/dependencies/)
   and [Designing with capabilities](https://fsharpforfunandprofit.com/cap/)
 - Mark Seemann, [Impureim sandwich](https://blog.ploeh.dk/2020/03/02/impureim-sandwich/)
+  and [CQS versus server generated IDs](https://blog.ploeh.dk/2014/08/11/cqs-versus-server-generated-ids/),
+  a create that returns nothing
+- Bertrand Meyer, *Object-Oriented Software Construction* (1988), and
+  Martin Fowler, [CommandQuerySeparation](https://www.martinfowler.com/bliki/CommandQuerySeparation.html),
+  a command changes and returns nothing, a query returns and changes
+  nothing
 - Gary Bernhardt, [Boundaries](https://www.destroyallsoftware.com/talks/boundaries)
 - Apple, [Data Flow Through SwiftUI](https://developer.apple.com/videos/play/wwdc2019/226/)
   (WWDC19) and [Demystify SwiftUI](https://developer.apple.com/videos/play/wwdc2021/10022/)

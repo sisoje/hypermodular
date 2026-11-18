@@ -183,8 +183,10 @@ Every artifact describes one boundary, its own.
   has. The root's
   `@AppStorage` reaches features as bindings, through the init or the
   `settings` contract. Only consumption couples: a call logs, a read
-  does not. `dbService` is writes only; a write may return a result, an
-  id or an error.
+  does not. `dbService` is writes only. A closure either does
+  something or answers something, and not both. A write returns
+  nothing, since the node may be gone when it is done, and an id a
+  later step needs is in the data the node hands over.
 - **A node is a collapsed subtree.** View furniture (rows, buttons,
   design-system pieces) is not a node. The contract is what crosses
   the node's edge. A subtree is a node of its own only when it joins the app

@@ -670,6 +670,7 @@ method's own claim, and it is the first place to doubt.
 | No information is lost where a value enters the app. The boundary keeps the whole value, and narrowing is a projection made afterwards | rawness. The data kept is the rawest form available, since the questions asked of it later are not known when it arrives, and every narrower view is derived from it. The source says it of a store of records. Applying it to a value at an app's boundary is this method's | Marz and Warren 2015 |
 | A binding is handed where the receiver writes. What it only reads is a fact | least privilege. Each part is given the least access that its job needs, here the read without the write | Saltzer and Schroeder 1975 |
 | A read of the store is a query asked from a service, apart from the contract that writes. The values it is asked with are its dependencies, and it is built again only when one of them changes | command and query separation, a query answers and changes nothing, a command changes and answers nothing, and a memo function, a function that keeps its last result under the arguments it was called with. Keeping the query unbuilt until a view asks, and making its arguments the key, is this method's | Meyer 1988; Michie 1968 |
+| A closure of a contract either does something or answers something, and not both. A write returns nothing, and the id a later step needs is in the data the node hands over | command and query separation, held for every operation and not only the store's. A create that returns the id the server made is the known case against it, and the answer given there is that the caller supplies the id and the create returns nothing | Meyer 1988; Fowler 2005; Seemann 2014 |
 
 ## Where the model came from
 
@@ -700,6 +701,9 @@ method's own claim, and it is the first place to doubt.
   [Succeeding at Reactive Architecture](https://www.youtube.com/watch?v=YyWKczrfxW4) (NDC London 2023)
 - Bertrand Meyer, *Object-Oriented Software Construction* (Prentice
   Hall, 1988), command and query separation
+- Martin Fowler, [CommandQuerySeparation](https://www.martinfowler.com/bliki/CommandQuerySeparation.html)
+  (2005); Mark Seemann, [CQS versus server generated IDs](https://blog.ploeh.dk/2014/08/11/cqs-versus-server-generated-ids/)
+  (2014), a create that returns nothing, the caller supplying the id
 - Donald Michie, "'Memo' Functions and Machine Learning" (Nature 218,
   1968), a function that remembers what it answered for its arguments
 - Ben Moseley & Peter Marks, [Out of the Tar Pit](https://curtclifton.net/papers/MoseleyMarks06a.pdf) (2006)
