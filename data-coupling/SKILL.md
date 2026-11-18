@@ -815,6 +815,13 @@ test. Data is the abstraction.
   closures. No dependency is a special case. Each one follows this
   same principle, Robert Martin's dependency inversion.
   `references/modules.md` shows both parts in code.
+- **A library is a dependency like any other.** Its use is kept apart
+  from its construction, so `AppCore` works without the real one. A
+  feature may import a library where it needs to see its types and
+  the data it hands back. Seeing is not coupling. Using the real one
+  is. In most cases the library's own type travels as it is, and
+  importing it is simpler than a copy of it in a struct of the app's,
+  a DTO. Whether a DTO earns its place is a judgment.
 - **No information is lost where a value enters the app.** This is
   the first principle of the data flow. The code at a boundary keeps
   or forwards what the system or a service handed it, the whole
@@ -970,7 +977,7 @@ test. Data is the abstraction.
   package's own test target. The tree, the manifests, and the project
   file are in `references/app-structure.md`.
 - **The root sets live values inline, where it sets them.** One
-  dependency per I/O framework the root wires, the framework imported
+  dependency per I/O framework the root wires, the real one used
   in that package alone, each `inject` applied inline at `@main`. A modifier that reads a value
   another sets is written first, inside it, so in the chain a derived
   dependency comes before its ingredients. SwiftData's `@Model` is data, and the

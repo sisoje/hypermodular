@@ -155,7 +155,10 @@ Every artifact describes one boundary, its own.
   closures, lets, or bindings. Every dependency has two parts. How it
   is constructed is the app's knowledge, the inputs the root supplies.
   How it is used is its capabilities, the contract's members, and
-  they are all a feature sees. No protocols, no classes, no reference
+  they are all a feature sees. A library is a dependency like any
+  other, so `AppCore` works without the real one. A feature may
+  import a library to see its types. Seeing is not coupling, using
+  the real one is. No protocols, no classes, no reference
   types, with the three protocol cases and the two class cases, data
   that earns it and a framework delegate, the code skill names. Setting =
   putting a value into the environment at the root. A dependency that

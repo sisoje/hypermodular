@@ -3226,6 +3226,20 @@
     id is kept out of a node and out of a model's default, and a
     contract can answer it, so a scenario can fix it. No run has built
     that form yet.
+  - **F118, a library is a dependency like any other.** 2026-11-18.
+    The owner, on the expenses app's libraries: "each of those libs
+    we need to abstract is usage from construction remember? so
+    appcore can function without real deal... seing a lib is fine
+    remember, using is coupling, but using the real one is coupling,
+    seing its data flow is not coupling". On importing: "importin lib
+    if necesary to see the types is fine", and "importing a lib to
+    see its data and flow is fine and better than using DTO objects",
+    with "there should be judgement - in most cases DTO is bad and
+    import is simpler". Two sentences contradicted this and are
+    changed. `modules.md` allowed system bridges in `AppCore`, and the
+    root's bullet said a framework is imported in its package alone.
+    How a feature shows a screen the system owns, a UIKit controller,
+    is not written. It is not measured and not ruled.
   - **The test array**, ruled: the whole log, one equality, so an
     unnamed call fails; where the requirement names no order the test
     sorts those entries into one fixed order before comparing (F31);

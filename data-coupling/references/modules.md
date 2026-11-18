@@ -272,9 +272,9 @@ meet only through data, wired by the environment at runtime.
 
 - **`AppCore`** holds all screens and feature logic plus a pure shared
   layer: side-effect-free calculators, extensions on the layer's types,
-  pure components. SwiftData reads in shells and system bridges
-  (`UIViewControllerRepresentable`) are allowed. Ambient I/O (system
-  frameworks, files, the network) is not. That goes through a contract.
+  pure components. SwiftData reads in shells are allowed. Ambient I/O
+  (system frameworks, files, the network) is not. That goes through a
+  contract. `AppCore` may import a framework to see its types.
 - **Model-free presentation** (`CommonUI`) does not depend on the data
   layer. Design-system pieces take values, not models.
 - **A dependency** is a package under `Packages/Dependencies/`, one
