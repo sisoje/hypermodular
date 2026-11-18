@@ -604,8 +604,8 @@ is two arrays, names and values. The names are the contract, asserted
 whole and in order. The sequence is what the test proves, and the
 values matter less. A value is asserted where the test's author can
 read it, an optional unwrapped, a string, a number. A `@Model` logs as
-its type name, so its entry is asserted by its name alone, and that is
-enough. The log is not a reason to change a signature, so a contract
+its type name with its module before it, `DataCoupling.Book`, so its
+entry is asserted by its name alone, and that is enough. The log is not a reason to change a signature, so a contract
 takes the model the node has, not its id because the id reads better.
 The sequence of names is the same either way.
 
