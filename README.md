@@ -7,14 +7,16 @@ app is built top-down as nodes of dependencies. Each node is declared
 by the log it must produce before its code is written, and tested
 alone with nothing under it.
 
-This repo is a top-down app-making engine for agents, in two skills.
+This repo is a top-down app-making engine for agents, in three skills.
 `data-coupling/` is the method: how an app is built from the root
 down, how a SwiftUI node is written, cut into shell and core, tested
 by its execution log, and how an app's modules meet through one data
 layer. `xcode-project/` is the project file, written by a script with
-Apple's `xcrun xcodeproj`. Point Claude, or any agent that reads a
-`SKILL.md`, at either one and it knows that part of the method. Point
-it at both and it writes the app, root down, each node proven by its
+Apple's `xcrun xcodeproj`. `app-intents/` is how Siri, Shortcuts, and
+a widget's button reach such an app, an intent as data the system
+fills and runs. Point Claude, or any agent that reads a
+`SKILL.md`, at any one and it knows that part of the method. Point
+it at the first two and it writes the app, root down, each node proven by its
 log before the next is started, or with the child whose callback its
 criterion starts with.
 
@@ -104,8 +106,8 @@ a drawing of them is made from the code when someone asks for one.
 - **Claude app / Cowork**: save `data-coupling/SKILL.md` as a skill,
   then ask Claude to "plan this app top-down", "review this view", or
   "convert this screen".
-- **Claude Code CLI**: symlink (or copy) this repo's `data-coupling/`
-  and `xcode-project/` folders into `~/.claude/skills/`, and
+- **Claude Code CLI**: symlink (or copy) this repo's `data-coupling/`,
+  `xcode-project/`, and `app-intents/` folders into `~/.claude/skills/`, and
   swift-core-flow's `skill/` folder as `swift-core-flow` if you build
   with the macros. `AGENTS.md` here teaches the rules to any agent that
   reads it (Cursor, Codex), and `CLAUDE.md` is one line importing it.
@@ -135,6 +137,14 @@ a drawing of them is made from the code when someone asks for one.
 - **xcode-project** (this repo, `xcode-project/`), the project file:
   a `generate.sh` that writes an app's Xcode project from nothing with
   Apple's `xcrun xcodeproj`.
+- **app-intents** (this repo, `app-intents/`), App Intents in the
+  method. An intent is data the system fills and runs, declared in
+  the data layer with its entity and the entity's query. The root has
+  three words for them, `register`, `inject`, and `redirect`. One
+  that opens the app reaches the tree through SwiftUI's
+  `.onAppIntentExecution`, redirected whole into a flow, and one with
+  no screen calls a contract the root registered at launch. Each is
+  tested by its log.
 
 ## Origin
 

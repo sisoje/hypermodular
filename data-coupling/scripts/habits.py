@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""habits: five habits of the code skill, read from the Swift.
+"""habits: six habits of the code skill, read from the Swift.
 
   a Task nobody holds (F37)          a Task expression that is not assigned,
                                      returned, or awaited
@@ -19,11 +19,15 @@
                                      is not reported, and neither is a call
                                      in a file that declares the App or a
                                      ViewModifier, the root's wiring
+  a flow the root does not collect   a flow declared with @FlowUp and no
+  (F119)                             .collectFlow of it in the file that
+                                     declares the App. Read only when the
+                                     folders given hold an App
   @AppStorage below the root (F32)   @AppStorage in a file that declares no App
 
-The first four are warnings, since a rule may be broken on purpose,
+The first five are warnings, since a rule may be broken on purpose,
 and a run reports each one it leaves standing with the reason. The
-fifth is an error. The reading is textual. The code is written by the
+sixth is an error. The reading is textual. The code is written by the
 method, so its forms are few.
 
 Usage: habits.py DIR [DIR ...]   (exit 1 on any error)
@@ -44,6 +48,8 @@ ENVIRONMENT = re.compile(r"@Environment\(\\\.(\w+)\)\s*(?:(?:private|fileprivate
 QUERY_MEMBER = re.compile(r"\bvar\s+(\w+)\s*:[^\n]*->\s*LazyQuery\s*<")   # a member of a query service
 QUERY_ASKED = re.compile(r"\bQueryView\s*\(\s*$")   # QueryView(service.member(...)), a query asked from the service
 SCENARIO = re.compile(r"\b(?:struct|class|enum)\s+\w+Scenario\b")
+FLOW = re.compile(r"@FlowUp\s+(?:(?:public|package|internal)\s+)?var\s+(\w+)")   # a flow's name
+COLLECT = re.compile(r"\.collectFlow\(\s*\\\.(\w+)\s*\)")
 
 errors, warnings = [], []
 
@@ -107,12 +113,24 @@ def check_calls(texts):
                     reported.add((key, member))
                     warnings.append(f"{p.name}: a call no scenario{whose} sets, '{key}.{member}' (F114: an unset contract runs its no-op default, so the call is in no log)")
 
+def check_flows(texts):
+    """A flow nobody collects above the node that calls it answers with its default and reaches no listener.
+    Each flow declared with @FlowUp is looked for as `.collectFlow(\\.name)` in the file that declares the App."""
+    roots = [t for t in texts.values() if APP.search(t)]
+    if not roots: return   # a package read alone has no root to check against
+    collected = {name for t in roots for name in COLLECT.findall(t)}
+    for p, text in texts.items():
+        for name in FLOW.findall(text):
+            if name not in collected:
+                warnings.append(f"{p.name}: a flow the root does not collect, '{name}' (F119: every flow has its collectFlow in the App's body, after every inject modifier)")
+
 def main(dirs):
     files = [p for d in dirs for p in sorted(Path(d).rglob("*.swift"))
              if not any(part.startswith(".") or part in SKIPPED_DIRS for part in p.relative_to(d).parts)]
     texts = {p: strip_comments(p.read_text()) for p in files}
     for p, text in texts.items(): check(p, text)
     check_calls(texts)
+    check_flows(texts)
     for e in errors: print(f"ERROR    {e}")
     for w in warnings: print(f"WARNING  {w}")
     print(f"\n{len(files)} Swift files, {len(errors)} errors, {len(warnings)} warnings")

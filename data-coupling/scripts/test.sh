@@ -1,6 +1,6 @@
 #!/bin/sh
 # Regression test for habits.py: the clean fixture reports nothing, and
-# the broken fixture reports exactly the one error and eight warnings
+# the broken fixture reports exactly the one error and nine warnings
 # planted in it.
 set -e
 cd "$(dirname "$0")"
@@ -16,6 +16,7 @@ BookList.swift: a query written in a view, 'let sorted = LazyQuery.query { (desc
 BookListScenario.swift: a query written in a view, 'let byTitle = LazyQuery.query { Query(sort: \Boo' (F110: a read of the store is a query asked from the query service)
 AddBookField.swift: a call no scenario sets, 'bookStore.insert' (F114: an unset contract runs its no-op default, so the call is in no log)
 BookList.swift: a call no scenario of BookList sets, 'bookStore.delete' (F114: an unset contract runs its no-op default, so the call is in no log)
+Dependencies.swift: a flow the root does not collect, 'deeplink' (F119: every flow has its collectFlow in the App's body, after every inject modifier)
 WANT
 diff /tmp/habits-want.txt /tmp/habits-got.txt && echo "all planted findings caught, nothing extra" || { echo "FAIL: findings differ"; exit 1; }
 python3 habits.py fixtures/broken > /dev/null && { echo "FAIL: an error should exit 1"; exit 1; } || echo "an error exits 1"

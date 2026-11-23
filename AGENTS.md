@@ -18,18 +18,22 @@ disk).
 ## What this repo is
 
 A top-down app-making engine for agents, as a method in one skill
-and a second small skill beside it. `data-coupling/` is the method:
+and two small skills beside it. `data-coupling/` is the method:
 how an app is built top-down as nodes of dependencies, how a SwiftUI
 node is written, cut into shell and core, tested by its execution
 log, and how an app's modules meet through one data layer.
 `xcode-project/` is for the one tool the engine needs that agents do
 not know, Apple's `xcrun xcodeproj`, with which a `generate.sh`
-writes an app's Xcode project. There is no build step. The
+writes an app's Xcode project. `app-intents/` is how App Intents meet
+the method, an intent as data the system fills and runs, declared at
+the data level (F122, F123, F124). There is no
+build step. The
 deliverable is the doctrine. The one piece of code is
 `data-coupling/scripts/habits.py`, which reads the Swift and reports
 a `Task` nobody holds, a lifecycle modifier in a view, a query
 written in a view, a closure of a contract that a node calls and no
-scenario of the node sets, and `@AppStorage` below the root
+scenario of the node sets, a flow the root does not collect, and
+`@AppStorage` below the root
 (`scripts/test.sh` beside it runs its fixtures). No map of an app is drawn and kept
 (F113). The code is kept as nodes of dependencies, each node naming
 what it is handed and what it reads, so the tree and the dependencies
@@ -127,6 +131,22 @@ Every artifact describes one boundary, its own.
   to what a feature uses is a projection made afterwards, where the
   whole value is still held. A binding is handed only where the
   receiver writes the value. What it only reads is a fact.
+- **No information is lost along the flow.** What travels through a
+  stream, a flow, a contract's closure, or a thrown error travels
+  whole to the node that uses it, and that node reads the part it
+  needs there. A value is not turned into a smaller one on the way
+  for no reason. Narrowing is still what a parent does for a child.
+- **An error is kept as it was thrown.** The node that catches it
+  writes the error itself to state, `(any Error)?`, and the screen
+  reads its text from it. A dependency throws what its framework
+  threw. Where a boundary adds what it knows, its error holds the
+  original. `try?` is written only where the screen has nothing to
+  show for a failure.
+- **A value no scenario can construct travels in an enum of two
+  cases**, `real` with the system's value whole and `fixed` with what
+  a scenario writes in its place, as a `LazyQuery` is a query or a
+  fixed result. Its fields are read through a pure extension over
+  both cases. A value the app can construct travels as itself.
 - **The system is heard in one place.** The rule is general. When the
   event or the data behind a modifier comes from outside the app, the
   node that carries the modifier is a shell. Recognize the case by the
@@ -135,6 +155,34 @@ Every artifact describes one boundary, its own.
   examples. Declare a `@FlowUp` flow, forward the event into it from
   one modifier at the root, and write the handling as a core that
   listens with `.onFlow`, so its scenario emits the flow.
+- **Every flow is collected at the root.** Each `@FlowUp` flow has
+  its `.collectFlow` in the `App`'s `body`, after every `inject`
+  modifier, so each injector sits inside every collector. A flow the
+  root does not collect calls nobody, with no error. A scenario is
+  the root of its own tree and applies the collectors its node needs.
+- **An intent is data the system fills and runs.** It is declared at
+  the data level, in the layer, with its entity and the entity's
+  query, and `AppCore` keeps only the features, which are built
+  top-down. The layer holds no behavior, with one exception, a method
+  Apple's protocol requires of such a type. It calls contracts of the
+  layer and has a plain test there. The root serves intents with
+  three words. `register` in `App.init` gives an intent and a query
+  the contracts they read with `@Dependency`, since a launch for an
+  intent with no screen runs `App.init` and builds no scene. `register`
+  opens nothing. It hands Apple a provider for each contract, the
+  provider opens the store with a plain `try` when an intent asks,
+  and what it throws reaches whoever ran the intent, so the root
+  handles no error. `inject`
+  in `body` gives the views the same contracts, over the store
+  SwiftUI holds for the scene. `redirect` in `body`
+  is the modifier of the one dependency that hears an intent SwiftUI
+  hands to the scene, and it sends the intent, whole, into the one
+  flow `appIntent`. That dependency is built for iOS only, so no file
+  checks the platform. An entity holds a
+  reference to the store and reads through `@ComputedProperty`, and
+  copies no field. All of it is written in the app, and
+  swift-core-flow has no part made for App Intents. Detail:
+  `app-intents/SKILL.md`.
 - **No state seeded from an input.** What is built from an input
   follows the input and is kept while the input does not change. The
   handler of the event that mounts the node, or of the one that
@@ -164,12 +212,19 @@ Every artifact describes one boundary, its own.
   putting a value into the environment at the root. A dependency that
   does I/O is its own package under `Packages/Dependencies/`, however
   small. It sees the data coupling layer and what it wraps, not a
-  feature, not another dependency, and it exposes one public
-  `inject` view modifier. The layer re-exports swift-core-flow and
+  feature, not another dependency, and it exposes `inject` for the
+  view tree, and `register` for `App.init` where an App Intent or an
+  entity's query reads one of its contracts. The layer re-exports
+  swift-core-flow and
   `AppCore` re-exports the layer, so a feature file imports neither.
   Deriving = building a new value from values already there. No
   `.live`, `.preview`, or `.unimplemented` statics and no `+Live`
-  files. The root builds the live value inline where it sets it. The
+  files. The live value is built inside the type that sets the
+  contract, the dependency's injector. It is a struct over the
+  ingredient, the model context, a base URL, with each capability as
+  a method, and the contract is projected from the methods, by a
+  computed property or by `@Capability`. No free function takes the
+  ingredient as a parameter to build the contract. The
   default is the minimal no-op and serves previews and tests. Detail:
   `data-coupling/references/modules.md`.
 - **A read of the store is a query asked from the query service.**
@@ -297,5 +352,7 @@ three readers ran it on 2026-11-09 and their findings are under F32 in
 
 - `data-coupling/` in this repo: what a node's implementation should
   look like. The model, the cut, the log, the layer.
+- `app-intents/` in this repo: how an App Intent meets the method,
+  the root's three words, and an intent tested by its log.
 - `sisoje/swift-core-flow`: the shell/core split and execution-log
   testing, mechanized as Swift macros.

@@ -561,7 +561,7 @@ feature, a method the `.task` calls:
 struct LoadingShelf: View {
     @Binding var books: [Book]
     @Binding var isLoading: Bool
-    @Binding var error: String?
+    @Binding var error: (any Error)?
     let load: () async throws -> [Book]
 
     var body: some View {
@@ -573,14 +573,19 @@ struct LoadingShelf: View {
 
     func reload() async {
         isLoading = true
-        let loaded = try? await load()
+        var loaded: [Book]?
+        var failure: (any Error)?
+        do { loaded = try await load() } catch { failure = error }
         guard !Task.isCancelled else { return }  // a cancelled flow writes nothing more
         isLoading = false
-        error = loaded == nil ? "offline" : nil
+        error = failure
         if let loaded { books = loaded }
     }
 }
 ```
+
+The error is written to state as it was thrown. What the screen says
+about it, "offline", is read from the error where the text is shown.
 
 The `.task` hangs above the stack, on a node that does not leave. Hung
 on a list inside the stack or under a tab, it would run again each

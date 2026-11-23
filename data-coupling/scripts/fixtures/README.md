@@ -4,10 +4,11 @@ Swift stubs of a reading list, never compiled.
 
 - `clean/`: the method's forms. The root holds the `@AppStorage` keys,
   the list asks the query service, `SaveButton` holds its task in a
-  slot, the root's modifier sets the contracts, and each view that
+  slot, the root's modifier sets the contracts, the root collects the
+  one flow the layer declares, and each view that
   calls the store has a scenario that sets the closure it calls.
   Nothing is reported. Usable as examples.
-- `broken/`: one error and eight warnings planted. `BookList` holds an
+- `broken/`: one error and nine warnings planted. `BookList` holds an
   `@AppStorage` key below the root (F32). `BookList` and
   `BookListScenario` each make a `LazyQuery.query` in the view (F110).
   `Furniture` carries two lifecycle modifiers (F77 to F81).
@@ -21,6 +22,8 @@ Swift stubs of a reading list, never compiled.
   scenario of `BookDetail` sets that closure, for its own view, which
   raises nothing and does not cover the list. `AddBookField` calls the
   store's insert, and no scenario names the view or sets the closure.
+  The layer declares a flow, `deeplink`, and the root does not
+  collect it (F119).
   Wrong on purpose, not an example.
 
 `sh scripts/test.sh` asserts that the clean fixture reports nothing

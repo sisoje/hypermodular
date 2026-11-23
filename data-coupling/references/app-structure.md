@@ -44,7 +44,7 @@ app is kept. The tree and the dependencies are read off the code.
 |---|---|---|
 | `DataCoupling` | swift-core-flow, which it re-exports, and nothing of yours | models, values, enums, contracts with their `@Entry` |
 | `AppCore` | `DataCoupling`, and a model-free presentation package if there is one | the top node of its tree, `public` with a `public init()` written out, and `TestScenario` |
-| a dependency | `DataCoupling`, platform frameworks, the transport or SDK library it wraps | one `inject` view modifier |
+| a dependency | `DataCoupling`, platform frameworks, the transport or SDK library it wraps | its `inject` view modifier, and `register` where an App Intent or an entity's query reads one of its contracts |
 | the app target | `AppCore` and every dependency | nothing |
 | the test host | `AppCore`, `CoreFlowUITestHost` | nothing |
 | the UI-test bundle | `CoreFlowUITesting`, and `AppCore` to name the cases | nothing |
@@ -120,8 +120,10 @@ a package needs.
 
 ## A dependency package
 
-One public declaration, the `inject` function, over an internal
-modifier that builds the live value and sets it.
+It exposes `inject` for the view tree, over an internal modifier
+that builds the live value and sets it. Where an App Intent or an
+entity's query reads one of its contracts, it also exposes `register`
+for `App.init` (the app-intents skill). It exposes nothing else.
 
 ```swift
 // Packages/Dependencies/AddressFile/Sources/AddressFile/AddressFile.swift
@@ -138,10 +140,19 @@ public extension View {
 
 struct AddressFileInjector: ViewModifier {
     func body(content: Content) -> some View {
-        content.environment(\.addressService, AddressService(save: { address in
-            try write(address, to: FileManager.default.temporaryDirectory)
-        }))
+        content.environment(\.addressService, AddressWrites(directory: FileManager.default.temporaryDirectory).addressService)
     }
+}
+
+/// The address as a JSON file in one directory.
+struct AddressWrites {
+    let directory: URL
+
+    func save(_ address: Address) throws {
+        try JSONEncoder().encode(address).write(to: directory.appending(path: "address.json"))
+    }
+
+    var addressService: AddressService { AddressService(save: save) }
 }
 ```
 
@@ -156,8 +167,10 @@ struct AddressFileInjector: ViewModifier {
   contract, so the package is `AddressFile`. Nor is it named as the
   framework it wraps. A package `Photos` that imports `Photos` names
   itself, so it is `PhotoLibrary`.
-- **Its logic is internal functions** the closures call, here
-  `write(_:to:)`, each taking its inputs as parameters.
+- **Its logic is a struct over its inputs**, here `AddressWrites`
+  over a directory, with each capability as a method. The contract is
+  projected from the methods, and the injector builds the struct
+  where it sets the contract.
 - **The modifier's type is named for its package**,
   `AddressFileInjector`. A type is found by its name, so two
   modifiers in two packages do not share one.
@@ -284,9 +297,9 @@ brief or the machine gives.
   package builds for the Mac to run them, so a modifier that exists
   only on iOS sits behind `#if os(iOS)`.
 - **The boundary's integration test** is in the dependency's own
-  package, run with `swift test` there. It calls the internal function
-  the closure calls, `write(_:to:)`, through `@testable import`, and
-  the real file is written.
+  package, run with `swift test` there. It builds the struct behind
+  the contract, `AddressWrites`, through `@testable import`, calls
+  its method, and the real file is written.
 - **Log tests** are the UI-test bundle, one test class per node,
   one method per acceptance criterion, each asserting the log the
   criterion declares. The bundle's application is the test
@@ -319,8 +332,10 @@ brief or the machine gives.
 - [ ] The layer re-exports swift-core-flow, and `AppCore` re-exports
       the layer. No feature file imports either by name.
 - [ ] No dependency's manifest lists `AppCore` or another dependency.
-- [ ] Each dependency has exactly one public declaration, its `inject`
-      function, and a test target with its integration test.
+- [ ] Each dependency's public surface is its `inject` function, and
+      a `register` function where an App Intent or an entity's query
+      reads one of its contracts, and it has a test target with its
+      integration test.
 - [ ] The app target is one `@main` file in `App/`, with no exports
       file.
 - [ ] `habits.py` reports no error over `Packages` and `App`.

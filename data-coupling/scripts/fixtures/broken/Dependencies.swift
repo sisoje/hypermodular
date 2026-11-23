@@ -28,4 +28,6 @@ extension EnvironmentValues {
     @Entry var bookStore = BookStore()
     @Entry var bookQueries = BookQueries.defaultQueries
     @Entry var settings = Settings()
+    // A link the system opens the app with, whole.
+    @FlowUp var deeplink: (URL) -> Void
 }

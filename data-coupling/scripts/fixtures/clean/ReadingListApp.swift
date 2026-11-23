@@ -12,6 +12,7 @@ struct ReadingListApp: App {
                 .modifier(LiveStore())
                 .modelContainer(for: Book.self)
                 .environment(\.settings, Settings(sortDescending: $sortDescending, toggleCount: $toggleCount))
+                .collectFlow(\.deeplink)
         }
     }
 }

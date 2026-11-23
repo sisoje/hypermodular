@@ -668,10 +668,16 @@ method's own claim, and it is the first place to doubt.
 | The action that puts a node in the graph starts the node's work, not `.task` on appearance | the two places an effect can hang, on the transition, as in a Mealy machine, or on entering the state, as in a Moore machine and a statechart's entry action. The sources name both and prefer neither. The choice of the transition is this method's | Mealy 1955; Moore 1956; Harel 1987 |
 | The core decides as a function of what it was handed, and the I/O is at the edge, in the shell and in the closures handed in | functional core, imperative shell, the impure, pure, impure sandwich shaped as views (`shell-core.md`, "The lineage") | Bernhardt 2012; Wlaschin; Seemann |
 | No information is lost where a value enters the app. The boundary keeps the whole value, and narrowing is a projection made afterwards | rawness. The data kept is the rawest form available, since the questions asked of it later are not known when it arrives, and every narrower view is derived from it. The source says it of a store of records. Applying it to a value at an app's boundary is this method's | Marz and Warren 2015 |
+| No information is lost along the flow. What travels through a stream, a flow, a closure, or a thrown error travels whole to the node that uses it | the same rawness, held past the boundary. A projection is made by the reader that needs it and not by a step on the way, since a step cannot know what a later reader asks. Holding it for every step inside an app is this method's | Marz and Warren 2015 |
+| An error is kept as it was thrown. Where a boundary adds what it knows, its error holds the original | the chained exception, a cause carried inside the error that reports it, so the first failure is still there to read. Keeping the caught error itself as the node's state is this method's | the chained exception facility of Java 1.4, `Throwable.getCause`, 2002 |
+| A value no scenario can construct travels in an enum of two cases, the real one and a fixed one | a test double that is data and not an object. Meszaros calls the stand-in with canned answers a stub. Making the real value and the stub two cases of one type, so the choice is in the data, is this method's | Meszaros 2007 |
+| Every flow is collected at the root | the composition root, the one place near the entry point where the application is wired | Seemann 2011 |
 | A binding is handed where the receiver writes. What it only reads is a fact | least privilege. Each part is given the least access that its job needs, here the read without the write | Saltzer and Schroeder 1975 |
 | A read of the store is a query asked from a service, apart from the contract that writes. The values it is asked with are its dependencies, and it is built again only when one of them changes | command and query separation, a query answers and changes nothing, a command changes and answers nothing, and a memo function, a function that keeps its last result under the arguments it was called with. Keeping the query unbuilt until a view asks, and making its arguments the key, is this method's | Meyer 1988; Michie 1968 |
 | A closure of a contract either does something or answers something, and not both. A write returns nothing, and the id a later step needs is in the data the node hands over | command and query separation, held for every operation and not only the store's. A create that returns the id the server made is the known case against it, and the answer given there is that the caller supplies the id and the create returns nothing | Meyer 1988; Fowler 2005; Seemann 2014 |
 | The date, a new id, a random number are the shell's, and reach the core as data a scenario can fix | non-determinism is impurity. Code that is not deterministic is kept with the I/O, apart from the pure code that decides | Wlaschin 2020; Seemann 2020 |
+| A conformance a framework requires of a data type is declared with the type, in the layer, with the method it requires | coherence. A conformance belongs to the module that owns the type or the one that owns the protocol, so every module that sees the type sees the same conformance. Rust refuses any other place, the orphan rule, and Swift asks for the word `@retroactive` there | Swift Evolution SE-0364; The Rust Reference |
+| The live value of a contract is a struct that holds its ingredient, with each capability as a method, and the contract's closures are those methods | partial application. A function that needs a dependency is given it first and its other arguments later, and what is left is the function the caller sees. A method taken from a value, `writes.save`, is the method with the value already applied. Seemann shows that this is dependency injection, and Wlaschin hands out capabilities as functions made this way. Keeping the ingredient in a struct that is tested as data is this method's | Seemann 2017; Wlaschin 2015 |
 
 ## Where the model came from
 
@@ -714,3 +720,12 @@ method's own claim, and it is the first place to doubt.
   [Data Essentials in SwiftUI](https://developer.apple.com/videos/play/wwdc2020/10040/) (WWDC20)
 - React, [Thinking in React](https://react.dev/learn/thinking-in-react);
   Elm, [The Elm Architecture](https://guide.elm-lang.org/architecture/)
+- Gerard Meszaros, *xUnit Test Patterns* (Addison-Wesley, 2007), the
+  test stub; Mark Seemann, *Dependency Injection in .NET* (Manning,
+  2011), the composition root
+- Harlan Haskins, "Warning for Retroactive Conformances of External
+  Types", Swift Evolution SE-0364 (2022); The Rust Reference, "Trait
+  implementation coherence", the orphan rule
+- Mark Seemann, [Partial application is dependency injection](https://blog.ploeh.dk/2017/01/30/partial-application-is-dependency-injection/)
+  (2017); Scott Wlaschin, [A functional approach to authorization](https://fsharpforfunandprofit.com/posts/capability-based-security/)
+  (2015), a capability handed out as a function

@@ -69,7 +69,7 @@ calls its method. The whole test, for the loading shelf in
     let shelf = LoadingShelf(
         books: Binding(get: { [] }, set: { log.append("books \($0.map(\.title))") }),
         isLoading: Binding(get: { false }, set: { log.append("isLoading \($0)") }),
-        error: Binding(get: { nil }, set: { log.append("error \($0 ?? "nil")") }),
+        error: Binding(get: { nil }, set: { log.append("error \(($0 as? URLError)?.code == .notConnectedToInternet ? "offline" : "nil")") }),
         load: { log.append("load"); throw URLError(.notConnectedToInternet) })
 
     await shelf.reload()

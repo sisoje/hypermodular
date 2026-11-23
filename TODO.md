@@ -3240,6 +3240,403 @@
     root's bullet said a framework is imported in its package alone.
     How a feature shows a screen the system owns, a UIKit controller,
     is not written. It is not measured and not ruled.
+  - **F119, every flow is collected at the root.** 2026-11-18. The
+    owner: "as a general skill - make sure that all FlowUp are
+    injected with collectFlow at the top of the app?". Earlier the
+    same day, on collectors hidden inside a dependency's `inject`
+    modifier: "maybe in a declarative framework it is bad, we need to
+    reduce cognitive load, we dont want to jump and read code that is
+    grouped". So each `.collectFlow` is written in the `App`'s `body`.
+    The order, every `inject` modifier first and every collector
+    after, is the agent's reading and not his words. It follows from
+    two things already recorded, that a modifier reads a flow from
+    above itself and that a nested collector shadows the outer one.
+    `habits.py` has a sixth habit, a flow declared with `@FlowUp`
+    that the file declaring the `App` does not collect, a warning,
+    with a fixture each way.
+  - **F120, no information is lost along the flow, and an error is
+    kept as it was thrown.** 2026-11-18. The owner: "as a general
+    rule, when doing data flow - avoid loss of information... even
+    with errors especially, try to preserve original error internally
+    i really hate loss of information by transforming and trimming it
+    for no reason". F93 held this where a value enters the app. It
+    now holds at every step. Two examples turned a thrown error into
+    text and are changed, the loading shelf, `error = "offline"`, and
+    the converted signup, `"Sign up failed"`. Both keep the error in
+    state, `(any Error)?`, and the shelf's plain test passes with the
+    log unchanged. Three examples in `shell-core.md` drop an error
+    with `try?` where the screen shows nothing for a failure. They
+    are left, on the sentence that `try?` is written only there. That
+    sentence is the agent's and is not ruled.
+  - **F121, a value no scenario can construct travels in an enum of
+    two cases.** 2026-11-18. The owner: "if we dont have a
+    constructor for some shit, then make an enum for options: real +
+    fixed (improve naming its similar like in LazyQuery does it make
+    sense?)". The case was the notification flow, which carried the
+    identifier because a scenario cannot make a
+    `UNNotificationResponse`. It now carries `ReminderResponse`,
+    `real` with the response whole or `fixed` with what a scenario
+    writes, and a node reads a field through a pure extension over
+    both cases. The names `real` and `fixed` are the agent's answer
+    to "improve naming", `fixed` being `LazyQuery`'s word and "the
+    real one" F118's. The changed code compiles under Swift 6.4.2.
+    The nine measured facts of the notification form are about the
+    delegate, the stream, and the task, which did not change, and
+    the form was not run again in the simulator. The same day the
+    owner: "also notifications we need to name it like that not that
+    stupid name random ... collect \.notifications or someting". The
+    example's app-specific names are replaced. The flow is
+    `notificationResponse`, carrying `NotificationResponse`, named for
+    the value the system hands over as `appIntent` is, and the
+    delegate, the stream, and the modifier are `NotificationDelegate`,
+    `notificationResponses`, and `injectNotifications`. The flow's name
+    is the agent's, his "or something" left it open.
+  - **F122, App Intents, a third skill.** 2026-11-18 and 19. The owner
+    asked which framework besides notifications has to act before the
+    SwiftUI runtime, then: "how we will consume intents on the
+    app-codre? probably flowup", then, on a sketch that passed
+    `plantRequested(i.plant.id)`: "why not pass entire plantintent???
+    or maybe a plant entirely?", then: "make a skill that describes
+    how to properly do all about it?". On Apple's own modifier: "so
+    why you troll me whole day if we have .onAppIntentExecution ???".
+    On the layer: "data coupling is dor data flow, for pure swiftui
+    ... models can be defined there but no behavior", and "type in
+    datalayer is fine... if conforming do it above ... if
+    functionality is needed from swiftui - then its from appcore and
+    reachanble from environment". On types in a dependency: "we dont
+    declare any types in dependency packages never".
+    `app-intents/SKILL.md` is the skill. The entity's value, a plain
+    struct, and the contracts are in the layer. `AppCore` gives the
+    entity its App Intents conformance in an extension, and holds the
+    entity's query, the intents, and the modifier that forwards
+    `.onAppIntentExecution` whole into the one flow `appIntent`. A
+    method Apple requires holds the intent's rule, which `AppCore`
+    owns and tests. In the example it is one call to a contract. The store builds the entity values and
+    the closures, and registers them in `App.init` for an intent that
+    runs with no scene.
+    Measured on Xcode 27.2, Swift 6.4.2, the iPhone 18 Pro simulator
+    on iOS 27.2, swift-core-flow 1.4.3 by its local path. An intent in
+    the background mode, run with the app not running, ran `App.init`,
+    its entity's query, and `perform()`, and no `body`, no view, and
+    no task, and a contract registered in `App.init` was called and
+    answered there. For an intent that opens the app the entity's
+    query also ran before the first `body`. A SwiftData insert made
+    with no scene and not saved was gone at the next launch, and saved
+    it was there. An insert made with the app in the background was on
+    screen when it came forward. An intent built by hand with its
+    dependencies assigned ran as a plain test on the Mac, and
+    `perform()` called with a dependency unassigned stopped the
+    process in the dependency's getter. A struct of closures is
+    accepted as a `@Dependency` where it is `Sendable`, which in the
+    layer it is through the main-actor default. In a module without
+    that default it was refused, and one whose closures are typed
+    `@MainActor` was accepted. An entity that stores a `@Model` does not compile.
+    In this layout, run from Spotlight as an App Shortcut, the intent
+    that carries a plant reached the listener through
+    `.onAppIntentExecution` seven of seven from the background and four
+    of four from a cold launch, heard once each, and the intent with
+    no screen ran from a cold launch four of four. In the earlier
+    layouts an intent with no parameter was delivered the same way in
+    each of more than twenty runs, two in a row counting one and then
+    two. A shortcut with a parameter is listed in Spotlight under the
+    app's name, with the entity's name as its title. The intent was
+    delivered with no `handlesExternalEvents`, and once from a cold
+    launch and once from the background with
+    `UIApplicationSupportsMultipleScenes` false, though Apple's
+    documentation asks for that key. Apple's `AppIntentsTesting`,
+    cold, background, and foreground, and a `Button(intent:)` inside
+    the app ran the intent and did not hand it to the modifier.
+    `AppIntentsTesting` refused an unsigned app. The app's log reads
+    `UISceneConnectionOptionDefinitionError.nonConformingDelegate`
+    when the intent is delivered too. Apple's metadata tool accepts a
+    conformance declared in an extension of another module, refuses a
+    generic query type, and in that extension refused the
+    string-literal spelling of `typeDisplayRepresentation`.
+    Three earlier layouts were built and are withdrawn. Intents in
+    `AppCore` with a stream their `perform()` wrote, which delivered
+    and is not needed. Everything in the layer with the three methods
+    written there, which the owner ruled out. And a library of two
+    protocols with default methods, on his question whether a
+    protocol could carry the default, which worked and moved the
+    intent's rule into the store's package. An outside review of the
+    three by Codex, on a prompt saved at
+    `~/Desktop/intents-measure/astra-prompt.md`, picked the layout
+    kept here and found that the store returned as if it had watered
+    a plant that was gone. The store now throws `PlantNotFound`,
+    which is F120 applied. The agent had also called the modifier
+    broken in Apple's SDK, from the log line above and a test that
+    read the screen once. The owner asked "how you know its a bug",
+    and it was not known.
+    A second review by Codex, of the skill as written, found five
+    things, all fixed. The scenario's file was printed without its
+    imports. The scenario showed the opened plant and logged nothing,
+    so `Garden` is now cut with `@Shell`, its scenario hosts
+    `Garden.Core()`, and a hosted test taps twice and reads the names
+    `opened`, `opened`. The error test proved only the error's type
+    and now asserts the call and that the store's own error came out.
+    The cost table left out the `add` line a new contract needs in
+    its dependency's `register` function. And three sentences said
+    more than was measured, on the launch, on `suggestedEntities()`,
+    and on what makes a contract `Sendable`. One finding of that
+    review is not fixed. The F119 check reads the whole file that
+    declares the `App`, so a `.collectFlow` in a `#Preview` there
+    hides a flow the `body` does not collect.
+    Two decisions in the skill are the agent's. A dependency whose
+    contract an intent or an entity's query reads has a `register`
+    function beside its `inject`, and an entity's query reads a
+    contract of answers, `PlantEntities`. Codex's review would keep
+    both. The owner left them to the agent, 2026-11-19: "i am no
+    expert on intents so you can fix if you agree with codex". Both
+    stand. Not measured: several windows, Siri, a widget,
+    and an intent run in an extension's process. The skill's example
+    builds for the Mac and for iOS, its six plain tests and its
+    hosted scenario test pass, and `habits.py` reports nothing over
+    it. The apps are saved at
+    `~/Desktop/intents-measure`.
+  - **F123, intents at the data level, and the root's three words.**
+    2026-11-19. It replaces the layout of F122. The owner, a day after
+    it: "today i am thinking to put these models in data layer - i men
+    rule should be like that, because if any external dependency need
+    to work it will import data layer, and never appcore", and "lets
+    make exception for the rule for data layer, yes it should contain
+    no behavior but if some data must have it like apple demands from
+    it to have it, then maybe best to put in data layer". On the
+    agent's answer, which kept the intents in `AppCore`: "dude leave
+    appcore alone, appcore is for topdown features". On the import:
+    "you can import appintents if user wants to build intents - in
+    data layer or in a module that is at same level as data layer".
+    On a product of swift-core-flow and a macro the agent had built
+    for the repeated lines: "stop poluting coreflow with half baked
+    and nonuniversal solution and slop, maybe better just keep at
+    skill level base instructions", and "we dont need macro". On the
+    entity, from three forms found in use: "i prefer this", the entity
+    that keeps a reference to the model or store and reads through
+    `@ComputedProperty`. And last: "ok whatever skill will know to
+    build that all, my important part is this register and inject and
+    redirect need to be extra ergonomic and meaningfull and extra
+    elegant handling of platforms if needed".
+    The entity with its conformance, its query, and every intent are
+    now in the layer, in `Intents/`, with the flow `appIntent`.
+    `AppCore` holds the features and no intent. The layer's rule of
+    no behavior has one exception, a method Apple's protocol requires
+    of such a type, which calls contracts of the layer and has a plain
+    test in the layer's test target. The code skill and `modules.md`
+    say so. Nothing for App Intents is in swift-core-flow. The root
+    has three words, `register` in `App.init`, `inject` and `redirect`
+    in `body`. The entity holds its id and a closure to the store and
+    exposes `name` and `waterings` as `@ComputedProperty`.
+    The agent then wrote the part Apple has on iOS only as one file
+    of the layer, an alias that named Apple's protocol on iOS and
+    `AppIntent` elsewhere, and a generic modifier whose body was under
+    a platform condition. The owner: "redirect is a slop, i dont
+    understand why so sloppy if check for platform who will write such
+    code?". That file is withdrawn. What exists on iOS only is now a
+    dependency, `SceneIntents`, whose manifest names iOS and which
+    only the app target links, so no file of the app checks the
+    platform.
+    On the root's line that built the container: "this is terrible
+    container = try! ModelContainer(for: Plant.self)". The agent
+    moved the opening into the store's package and kept a failure as
+    a `Result` that every closure asked. The owner: "dude who uses
+    result in 2026? i mean just use try and skip if not there". So
+    `registerPlantStore()` takes nothing, opens the container with
+    `try?`, and answers it or nothing, as the initial value of a `let`
+    of the `App`, which hands it to `injectPlantStore`. Where the
+    store did not open, `register` adds nothing and `inject` leaves
+    the tree as it was. The root names no container and imports no
+    SwiftData.
+    What is the agent's and not ruled in these words. That the
+    opening is in the store's package, with `register` answering what
+    `inject` takes, and not a line of the root. The dependency
+    `SceneIntents`, which holds each scene intent's conformance to
+    `TargetContentProvidingIntent`, marked `@retroactive`, and the
+    forwarding line, and its modifier's name, `redirectSceneIntents()`,
+    after the owner's word "redirect". The closure's shape in the
+    entity, `withPlant`, which hands the model to a reader. And
+    `register` and `inject` left as F122 had them, a pair with one
+    name and one argument.
+    Measured, on the machine of F122. A Spotlight dependency that
+    sees only the layer and calls `indexAppEntities` compiled with
+    the conformance in the layer and was refused with it in
+    `AppCore`. An entity that stores the `@Model` was refused, and
+    one that stores a `Sendable` struct and reads it through
+    `@ComputedProperty` compiled, with its properties in Apple's
+    extracted metadata. The entity of the skill read the new count
+    after a write, and read from a detached task. The system read its
+    properties 195 times in nine runs, each time off the main thread.
+    In the final layout, run from Spotlight, the intent with a plant
+    reached the listener two of two from the background and seven of
+    seven from a cold launch, an intent that is not an `OpenIntent`
+    nine of nine, heard once each, and the intent with no screen ran
+    nine of nine, six of them with `register` as the initial value of
+    the `App`'s `let`. In eight more runs Spotlight did not list the
+    shortcut's row, so the intent was not run. That began
+    after the simulator had restarted itself under load, and a build
+    with the entity that copies its fields, run beside it, missed the
+    row the same way, three of four. One batch ran while the
+    simulator was restarting, its `linkd` among the daemons killed on
+    timeout, and three of its six deliveries did not arrive in the
+    eight seconds the test waits. That batch is not counted. The
+    skill's example builds for the Mac and for iOS with no platform
+    condition in any file, its seven plain tests and its hosted
+    scenario test pass, and `habits.py` reports nothing over it.
+    Built and not kept. A package standing in for a product of
+    swift-core-flow, with the flow and a generic modifier, twelve of
+    twelve. A macro on the entity that writes its query type, with a
+    generic contract of answers, which Apple's metadata tool
+    accepted, nine of nine. The file with the alias, which delivered
+    eight of eight intents that ran, with Apple's metadata for an
+    intent that conforms through the alias equal to that of one that
+    names the protocol. An availability mark in place of the platform
+    condition, which the Mac build refused. Not measured: the intents
+    in a module of their own at the layer's level, how an intent
+    reaches the tree on the Mac, and the entity over a plain value at
+    run time. The apps are saved at `~/Desktop/intents-measure`, the
+    skill's example as `garden-skill-layer` and its measuring copy as
+    `garden-computed`.
+  - **F124, a live value is a struct over its ingredient, built inside
+    the type that sets the contract.** 2026-11-20 to 23. It replaces
+    the store of F123, the `register` that opened the container with
+    `try?` and answered it to the `App`. The owner, reading that
+    function: "dude are you drunk do i need to clear the context? who
+    writes code like this". The agent then wrote the store five more
+    ways, a factory `writes(_:)` over the container, over a closure,
+    over the context, a `MemoView` holding `try?` of the container,
+    and a closure written where the contract is set. His words on
+    them, in order: "why you handle errors in ui level?", "you use try
+    wrong you silent it or force it this breaks loss of information
+    principle", "look swiftui always has modelcontext/container
+    somehow, if our custom one fails leave default one, and if it is
+    good then environment it", "we need model context injector for the
+    real one same as everywhere... he sees data layer so he can do
+    it", "but why you use wrotes in the environment when you have
+    already the modelcontext from swiftui?", "why are you returning
+    dbservice to whom", "we said that dependency injector injects in
+    data flow so why you make function with param when you have
+    dataflow with same that param from apple in environment", and then
+    the form itself: "maybe make iff-swiftui class to hold your horses
+    somewhere ... and inside it do whatever make context so we know
+    why you do it, dont try to share code it getsconfiusing... or
+    maybe you can share code but better? if you want dbservice it is a
+    closure so you want to make it, but in data driven we dont make on
+    fly we make a struct that holds context and we make capabilities".
+    On the struct the agent wrote from that: "wow you need a rule
+    about it, looks like oop reflex, and now you see proper solution".
+    On the rule's wording. The agent's draft said no closure is
+    written inline, and the owner: "inline ? who said inline?". The
+    word was the agent's, in the skill since its first commit, in four
+    sentences that said the root builds the live value inline, and no
+    ruling had it. The owner: "doesnt have to be inline but just
+    inside the enclosing type". On how the contract is made from the
+    struct: "it can be computed property or capability from macro". On
+    the macro's tuple: "we can use tuples from capabilities directly
+    inside environment since they are injected almost at the app
+    root". After the struct and the tuple were compared for the
+    settings, the query service, and `dbService`, on 2026-11-23: "so
+    never tuple, but if someone wants tuple dont restrict it", and on
+    the measurement below, "aha i see sendable is a problem... so
+    prefer structs". The method writes a contract as a struct, and no
+    rule is against a tuple.
+    The rule. The live value of a contract is built inside the type
+    that sets the contract, the dependency's injector, which already
+    holds the ingredients. It is a struct over the ingredient,
+    declared in the dependency's package, with each capability as a
+    method. The contract is projected from the methods, by a computed
+    property of the struct or by swift-core-flow's `@Capability`. No
+    free function takes the ingredient as a parameter to build the
+    contract. The method writes a contract as a struct. The tuple
+    `@Capability` writes is allowed, declared in the layer as a
+    `typealias`. The four sentences with
+    "inline" are replaced, in the code skill, twice in `modules.md`,
+    and in `AGENTS.md`, and so are the sentences in `modules.md` and
+    `app-structure.md` that said a dependency's logic is internal
+    functions taking its inputs as parameters. `app-structure.md`'s
+    example is now `AddressWrites` over a directory. The rule has its
+    older name in `data-flow.md`, partial application, with Seemann's
+    and Wlaschin's posts.
+    The store of the app-intents skill. For views,
+    `injectPlantStore()` takes nothing. It applies
+    `.modelContainer(for: Plant.self)`, and inside it a modifier reads
+    `\.modelContext` and sets `PlantWrites(context:
+    context).dbService`. For intents, `registerPlantStore()` is called
+    in `App.init` and opens nothing. It adds each contract to Apple's
+    registry as a provider, `AppDependencyManager.shared.add { try
+    await IntentStore().dbService }`, and `IntentStore` opens a
+    container in a throwing `init` and builds the same struct over a
+    context of it. `PlantReads` over the container answers the
+    entity's query, and `StoredPlant` is the entity's way to the
+    store. The root writes no `try`, holds no `let` for the store, and
+    passes nothing from `register` to `inject`.
+    Also in these days, and no change to a rule. The owner restated
+    two: "appstorage never use in the code, use set of bindings,
+    probably as a struct injected into environment... and query inject
+    via "QueryService" to be used along QueryView... because Query is
+    expensive so even if query has no construction params we can
+    construct it only if a view demands it", which are F32 and F110.
+    He asked for the name of the contract of writes beside
+    `queryService`, set by the same injector as a second entry. The
+    agent proposed `writeService`, and the owner: "'writesservice' is
+    idiotic name? is it per project naming?". The name stays
+    `dbService`, which `AGENTS.md` already says is writes only. The
+    agent had also said `habits.py` knows that name, which it does
+    not. Then: "ok and wrapup also intents i can not discuss it
+    anymore", on which this entry and the skill were written.
+    What is the agent's and not ruled in these words. That the store
+    is opened inside Apple's provider, the overload of `add` whose
+    closure is `async throws`, so that `App.init` calls a function
+    that cannot fail. The owner had said "maybe" a class outside
+    SwiftUI that holds the store, and had not said how a root calls a
+    throwing setup. That `IntentStore` is a struct used in one
+    expression and not a class that is kept. That each contract an
+    intent reads opens a container of its own, apart from the one
+    SwiftUI holds for the scene. The names `PlantWrites`,
+    `PlantReads`, `StoredPlant`, and `IntentStore`. That the entity's
+    read keeps one `try?`, since Apple's getter cannot throw. The
+    agent asked the owner about it once and had no answer. That the
+    skill's example keeps its contracts as structs, projected by a
+    computed property. That was the agent's when it was written, and
+    the owner's ruling above then made the struct the method's form.
+    Measured, on the machine of F122, the simulator on iOS 27.3. Apple
+    called each provider once in a process, at the first intent that
+    read its contract, in six runs of three intents each. A provider
+    that threw handed its error as thrown, `PlantStore.StoreFailed`,
+    to the caller of the intent, five of five, with the app left on
+    screen. The intent with no screen wrote from a cold launch five of
+    five. A count written by an intent was on screen when the app came
+    forward four of four, and at once with the app in front, one of
+    one. An intent and the view wrote one record in turn, five writes
+    through the two containers, each on screen at once and none lost,
+    six of six. A context made with `ModelContext(container)` kept its
+    container after the last other reference was gone, in a plain
+    test. An intent that is not an `OpenIntent`, run from Spotlight,
+    reached the listener six of six with this store. On the Mac, an
+    `@Entry` typed as a tuple of closures compiled in Swift 5 mode
+    with complete concurrency checking and in Swift 6 mode, warnings
+    as errors, and an app that set and read it ran with nothing on
+    standard error. A tuple type declared in one module matched the
+    tuple of a struct in another by labels and types, and with the
+    members in another order the compiler gave a deprecation warning
+    for the implicit reordering. The example builds for the Mac and
+    for iOS with no platform condition, its eight plain tests and its
+    hosted scenario test pass, and `habits.py` reports nothing over
+    it.
+    Not measured. The intent with a plant, from Spotlight to the
+    listener, with this store. Spotlight did not list its row in
+    twenty-four tries, nor in eight with the registration of F123
+    built beside it on the same simulator, so the row's absence is not
+    this store's. Its parts ran, the entity's query through the
+    provider in every run of the watering intent, and the scene's
+    delivery with the other intent. `AppIntentsTesting` does not hand
+    an opening intent to the scene, as the skill already says, so it
+    cannot stand in. Also not measured: whether Apple asks a provider
+    again after it threw. A tuple contract read by an intent with
+    `@Dependency` was type-checked on the Mac in Swift 6 on
+    2026-11-23. A tuple of plain closures does not compile there,
+    since it is not `Sendable`. It compiles when each member's closure
+    is written `@MainActor`. The struct compiles as it stands in a
+    layer whose default isolation is the main actor, and a scenario
+    sets one member of either by key path,
+    `.environment(\.dbService.water, { … })`.
   - **The test array**, ruled: the whole log, one equality, so an
     unnamed call fails; where the requirement names no order the test
     sorts those entries into one fixed order before comparing (F31);

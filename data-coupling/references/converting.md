@@ -211,7 +211,7 @@ struct SignupCore: View {
     @Binding var email: String
     @Binding var password: String
     let isSubmitting: Bool
-    let error: String?
+    let error: (any Error)?
     let onSubmit: () -> Void
 
     var canSubmit: Bool { email.contains("@") && password.count >= 8 && !isSubmitting }
@@ -220,7 +220,7 @@ struct SignupCore: View {
         Form {
             TextField("Email", text: $email)
             SecureField("Password", text: $password)
-            if let error { Text(error).foregroundStyle(.red) }
+            if error != nil { Text("Sign up failed").foregroundStyle(.red) }
             Button("Sign up", action: onSubmit).disabled(!canSubmit)
         }
     }
@@ -232,7 +232,7 @@ struct Signup: View {
     @State private var email = ""
     @State private var password = ""
     @State private var isSubmitting = false
-    @State private var error: String?
+    @State private var error: (any Error)?
     @UnstructuredTask private var submit: Task<Void, Never>?
 
     var body: some View {
@@ -242,10 +242,11 @@ struct Signup: View {
             onSubmit: {
                 submit = Task { [backend, email, password, submitting = $isSubmitting, failure = $error] in
                     submitting.wrappedValue = true
-                    let failed = (try? await backend.signup(email, password)) == nil
+                    var thrown: (any Error)?
+                    do { try await backend.signup(email, password) } catch { thrown = error }
                     guard !Task.isCancelled else { return }
                     submitting.wrappedValue = false
-                    failure.wrappedValue = failed ? "Sign up failed" : nil
+                    failure.wrappedValue = thrown
                 }
             })
     }
@@ -260,11 +261,13 @@ Signup()
 #Preview("Failed") {
     SignupCore(
         email: .constant("a@b.c"), password: .constant("12345678"),
-        isSubmitting: false, error: "Sign up failed", onSubmit: {})
+        isSubmitting: false, error: URLError(.badServerResponse), onSubmit: {})
 }
 ```
 
-The failed state is a preview with no network and no typing. A
+The object kept a string in the error's place. The node keeps the
+error that was thrown, and the core decides the text it shows. The
+failed state is a preview with no network and no typing. A
 scenario constructs `SignupCore` with a logging `onSubmit` and reads
 `onSubmit` in the log, or hosts `Signup` with a logging `Backend` and
 reads `signup` with its payload. `SignupViewModel`, its `@StateObject`, and any `MockAPI` are

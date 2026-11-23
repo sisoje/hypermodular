@@ -108,6 +108,12 @@ one thing, a package of pure data. Data is the abstraction.
   that needs a method written by hand or a computed property,
   `Comparable`, `CustomStringConvertible`, is not declared on a model.
   The comparison is a pure function in the feature that orders by it.
+  The exception is a conformance a framework requires of data the
+  system fills and runs, an entity's `AppEntity`, an intent's
+  `AppIntent`. It is declared with the type, in the layer, with the
+  method it requires, since a dependency sees the layer and not
+  `AppCore`. The method calls contracts of the layer and has a plain
+  test there (the app-intents skill).
 - **Defaulted initializers, not factories.** Give the initializer default
   parameter values instead of `make…` helpers, so the no-op default
   collapses to `.init()`. Do not add members "just in case".
@@ -281,10 +287,13 @@ meet only through data, wired by the environment at runtime.
   for each boundary that does I/O, however small, and one for each
   dependency derived from others. It depends on the data layer, on
   platform frameworks, and on the transport or SDK library it wraps,
-  which is a library and sets no contract. Its one public declaration
-  is a `View` extension, `injectSyncEngine()`, over an internal
-  modifier that constructs the live contract inline. Its logic is
-  plain internal functions taking its inputs as parameters. A derived
+  which is a library and sets no contract. It exposes `inject` for
+  the view tree, a `View` extension, `injectSyncEngine()`, over an
+  internal modifier that builds the live value and sets the contract,
+  and `register` for `App.init` where an App Intent or an entity's
+  query reads one of its contracts. Its logic is a struct over its
+  inputs with each capability as a method, and the contract is
+  projected from the methods. A derived
   one declares `@Environment` reads of its ingredients, whose
   contracts, entries, and payload types are all in the layer. Its
   boundary's one integration test is in its own test target.
@@ -312,14 +321,23 @@ are in `app-structure.md`.
 ## The composition root
 
 Every app has one, `@main`, where the live values are set once. Keep it
-flat and inline.
+flat.
 
-- **The root builds the live value inline, where it sets it.** The
-  modifier that sets a value is the one place that already holds the
-  implementation's
+- **The live value is built inside the type that sets the contract.**
+  The modifier that sets a value is the one place that already holds
+  the implementation's
   inputs: a base URL, a transport closure, `\.modelContext`, a contract
-  set upstream. Implementation logic the closures call is plain
-  `internal` functions taking those as parameters.
+  set upstream. The live value is a struct over those inputs, declared
+  in the dependency's package, with each capability as a method. The
+  contract is projected from the methods, as a computed property of
+  the struct or as the `capability` swift-core-flow's `@Capability`
+  writes. The modifier builds the struct and sets the contract. The
+  struct is tested as data, its inputs in, a method called, the
+  effect read back. No free function takes the inputs as parameters
+  to build the contract. A struct that holds the input and has the
+  capabilities as methods is the data-driven form. A function of the
+  input, written so that two callers can share it, puts each caller
+  in the other's problem.
 - **One modifier per dependency, one system framework per dependency.**
   StoreKit, Vision, LocalAuthentication, Security, and UserNotifications
   each appear in one package in the codebase. A dependency may bundle
@@ -367,11 +385,16 @@ set a value into the flow.
 such as a deeplink any node may emit and the mounted nodes handle,
 `@FlowUp var deeplink: (URL) -> Void` in an `EnvironmentValues`
 extension in the layer, where the `@Entry` values are, declares a typed
-flow. `.collectFlow(\.deeplink)` goes on the accumulator at the top of
-the subtree, `.onFlow(\.deeplink) { … }` on each listener, and
-`@Environment(\.deeplink)` hands any node below a real closure that
-calls every registered listener. It is scoped to the subtree under its
-accumulator. Unmounting unregisters, and nothing leaks. A flow is
+flow. `.collectFlow(\.deeplink)` goes at the root, in the `App`'s
+`body` after every `inject` modifier, `.onFlow(\.deeplink) { … }` on
+each listener, and `@Environment(\.deeplink)` hands any node below a
+real closure that calls every registered listener. Every flow the app
+declares is collected there, so the root shows them all and each
+injector, sitting inside every collector, can call any of them. A
+flow the root does not collect calls nobody, with no error. It is
+scoped to the subtree under its accumulator, which for the app is the
+whole tree and for a scenario is the scenario. Unmounting unregisters,
+and nothing leaks. A flow is
 collected once on a branch. Collecting it a second time inside the
 first is the app's own responsibility, and the library does not check
 for it. One accumulator
@@ -380,7 +403,10 @@ bus this avoids. Name a flow for what the caller means. A verb is a
 command whose listeners are the implementation (`deeplink`). A
 past-tense clause is a notification that something already happened, a
 service's verb (`logoutHappened`) or a change the system made
-(`scenePhaseChanged`). Do not name it after the reaction.
+(`scenePhaseChanged`). Do not name it after the reaction. A flow that
+carries what the system handed over, whole, is named for that value,
+`deeplink`, `appIntent`, `notificationResponse`, and not for what one
+app does with it.
 
 What reaches the app from outside it reaches the features the same
 way, and the rule is general. When the event or the data behind a
@@ -426,7 +452,10 @@ other. It is its own package under `Packages/Dependencies/`, the root
 applies it through the package's one `inject` modifier, and the flows
 it forwards into are declared in the layer beside the `@Entry` values.
 In a package the declaration is `@FlowUp public var`, in an extension
-that is not itself marked `public`.
+that is not itself marked `public`. The modifier that hears an App
+Intent the system hands to the scene is such a dependency. Apple
+offers it on iOS, so that package is built for iOS, and no file
+checks the platform (the app-intents skill).
 
 Where the system delivers through a delegate and not through a
 modifier, a tap on a notification, the same form holds, with one piece
@@ -438,15 +467,21 @@ stream to the dependency's modifier, and a task there reads it and
 calls the flow.
 
 ```swift
-// The layer. The flow.
+// The layer. The response as the system handed it, or the one a
+// scenario writes, and the flow that carries it.
+public enum NotificationResponse {
+    case real(UNNotificationResponse)
+    case fixed(identifier: String)
+}
+
 extension EnvironmentValues {
-    @FlowUp var reminderTapped: (String) -> Void
+    @FlowUp var notificationResponse: (NotificationResponse) -> Void
 }
 
 // The dependency's package, the one place that sees UserNotifications.
 
 // The delegate. It takes the write end of a stream and yields into it.
-public final class ReminderDelegate: NSObject, UNUserNotificationCenterDelegate {
+public final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     private let continuation: AsyncStream<UNNotificationResponse>.Continuation
 
     public init(_ continuation: AsyncStream<UNNotificationResponse>.Continuation) {
@@ -467,22 +502,22 @@ public final class ReminderDelegate: NSObject, UNUserNotificationCenterDelegate 
 }
 
 // The injector. Its task runs for as long as the app does.
-struct RemindersInjector: ViewModifier {
+struct NotificationsInjector: ViewModifier {
     let taps: AsyncStream<UNNotificationResponse>
-    @Environment(\.reminderTapped) private var reminderTapped
+    @Environment(\.notificationResponse) private var notificationResponse
 
     func body(content: Content) -> some View {
         content.task {
             for await response in taps {
-                reminderTapped(response.notification.request.identifier)
+                notificationResponse(.real(response))
             }
         }
     }
 }
 
 public extension View {
-    func injectReminders(_ taps: AsyncStream<UNNotificationResponse>) -> some View {
-        modifier(RemindersInjector(taps: taps))
+    func injectNotifications(_ taps: AsyncStream<UNNotificationResponse>) -> some View {
+        modifier(NotificationsInjector(taps: taps))
     }
 }
 
@@ -490,24 +525,37 @@ public extension View {
 // `let`s of the `App`.
 @main
 struct GardenApp: App {
-    private let reminderTaps = AsyncStream<UNNotificationResponse>.makeStream()
-    private let reminderDelegate: ReminderDelegate
+    private let notificationResponses = AsyncStream<UNNotificationResponse>.makeStream()
+    private let notificationDelegate: NotificationDelegate
 
     init() {
-        reminderDelegate = ReminderDelegate(reminderTaps.continuation)
+        notificationDelegate = NotificationDelegate(notificationResponses.continuation)
     }
 
     var body: some Scene {
         WindowGroup {
             PlantList()
-                .injectReminders(reminderTaps.stream)
-                .collectFlow(\.reminderTapped)
+                .injectNotifications(notificationResponses.stream)
+                .collectFlow(\.notificationResponse)
         }
     }
 }
 
-// A feature. It listens, and writes its own state.
-.onFlow(\.reminderTapped) { id in opened = id }
+// A feature. The field it reads, over both cases, a pure extension.
+extension NotificationResponse {
+    var identifier: String {
+        switch self {
+        case .real(let response): response.notification.request.identifier
+        case .fixed(let identifier): identifier
+        }
+    }
+}
+
+// It listens, and writes its own state.
+.onFlow(\.notificationResponse) { response in opened = response.identifier }
+
+// Its scenario. A control below the collector stands in for the system.
+Button("tap notification") { notificationResponse(.fixed(identifier: "fern")) }
 ```
 
 The form answers one problem. The app's own lifecycle starts before
@@ -518,9 +566,9 @@ lifecycle. A stream, a task, and a flow do it.
 
 The event flows one way. The system calls the delegate. The delegate
 yields the whole response into the stream, where it waits until it is
-read. The modifier's task reads it and calls the flow with what the
-listeners use. A feature listens with `.onFlow` and writes or calls
-there. Its scenario applies the same
+read. The modifier's task reads it and calls the flow with it, whole.
+A feature listens with `.onFlow`, reads the field it uses, and writes
+or calls there. Its scenario applies the same
 collector and a button below it calls the flow. There is no state on
 the way, no binding, and no `.onChange`.
 
@@ -581,15 +629,23 @@ Nine things hold, each measured.
   thread and the app crashed inside UIKit.
 
 No information is lost. The stream carries the whole response, as the
-system handed it over, with no type of the app's around it. The
-response is not `Sendable`, and the compiler refuses to yield it as it
-stands, so the callback marks it `nonisolated(unsafe)` first. Both
-ends of the stream are on the main actor. Narrowing to what the
-listeners use is done in the task, at the call of the flow.
-The framework's type stays in the package and in the one line of the
-`App` that makes the stream. A `UNNotificationResponse`
-has no initializer the app may call, so a flow that carried it could
-not be called by a scenario.
+system handed it over. The response is not `Sendable`, and the
+compiler refuses to yield it as it stands, so the callback marks it
+`nonisolated(unsafe)` first. Both ends of the stream are on the main
+actor. The flow carries the whole response too, to the node that
+listens, which reads the field it uses. A `UNNotificationResponse`
+has no initializer the app may call, so a scenario cannot make one.
+That is not a reason to pass its fields on in its place. The layer
+declares an enum of two cases, `real` with the system's response and
+`fixed` with what a scenario writes, the fields the app reads. The
+task wraps what it read, `.real(response)`, which adds a case and
+removes nothing. The scenario writes `.fixed(identifier: "fern")`. A
+node reads a field through an extension that switches over the two
+cases, and when a node needs another field, the extension gets one
+more property and `fixed` one more value. A `LazyQuery` has this
+form, a query the store answers or a fixed result. The layer imports
+UserNotifications for the type alone. A value the app can construct,
+a URL, an intent, needs no enum.
 
 The same tap as a value was measured too, for an app that wants no
 flow. The whole response and a delegate holding a binding to it are
@@ -720,8 +776,11 @@ smaller record sliced off for a feature is taste, not rescue.
       each other. Presentation depends on nothing.
 - [ ] Every dependency that does I/O is its own package under
       `Packages/Dependencies/`, imports no feature and no other
-      dependency, and exposes exactly one public `inject` modifier.
-- [ ] Live values are built inline in those modifiers, one system
+      dependency, and exposes its `inject` modifier, and a `register`
+      function where an App Intent or an entity's query reads one of
+      its contracts.
+- [ ] Live values are built inside those modifiers, each a struct
+      over its inputs with the capabilities as methods, one system
       framework per dependency, and the root applies the chain.
 - [ ] No `.live`, `.preview`, or `.unimplemented` statics, no `+Live`
       files, no singleton, no container, no protocol for mocking.

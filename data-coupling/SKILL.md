@@ -369,9 +369,9 @@ to reach for, so every dependency is named at an initializer or at an
   everything else. Data at the boundary is dependency rejection:
   values in, values out. Closures at the boundary are dependency
   parameterization: behavior handed in as a function. Neither is
-  injection. A dependency's one public function is still named
-  `inject`, the word a reader knows, and what it does is set a value
-  into the flow at the root.
+  injection. A dependency's public function for the view tree is
+  still named `inject`, the word a reader knows, and what it does is
+  set a value into the flow at the root.
 - **Where a closure enters, and where a write goes.** A closure the
   parent decides is an initializer argument: `onDelete`. A capability
   the app provides whoever the parent is a contract, set at the root
@@ -801,7 +801,11 @@ dependency; using is. An import sees. The rule against UI imports in a
 data layer is an object-oriented reflex, not this method's. Behavior lives in the features
 as pure extensions and in the root as live closures. The layer has no
 tests, since it has no behavior to be wrong about; the compiler is its
-test. Data is the abstraction.
+test. The one exception is a method a framework's protocol requires of
+a data type, an App Intent's `perform()` or the query of an entity. It
+is written with the type, it calls contracts of the layer, and it has
+a plain test in the layer's own test target (the app-intents skill).
+Data is the abstraction.
 
 - **Every dependency has two parts, how it is constructed and how it
   is used.** Construction is the app's knowledge. The root knows what
@@ -831,10 +835,66 @@ test. Data is the abstraction.
   or by the node that hands a fact down. A feature still receives only
   what it uses. When another node needs another part, the part is
   there to project.
+- **No information is lost along the flow.** The rule at the boundary
+  holds at every step after it. What travels through a stream, a
+  flow, a contract's closure, or a thrown error travels whole, to the
+  node that uses it, and that node reads the part it needs where it
+  uses it. A value is not turned into a smaller one on the way, a
+  model into its id, a response into a string, an intent into one
+  parameter, because the code at hand needed only that. Each such
+  step is a line written to remove what a later reader will ask for.
+  Narrowing is still what a parent does for a child, a projection
+  from the whole value the parent holds. What this rule removes is
+  the conversion in between, made for no reason.
+- **An error is kept as it was thrown.** A failure is a value like
+  any other. The node that catches it writes the error itself to
+  state, typed `(any Error)?`, and the text the screen shows is read
+  from it where it is shown. A dependency throws what its framework
+  threw. It does not catch the error to throw one that says less, and
+  it does not turn it into a string, a flag, or a default. Where a
+  boundary adds what it knows, which request failed, the error it
+  throws holds the original inside it. `try?` drops the error, so it
+  is written only where the screen has nothing to show for a failure.
+  A field's validation message is not this case. It is the app's own
+  judgment and was not thrown.
+- **A value no scenario can construct travels in an enum of two
+  cases.** Some values the system hands over have no initializer the
+  app may call, a `UNNotificationResponse`. A scenario cannot make
+  one, and passing its fields on in its place would lose the value.
+  The layer declares an enum with two cases. `real` holds the
+  system's value, whole. `fixed` holds what a scenario writes in its
+  place, the fields the app reads. The code at the boundary wraps
+  what it was handed, `.real(response)`, and a scenario writes
+  `.fixed(identifier: "fern")`. A node reads a field through a pure
+  extension in the feature layer that switches over the two cases. A
+  `LazyQuery` has the same form, a query the store answers or a fixed
+  result. A value the app can construct, a URL, an intent, needs no
+  enum and travels as itself (`references/modules.md`).
+- **Every flow is collected at the root.** A `@FlowUp` flow is
+  declared in the layer, and its `.collectFlow` is in the `App`'s
+  `body`, after every `inject` modifier. Each injector then sits
+  inside every collector and can call any flow, and the root shows
+  every flow the app has. A flow the root does not collect calls
+  nobody, with no error. A scenario is the root of its own tree and
+  applies the collectors its node needs. `habits.py` reports a flow
+  the root does not collect.
 - **A contract is a struct of closures, lets, or bindings** with a
   defaulted initializer, and its `@Entry` default is the minimal no-op,
   `.init()`. It is named for the boundary and not for the technology
-  behind it, `dbService` and not `swiftData`. A single value the root supplies, the date, is a contract
+  behind it, `dbService` and not `swiftData`. The method writes a
+  contract as a struct. Each member has its default, and an intent
+  reads the struct with `@Dependency` as it stands. A tuple is allowed
+  where someone wants one, the tuple swift-core-flow's `@Capability`
+  writes from the methods of the dependency's struct, and no rule is
+  against it. The layer does not see that struct, so it
+  declares the tuple type itself, as a `typealias` with the members
+  in the order the struct declares them, and a tuple matches by its
+  labels and types. Its `@Entry` default is written out. A tuple
+  conforms to no protocol, and with one capability the macro writes
+  the bare closure, so the call has no member name. A tuple of plain
+  closures is not `Sendable`, so an intent reads one with
+  `@Dependency` only when each member's closure is written
+  `@MainActor`. A single value the root supplies, the date, is a contract
   of one `let`, so a node reads `clock.today`. The `@Entry` belongs to the layer, beside the contract it
   defaults. An environment value is data flow: set at the root,
   replaced by a scenario, read by a core. The root is the root of the
@@ -928,7 +988,13 @@ test. Data is the abstraction.
   protocol couples nothing. What a model does not get is behavior, a
   method written by hand or a computed property, so a conformance
   that needs one is not declared on it. Computed members live as pure extensions in
-  the feature layer. A class as data only when it earns it, for a lifecycle a struct
+  the feature layer. The exception is behavior a framework demands of
+  the data itself. An App Intent and an entity are data the system
+  fills and runs, and Apple's protocols require a method of each. A
+  dependency sees the layer and not `AppCore`, so a conformance a
+  dependency must see is declared with the type, in the layer, and the
+  method it requires is written there, calls contracts of the layer,
+  and is tested there (the app-intents skill). A class as data only when it earns it, for a lifecycle a struct
   cannot own, for `@Bindable` decomposition, or for per-element
   observation, and even then it stays pure data. A delegate a framework
   requires is a class too, private to the root modifier that owns it.
@@ -966,30 +1032,61 @@ test. Data is the abstraction.
   feature's parser, and nothing stops it from using them. What a
   dependency needs from a feature is either data, which moves into the
   layer, or a rule, which stays in the feature behind the contract. A
-  dependency exposes exactly one public thing, a `View` extension
+  dependency exposes `inject` for the view tree, a `View` extension
   named `inject` and the dependency's own name, `injectBackend(baseURL:)`,
   `injectHaptics()`, over an internal modifier that builds the live
-  value and sets it. The package is not named as the contract's
+  value and sets it. Where an App Intent or an entity's query reads
+  one of its contracts, it also exposes `register` for `App.init`,
+  named `register` and the dependency's own name. It exposes nothing
+  else. The dependency that hears an App Intent handed to the scene
+  names its modifier `redirect`, since it sets no value (the
+  app-intents skill). The package is not named as the contract's
   type, since a module and a type of one name shadow each other, nor
   as the framework it wraps, `Photos`, since its import would then
-  name itself. What the root supplies is that function's
-  parameters. The one integration test of the boundary lives in the
-  package's own test target. The tree, the manifests, and the project
+  name itself. What the root supplies is each function's
+  parameters. `register` is called as the `App` is made, since an
+  intent can run with no scene, where no `inject` modifier runs (the
+  app-intents skill). The one integration test
+  of the boundary lives in the package's own test target. The tree, the manifests, and the project
   file are in `references/app-structure.md`.
-- **The root sets live values inline, where it sets them.** One
-  dependency per I/O framework the root wires, the real one used
-  in that package alone, each `inject` applied inline at `@main`. A modifier that reads a value
+- **The live value is built inside the type that sets the
+  contract.** One dependency per I/O framework the root wires, the
+  real one used in that package alone, each `inject` applied at
+  `@main` with no wrapper around the chain. The type that sets a
+  contract, the dependency's injector, is the one place that already
+  holds the ingredients, `@Environment(\.modelContext)`, a base URL,
+  a contract set upstream. The live value is a struct over the
+  ingredient, declared in the dependency's package, with each
+  capability as a method. The contract is projected from those
+  methods, as a computed property of the struct,
+  `var dbService: DbService { DbService(save: save) }`, or as the
+  `capability` swift-core-flow's `@Capability` writes from them. The
+  injector builds the struct and sets the contract,
+  `BookWrites(context: context).dbService`. The struct is tested as
+  data, an in-memory context in, a method called, the store read
+  back. No free function takes the ingredient as a parameter to build
+  the contract, since the type that sets the contract already holds
+  it. Where a second caller has no environment, an App Intent run
+  with no scene, a type of its own opens the store and builds the
+  same struct over it. A modifier that reads a value
   another sets is written first, inside it, so in the chain a derived
   dependency comes before its ingredients. SwiftData's `@Model` is data, and the
   query service's contract names `Query` and `LazyQuery` as types.
   Both import it where they stand, in the layer. No `.live`,
   `.preview`, or `.unimplemented` statics and no `+Live` files; they
   attach an implementation to the contract type and move the wiring
-  away from the modifier that sets it. The default serves previews and
+  away from the type that sets it. The default serves previews and
   tests, and a scenario builds the logger. A live closure that writes the root's own state closes over
   its binding, `$habits`, not over `self`. A live value over the model
   context comes from a modifier that reads `\.modelContext` inside the
-  `.modelContainer(...)` scope and sets the contract there. The same
+  `.modelContainer(...)` scope and sets the contract there. Where an
+  App Intent reads the store, the store's `register` function adds
+  each contract to Apple's registry as a provider, the closure Apple
+  calls when an intent asks for the contract. A provider throws, so
+  it opens the store with a plain `try` and builds the same struct,
+  and what it throws reaches whoever ran the intent. `App.init` opens
+  nothing and handles no error, and `inject` takes nothing from
+  `register` (the app-intents skill). The same
   dependency sets the query service. Each member is a closure from the
   arguments to a `Query`, built over the fetch descriptor an internal
   function of the dependency returns.
@@ -1131,8 +1228,9 @@ Practicality outranks the rule. The one who breaks it says which rule
 and why, where it is broken. `scripts/habits.py` reads the Swift for
 three of the habits below, a `Task` nobody holds, a lifecycle
 modifier in a view, and a query written in a view. It also reports an
-`@AppStorage` below the root, and a closure of a contract that a node
-calls and no scenario of the node sets.
+`@AppStorage` below the root, a closure of a contract that a node
+calls and no scenario of the node sets, and a flow the root does not
+collect.
 
 - **A ViewModel, or any `@Observable` or `ObservableObject` owning a
   screen's state and actions.** A node is already a transformation of
@@ -1315,6 +1413,18 @@ calls and no scenario of the node sets.
   is written on the way. The system's value as a fact, a cover shown
   while the scene is inactive, is still data a node reads. The form
   with its code, the scenario included, is in `references/modules.md`.
+  An App Intent is one more way the system reaches the app, through
+  Siri, Shortcuts, Spotlight, or a widget's button. The app-intents
+  skill beside this one says how it is met.
+- **An error turned into text where it is caught.** `error = "Sign up
+  failed"` in a `catch`, or `try?` followed by a string. The state
+  keeps the error that was thrown, and the screen reads its text from
+  it. The same holds for any value converted on its way to the node
+  that uses it.
+- **A flow collected below the root, or not at all.** An injector
+  placed outside a collector reads the flow's default and calls
+  nobody. Every `.collectFlow` is in the `App`'s `body`, after every
+  `inject` modifier.
 - **Asserting the aftermath, or logging from a getter.** Both make a
   test assert the runtime's timing instead of the node's decisions.
 - **Designing for the what-if.** "What if someone forgets to set the
