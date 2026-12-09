@@ -10,8 +10,12 @@ struct FocusField: View {
             TextField("Text", text: $text).focused($isFocused)
             Button("Toggle focus") {
                 isFocused.toggle()
-                settings.toggleCount.wrappedValue += 1
+                settings.toggleCount += 1
             }
+        }
+        // The one use of .onAppear the skill keeps. Focus moves to the field when its screen opens.
+        .onAppear {
+            isFocused = true
         }
     }
 }

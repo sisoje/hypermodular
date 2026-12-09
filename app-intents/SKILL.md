@@ -85,7 +85,7 @@ what it serves.
 | Word | Where the root writes it | What it does | Who reads the result |
 |---|---|---|---|
 | `register` | `App.init`, one line for each dependency an intent reads | adds the dependency's contracts to Apple's registry, each as a provider Apple calls when an intent asks for it | an intent and an entity's query, with `@Dependency` |
-| `inject` | `body`, one line for each dependency | sets the same contracts in the environment, over the store SwiftUI holds for the scene | a view, with `@Environment` |
+| `inject` | `body`, one line for each dependency | opens the store for the scene and sets the same contracts in the environment over it | a view, with `@Environment` |
 | `redirect` | `body`, one line | sends each intent SwiftUI hands the scene into the flow `appIntent`, whole | a node, with `.onFlow` |
 
 - **`register` and `inject` are a pair, written by the dependency.**
@@ -186,7 +186,7 @@ public final class Plant {
 
 // Values/PlantNotFound.swift
 /// The store was asked to change a plant it does not hold.
-public nonisolated struct PlantNotFound: Error {
+public struct PlantNotFound: Error {
     public let id: String
 
     public init(id: String) {
@@ -197,14 +197,23 @@ public nonisolated struct PlantNotFound: Error {
 // Services/DbService.swift
 import SwiftUI
 
-/// The store's writes. Views read it from the environment, intents from `@Dependency`.
+/// The store's writes. Views read it from the environment, intents from `@Dependency`,
+/// which takes a `Sendable` value, so the struct says so and its closure is typed `@MainActor`.
 @Flowable
-public struct DbService {
-    public var water: (_ plantID: String) throws -> Void = { _ in }
+public struct DbService: Sendable {
+    public var water: @MainActor (_ plantID: String) throws -> Void = { _ in }
 }
 
 public extension EnvironmentValues {
     @Entry var dbService = DbService()
+}
+
+// Services/StoreFailure.swift
+import SwiftUI
+
+public extension EnvironmentValues {
+    /// Why the store did not open, set by the dependency that opens it. `nil` while it is open.
+    @Entry var storeFailure: (any Error)? = nil
 }
 
 // Services/QueryService.swift
@@ -225,9 +234,9 @@ public extension EnvironmentValues {
 /// The store's answers for `PlantQuery`. The system calls that query with no view,
 /// so the query service, which only `QueryView` reads, cannot serve it.
 @Flowable
-public struct PlantEntities {
-    public var withIDs: (_ ids: [String]) throws -> [PlantEntity] = { _ in [] }
-    public var suggested: () throws -> [PlantEntity] = { [] }
+public struct PlantEntities: Sendable {
+    public var withIDs: @MainActor (_ ids: [String]) throws -> [PlantEntity] = { _ in [] }
+    public var suggested: @MainActor () throws -> [PlantEntity] = { [] }
 }
 
 // Intents/PlantEntity.swift
@@ -235,7 +244,7 @@ import AppIntents
 
 /// A plant as the system refers to it. It holds the plant's id and a way to the store,
 /// and reads the plant when a property is asked for, so no field is copied into it.
-public nonisolated struct PlantEntity: AppEntity {
+public struct PlantEntity: AppEntity {
     public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Plant"
     public static let defaultQuery = PlantQuery()
     public let id: String
@@ -325,16 +334,22 @@ import SwiftUI
 @Shell
 public struct Garden: View {
     @Environment(\.queryService) private var queryService: QueryService
+    @Environment(\.storeFailure) private var storeFailure: (any Error)?
     @State private var opened: String? = nil
 
     public init() {}
 
     public var body: some View {
-        QueryView(queryService.plants()) { $plants in
-            GardenCore(plants: plants, opened: opened)
-        }
-        .onFlow(\.appIntent) { intent in
-            if let open = intent as? OpenPlantIntent { opened = open.target.id }
+        if let storeFailure {
+            // The store did not open. The failure is shown in place of the app.
+            ContentUnavailableView("The garden could not be opened", systemImage: "externaldrive.badge.xmark", description: Text(storeFailure.localizedDescription))
+        } else {
+            QueryView(queryService.plants()) { $plants in
+                GardenCore(plants: plants, opened: opened)
+            }
+            .onFlow(\.appIntent) { intent in
+                if let open = intent as? OpenPlantIntent { opened = open.target.id }
+            }
         }
     }
 }
@@ -394,22 +409,31 @@ import SwiftUI
 // MARK: For views
 
 public extension View {
-    /// For views. Sets `dbService` and `queryService` over the store SwiftUI holds for the scene.
+    /// For views. Opens the store and sets `dbService` and `queryService` over it.
+    /// A store that does not open sets `storeFailure` and nothing else.
     func injectPlantStore() -> some View {
         modifier(PlantStoreInjector())
     }
 }
 
 struct PlantStoreInjector: ViewModifier {
+    /// The store, or why it did not open. The runtime builds it once.
+    @State private var opened: Result<ModelContainer, any Error> = Result { try ModelContainer(for: Plant.self) }
+
     func body(content: Content) -> some View {
-        content
-            .modifier(PlantStoreWrites())
-            .environment(\.queryService, QueryService(plants: { Query(allPlants()) }))
-            .modelContainer(for: Plant.self)
+        switch opened {
+        case .success(let container):
+            content
+                .modifier(PlantStoreWrites())
+                .environment(\.queryService, QueryService(plants: { Query(allPlants()) }))
+                .modelContainer(container)
+        case .failure(let error):
+            content.environment(\.storeFailure, error)
+        }
     }
 }
 
-/// Reads the context SwiftUI put in the environment, so it sits inside `.modelContainer`.
+/// Reads the context the injector put in the environment, so it sits inside `.modelContainer`.
 struct PlantStoreWrites: ViewModifier {
     @Environment(\.modelContext) private var context
 
@@ -430,7 +454,7 @@ public func registerPlantStore() {
 
 /// An intent can run with no scene, so no environment holds a context for it.
 /// This opens the store for an intent, and that is all it is for.
-struct IntentStore {
+@MainActor struct IntentStore {
     let container: ModelContainer
 
     init() throws {
@@ -443,8 +467,9 @@ struct IntentStore {
 
 // MARK: The live values
 
-/// The store's writes over one context.
-struct PlantWrites {
+/// The store's writes over one context. Its method becomes the contract's closure,
+/// which is typed `@MainActor`, so the struct is on the main actor.
+@MainActor struct PlantWrites {
     let context: ModelContext
 
     func water(_ id: String) throws {
@@ -457,7 +482,7 @@ struct PlantWrites {
 }
 
 /// The store's answers for the entity's query, over one container.
-struct PlantReads {
+@MainActor struct PlantReads {
     let container: ModelContainer
 
     func withIDs(_ ids: [String]) throws -> [PlantEntity] {
@@ -478,7 +503,7 @@ struct PlantReads {
 /// One plant's way to the store, which its entity holds. Each read opens a context of its
 /// own, since the system asks for a property on a thread of its own. A property's getter
 /// cannot throw, so a read that fails answers nothing.
-nonisolated struct StoredPlant {
+struct StoredPlant {
     let container: ModelContainer
     let id: String
 
@@ -490,7 +515,7 @@ nonisolated struct StoredPlant {
 
 // MARK: The query expressions, the store's knowledge, written once
 
-nonisolated func plants(ids: [String]) -> FetchDescriptor<Plant> {
+func plants(ids: [String]) -> FetchDescriptor<Plant> {
     FetchDescriptor(predicate: #Predicate { ids.contains($0.id) })
 }
 
@@ -652,10 +677,16 @@ the one the tree reads, `dbService`, the same struct of closures.
   threw handed its error, as it was thrown, to whoever ran the
   intent, and the app stayed on screen as it was. Nothing at the root
   sees the error and nothing drops it.
+- **A store that does not open is shown to the views.** The injector
+  keeps the outcome of the open as its state. Where the store did not
+  open it sets `storeFailure`, the error as it was thrown, and
+  nothing else, and `Garden` shows it in place of the list (the
+  data-coupling skill). So neither side of the store drops the
+  failure.
 - **The live value is a struct over its ingredient.** `PlantWrites`
   holds a model context and has the write as a method, and the
   contract is projected from it, `dbService`. The injector builds it
-  over the context SwiftUI put in the environment. An intent has no
+  over the context of the container it opened. An intent has no
   environment, so `IntentStore` opens a container and builds the same
   struct over a context of it. The write is written once, and no
   function takes the context as a parameter to build the contract
@@ -666,7 +697,7 @@ the one the tree reads, `dbService`, the same struct of closures.
   dropped. A container's own `mainContext` does not keep it. Used
   after the container was released, it stopped the process.
 - **The views and the intents open the store apart.** The views use
-  the container `.modelContainer(for:)` makes for the scene, which
+  the container the injector opened and keeps as its state, which
   does not exist when an intent runs with no scene. Each contract an
   intent reads has a container of its own, opened by its provider.
   They are over one store on disk.
@@ -678,15 +709,20 @@ the one the tree reads, `dbService`, the same struct of closures.
   came forward after a write made in the background. An intent and
   the view wrote the same record in turn, five writes through the two
   containers, each was on screen at once, and none was lost.
-- **`perform()` and a query's methods are `@MainActor`.** A contract
-  is main-actor data, since the layer carries the main-actor default,
-  and Apple's methods are on no actor.
-- **A contract can be a dependency because it is `Sendable`.**
-  `@Dependency` takes a `Sendable` value. In the layer a struct of
-  closures is `Sendable` through the main-actor default. The same
-  struct in a module without that default, with nothing else to make
-  it `Sendable`, was refused by the compiler, and one whose closures
-  are typed `@MainActor` was accepted there.
+- **`perform()` and a query's methods are `@MainActor`.** The
+  closures of the contract they call are typed `@MainActor`, and
+  Apple's methods are on no actor.
+- **A contract an intent reads is `Sendable`, with each closure typed
+  `@MainActor`.** `@Dependency` takes a `Sendable` value, and no
+  package sets a default isolation, so the struct says both. The word
+  alone was refused by the compiler, since a plain closure is not
+  `Sendable`. The typed closures alone were refused, since a public
+  struct is `Sendable` only where it says so. The live value behind
+  such a contract is marked `@MainActor`, since its methods become
+  those closures, and so is the struct that opens the store for an
+  intent. A test sets the contract with a closure written in place
+  and is marked `@MainActor` itself. A contract no intent reads has
+  none of this.
 - **A closure either does or answers.** `dbService.water` returns
   nothing.
 - **Watering fails when the plant is gone, so `water` throws.** A
@@ -704,9 +740,9 @@ An entity is the system's reference to a record. The system keeps its
 id and hands it back to the entity's query, which builds the entity
 again from the store.
 
-- **The entity is declared in the layer with its conformance**,
-  marked `nonisolated`. The system reads an entity on no actor, and a
-  struct in a main-actor module is not readable from there.
+- **The entity is declared in the layer with its conformance.** The
+  system reads an entity on no actor, and a struct of the layer is on
+  none.
 - **The entity holds a reference to the store and copies no field.**
   It stores the record's id and a closure, `withPlant`, that hands the
   record to a reader. Each property the system can see is a
@@ -795,7 +831,7 @@ private func fern() -> PlantEntity {
     PlantEntity(id: "fern") { $0(Plant(id: "fern", name: "Fern")) }
 }
 
-@Test func wateringIsOneCall() async throws {
+@Test @MainActor func wateringIsOneCall() async throws {
     var log: [String] = []
     let intent = WaterPlantIntent()
     intent.plant = fern()
@@ -806,7 +842,7 @@ private func fern() -> PlantEntity {
     #expect(log == ["dbService.water fern"])
 }
 
-@Test func wateringThrowsWhatTheStoreThrew() async throws {
+@Test @MainActor func wateringThrowsWhatTheStoreThrew() async throws {
     var log: [String] = []
     let intent = WaterPlantIntent()
     intent.plant = fern()
@@ -821,7 +857,7 @@ private func fern() -> PlantEntity {
     #expect(thrown?.id == "the store's own error")
 }
 
-@Test func queryAsksTheContract() async throws {
+@Test @MainActor func queryAsksTheContract() async throws {
     var log: [String] = []
     let query = PlantQuery()
     query.plantEntities = PlantEntities(withIDs: { ids in
@@ -855,7 +891,7 @@ private func fern() -> PlantEntity {
 import SwiftUI
 
 /// Every hosted scenario, one case per scenario view.
-public nonisolated enum TestScenario: Codable {
+public enum TestScenario: Codable {
     case gardenOpens
 }
 

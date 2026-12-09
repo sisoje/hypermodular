@@ -15,7 +15,7 @@ A module that holds state couples every importer to what it holds. A
 stateless module is algorithms and cores, importable anywhere, tested
 alone, owned by anyone. The state sits at the top, in the app that
 composes the modules. Each module is its own package: `DataCoupling`,
-`AppCore`, one per I/O boundary that earns a package, a backend or a
+`AppCore`, one for each I/O boundary, a backend or a
 sync engine, and the app target that links them all. The layer is the
 only package the others share, so a backend implements the layer's
 contracts without importing a feature.
@@ -154,45 +154,54 @@ public data struct in the layer needs a `public init`. `@Flowable`
 writes it at the type's access level, defaults carried through, closure
 fields `@escaping`.
 
-A contract's members are closures, lets, or bindings. The root's
+A contract's members are closures, lets, or bindings. The app's
 `@AppStorage` keys reach features this way, as a `settings` struct of
-bindings built over the root's own properties, so a feature reads or
-writes one value from the environment and does not name a key.
+bindings built over the properties the settings dependency's injector
+holds, so a feature reads or writes one value from the environment and
+does not name a key.
 
 Every dependency has two parts, how it is constructed and how it is
 used. How it is constructed is the app's knowledge, what the
 dependency is built from and which inputs the root supplies. How it is
 used is its capabilities, the contract's members, and they are all a
-feature sees. The root's `@AppStorage` properties show both parts.
+feature sees. The `@AppStorage` properties show both parts.
 
 ```swift
-// The capabilities, in the layer. One binding per key.
+// The capabilities, in the layer. One binding per key, declared `@Binding`.
 struct BookSettings {
-    var sortByAuthor: Binding<Bool> = .constant(false)
+    @Binding var sortByAuthor: Bool
+
+    init(sortByAuthor: Binding<Bool> = .constant(false)) {
+        _sortByAuthor = sortByAuthor
+    }
 }
 
 extension EnvironmentValues {
     @Entry var settings = BookSettings()
 }
 
-// How it is constructed, at the root. The app owns the key.
-@main
-struct BookApp: App {
+// How it is constructed, in the settings dependency. Its injector holds the key,
+// and the root applies it, `Library().injectSettings()`.
+struct SettingsInjector: ViewModifier {
     @AppStorage("sortByAuthor") private var sortByAuthor = false
 
-    var body: some Scene {
-        WindowGroup {
-            Library()
-                .environment(\.settings, BookSettings(sortByAuthor: $sortByAuthor))
-        }
+    func body(content: Content) -> some View {
+        content.environment(\.settings, BookSettings(sortByAuthor: $sortByAuthor))
     }
 }
 
-// How it is used, in a feature. A binding, and no key.
+// How it is used, in a feature. The value by its name, the binding with `$`, and no key.
 @Environment(\.settings) private var settings: BookSettings
 // in its body:
-Toggle("By author", isOn: settings.sortByAuthor)
+Toggle("By author", isOn: settings.$sortByAuthor)
+Text(settings.sortByAuthor ? "By author" : "By title")
 ```
+
+The contract's struct declares each binding `@Binding`, as a view
+does, so the value is read and written by its name and nothing reads
+it through `wrappedValue`. A wrapper takes no default where it is
+declared, so the initializer gives each one, `.constant(false)`, and
+a scenario sets the one key it drives.
 
 A backend has the same two parts. It may need the token to be
 constructed, so the root hands its `inject` function a binding to it,
@@ -219,8 +228,15 @@ to give the default a `nil` to return. A blank value that looks real
 is not used.
 
 Mark closure types `@Sendable` only when a closure crosses an isolation
-boundary. Under a main-actor default isolation most do not. Do not
-add it to paper over an isolation error.
+boundary. A contract's closure is built at the root and called by a
+node, both on the main actor, so most do not. Do not add it to paper
+over an isolation error. No package sets a default isolation, and a
+contract's closures carry no actor in their type. The one case that
+does is a contract that has to be `Sendable`, one an App Intent reads
+with `@Dependency`. Its closures are typed `@MainActor` (the
+app-intents skill), and a scenario then sets one with a closure
+written in place, since a stored closure does not convert to that
+type.
 
 ### Why this beats protocol plus class
 
@@ -297,8 +313,11 @@ meet only through data, wired by the environment at runtime.
   one declares `@Environment` reads of its ingredients, whose
   contracts, entries, and payload types are all in the layer. Its
   boundary's one integration test is in its own test target.
-- **The app** is a pure composition shell: `@main`, the model container,
-  the chain of modifiers that set the live values. The feature package
+- **The app** is a pure composition shell: `@main` and the chain of
+  modifiers that set the live values. The model container is the store
+  dependency's and the `@AppStorage` keys are the settings
+  dependency's, so the app target imports no SwiftData and names no
+  key. The feature package
   exports one public view, the top node of its own tree, which the
   app's root constructs. Everything else in the package is internal.
 
@@ -622,17 +641,17 @@ Nine things hold, each measured.
   `content.background { EmptyView() }` did not run either.
   `content.background { Color.clear }` did. This modifier applies its
   task and runs.
-- **The methods are the completion-handler forms, left on the main
-  actor.** The system called them on the main thread in every run, so
-  each yields and then calls the handler, with no hop and no `Task`.
-  The `async` forms, declared `nonisolated`, finished off the main
-  thread and the app crashed inside UIKit.
+- **The methods are the completion-handler forms.** The system
+  called them on the main thread in every run, so each yields and
+  then calls the handler, with no hop and no `Task`. The `async`
+  forms, on no actor, finished off the main thread and the app
+  crashed inside UIKit.
 
 No information is lost. The stream carries the whole response, as the
 system handed it over. The response is not `Sendable`, and the
 compiler refuses to yield it as it stands, so the callback marks it
-`nonisolated(unsafe)` first. Both ends of the stream are on the main
-actor. The flow carries the whole response too, to the node that
+`nonisolated(unsafe)` first. Both ends of the stream run on the main
+thread. The flow carries the whole response too, to the node that
 listens, which reads the field it uses. A `UNNotificationResponse`
 has no initializer the app may call, so a scenario cannot make one.
 That is not a reason to pass its fields on in its place. The layer

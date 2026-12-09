@@ -18,16 +18,24 @@ struct BookQueries {
     var sorted: (_ descending: Bool) -> LazyQuery<Book, [Book]>
 }
 
-// The root's @AppStorage keys, as bindings.
+// The app's @AppStorage keys, as bindings. Each is declared @Binding,
+// so a feature reads and writes the value by its name.
 struct Settings {
-    var sortDescending: Binding<Bool> = .constant(false)
-    var toggleCount: Binding<Int> = .constant(0)
+    @Binding var sortDescending: Bool
+    @Binding var toggleCount: Int
+
+    init(sortDescending: Binding<Bool> = .constant(false), toggleCount: Binding<Int> = .constant(0)) {
+        _sortDescending = sortDescending
+        _toggleCount = toggleCount
+    }
 }
 
 extension EnvironmentValues {
     @Entry var bookStore = BookStore()
     @Entry var bookQueries = BookQueries.defaultQueries
     @Entry var settings = Settings()
+    // Why the store did not open. nil while it is open.
+    @Entry var storeFailure: (any Error)? = nil
     // A link the system opens the app with, whole.
     @FlowUp var deeplink: (URL) -> Void
 }

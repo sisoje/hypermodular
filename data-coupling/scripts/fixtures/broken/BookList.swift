@@ -10,9 +10,9 @@ struct BookList: View {
         let sorted = LazyQuery.query { (descending: Bool) in   // planted: a query written in the view
             Query(sort: \Book.title, order: descending ? .reverse : .forward)
         }
-        QueryView(sorted(settings.sortDescending.wrappedValue)) { $books in
+        QueryView(sorted(settings.sortDescending)) { $books in
             List {
-                Toggle("Descending", isOn: settings.sortDescending)
+                Toggle("Descending", isOn: settings.$sortDescending)
                 ForEach(books, id: \.title) { book in
                     Text(book.title)
                         .swipeActions { Button("Delete") { bookStore.delete(book) } }

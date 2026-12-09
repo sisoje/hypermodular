@@ -77,8 +77,13 @@ and it imports what it names.
 
 Every package is `swift-tools-version: 6.4`, the Swift 6 language
 mode, platforms iOS 17 and macOS 14. macOS is there only so the plain
-tests run under `swift test` on the Mac. Every target that holds views
-or contracts carries the main-actor default.
+tests run under `swift test` on the Mac. No package sets a default
+isolation. A view and a modifier are on the main actor by their
+protocol, and a contract, a live value over its ingredient, and a
+scenario compile as they stand. A plain test that touches the main
+actor, the container's `mainContext`, is marked `@MainActor`. The
+main-actor default is set on the app's own targets, the app and the
+test host, in the project.
 
 ```swift
 // swift-tools-version: 6.4
@@ -92,12 +97,10 @@ let package = Package(
     targets: [
         .target(
             name: "AddressFile",
-            dependencies: [.product(name: "DataCoupling", package: "DataCoupling")],
-            swiftSettings: [.defaultIsolation(MainActor.self)]),
+            dependencies: [.product(name: "DataCoupling", package: "DataCoupling")]),
         .testTarget(
             name: "AddressFileTests",
-            dependencies: ["AddressFile"],
-            swiftSettings: [.defaultIsolation(MainActor.self)]),
+            dependencies: ["AddressFile"]),
     ],
     swiftLanguageModes: [.v6]
 )

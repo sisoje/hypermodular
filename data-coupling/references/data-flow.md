@@ -253,8 +253,9 @@ them is by who knows how to build the thing.
   }
   .sheet(isPresented: $isEditing) { EditBook(title: $title) }
   ```
-  A draft that starts from an item is this case. Its first value is
-  written by the tap, above the form. A draft that starts empty needs
+  A draft that the presenter holds, since the presenter uses the
+  result, is this case. Its first value is written by the tap, above
+  the form. A draft that starts empty needs
   no seed and stays where it is edited.
 - **Down. The child derives it.** This is the way when the built thing
   is the child's own detail, a type the parent has no reason to name.
@@ -274,6 +275,40 @@ them is by who knows how to build the thing.
   followed. `QueryView` is the same over a `Query`. It has no such
   list to write, since the arguments the query was asked with are its
   dependencies (`shell-core.md`).
+
+  A draft that the node which edits it holds, since that node uses
+  the result itself, is this way too. A reminder's message that
+  starts as a text built from the amount and the name is one, and so
+  is a title handed to the destination of a `NavigationLink`, whose
+  tap the app does not handle, so there is no tap to write a draft
+  above. The node's state holds only what the user wrote, an optional
+  that is `nil` until the first edit, and the field is handed a
+  binding that answers the edit or, with none, the starting value,
+  the input or what is built from it.
+  ```swift
+  @State private var edited: String?    // nil until the user edits
+
+  TextField("Message", text: Binding(get: { edited ?? defaultMessage }, set: { edited = $0 }))
+  ```
+  Nothing is seeded and no copy of the input is kept. Until the first
+  edit the field follows the input. From the first edit the value is
+  the user's and is kept, which is what makes it a draft. Where the
+  parent can hand a different item while the node stays mounted, the
+  edit is the parent's state, handed down as a binding, and the
+  parent's event that changes the item also writes `nil` to it. An
+  optional over a whole draft stops every field following at the
+  first edit, and an optional for each field leaves the untouched
+  fields following. This optional says that nothing was edited yet.
+  It is not the optional of the table below, a value that waits for
+  `.onAppear`. Where the value is itself optional, a photo's `Data?`,
+  the edit is an optional of that, `Data??`. With a plain `Data?` the
+  user clearing the photo is a write of `nil`, which reads as no
+  edit, and the field shows the stored photo again. The draft was
+  measured with the script above and an edit added. The field showed
+  1, then 2 when the input changed, then the edit, and the edit was
+  kept when the input changed again. The optional value was compiled
+  and run. After a clear the `Data?` edit showed the stored value and
+  the `Data??` edit showed `nil`.
 
 A binding to the parent's own input, handed to the child beside a copy
 the child builds, is not a third way. A binding shares a value. It
@@ -316,6 +351,7 @@ tab, the others with the script above.
 | `self.model = Model(id: id)` in an `init`, the declaration left without an initial value | the same, 3 built and the first shown | the same |
 | the build made lazy, a wrapper that takes a closure | one build, the first kept | the same |
 | `.onAppear { model = Model(id: id) }` over an optional `@State` | `body` runs first with nothing to show, and then the first is kept | the same, and the optional is no longer needed |
+| `.onAppear { if !didLoad { draft = input; didLoad = true } }`, a draft copied behind a flag | `body` runs first with the empty draft, and then the copy of the first input is kept | the tap that mounts the editor writes the draft above, or the node that edits keeps only the edit and shows the edit or the starting value |
 | `.onChange(of: id) { model = Model(id: $1) }` added to one of the above | follows one wave late | removed together with the seed |
 | `.id(id)` on the child | follows by teardown, and the child's own `@State` is lost | removed together with the seed. `.id()` is for a teardown that is wanted |
 | `_books = Query(filter: …)` in a child's `init` | follows the input, and a query is built at every creation | a query asked from the query service with the input as its argument, `QueryView(queryService.books(author))`, built again only when the argument changes (`shell-core.md`) |

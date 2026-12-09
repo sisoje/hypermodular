@@ -318,7 +318,9 @@ witness. A contract read from the environment is the channel a
 scenario can leave out with no word from the compiler. Its default is
 a no-op, so a call the scenario set no value for is made and no log
 holds it. `scripts/habits.py` reads the Swift for that, each closure
-of a contract a node calls against the scenarios that name the node.
+of a contract a node calls against the scenarios that reach the node,
+the one that constructs it and any that constructs a view above it.
+A call in a node no scenario reaches is reported too.
 A write re-creates the node. The value that wrote dies in
 the wave it triggers, while an action it started runs on, and the
 writes after its awaits land in the successor's storage. So a write's

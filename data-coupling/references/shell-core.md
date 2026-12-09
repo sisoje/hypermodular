@@ -73,7 +73,7 @@ So the rule for a core and the environment:
 | plain `let` and `var` fields, closures | data | already in the core | copied verbatim |
 | `@Binding` | reference | already in the core; passes straight through | copied verbatim; the caller supplies the binding |
 | `@State` | data, owned | stays in the core if only the core needs it; `@Binding` if a criterion names it | `@TestState`: stays private, keeps its default, logs every write |
-| `@SceneStorage` (`@AppStorage` is the root's and not in a feature) | data, external storage | shell keeps it; core takes `@Binding` | `@Binding`. The key disappears, because a twin does not persist |
+| `@SceneStorage` (`@AppStorage` is the settings injector's and not in a feature) | data, external storage | shell keeps it; core takes `@Binding` | `@Binding`. The key disappears, because a twin does not persist |
 | a read of the store, `QueryView` over a query asked from the query service | reference, a filtered read | in the shell's `body`; core takes a plain `let` array | copied with the `body`; the scenario supplies the result by setting the member to a fixed result or with a seeded container |
 | `@Query`, in a view not yet converted | reference, a filtered read | shell keeps it; core takes a plain `let` array | `@QueryResult`. The memberwise init takes the bare array |
 | `@FocusState` | machinery | shell | `@TestFocusState`: a real `FocusState` underneath, programmatic writes log |
@@ -91,7 +91,7 @@ Extracting the core is a mechanical split into two views.
 2. **Data-holding wrappers become boundaries.**
    - `@SceneStorage` becomes `@Binding`. External storage is a
      dependency, and whoever constructs the core supplies it.
-     `@AppStorage` is the root's and not in a feature.
+     `@AppStorage` is the settings injector's and not in a feature.
    - A read of the store becomes a plain `let` array. The shell asks
      the query service and hands the fetched result in as a value. A
      `@Query` property found in the view becomes the same `let`.
@@ -409,6 +409,8 @@ public struct QueryService {
 
 public extension EnvironmentValues {
     @Entry var queryService = QueryService.defaultQueries
+    /// Why the store did not open. `nil` while it is open.
+    @Entry var storeFailure: (any Error)? = nil
 }
 ```
 
@@ -440,11 +442,29 @@ member, a closure with the member's arguments that returns the
 ```swift
 // Packages/Dependencies/BookStore/Sources/BookStore/BookStore.swift
 struct BookStoreInjector: ViewModifier {
+    /// The store, or why it did not open.
+    @State private var opened: Result<ModelContainer, any Error> = Result { try ModelContainer(for: Book.self) }
+
     func body(content: Content) -> some View {
-        content
-            .modifier(BookStoreWrites())       // sets dbService over \.modelContext
-            .environment(\.queryService, QueryService(books: { byAuthor in Query(books(byAuthor: byAuthor)) }))
-            .modelContainer(for: Book.self)
+        switch opened {
+        case .success(let container):
+            content
+                .modifier(BookStoreWrites())       // sets dbService over \.modelContext
+                .environment(\.queryService, QueryService(books: { byAuthor in Query(books(byAuthor: byAuthor)) }))
+                .modelContainer(container)
+        case .failure(let error):
+            content.environment(\.storeFailure, error)
+        }
+    }
+}
+
+/// Reads the context from the environment, so it sits inside `.modelContainer`.
+/// `BookWrites` is the struct over the context that has each write as a method.
+struct BookStoreWrites: ViewModifier {
+    @Environment(\.modelContext) private var context
+
+    func body(content: Content) -> some View {
+        content.environment(\.dbService, BookWrites(context: context).dbService)
     }
 }
 
@@ -468,6 +488,19 @@ It is a plain test, with no view and no host:
 }
 ```
 
+- **The injector opens the store and keeps the outcome as its
+  state.** An open that throws is an error like any other, and no
+  information is lost, so the error is kept. The runtime builds the
+  initial value of a private `@State` once, so the store is opened
+  once. Where it did not open, the
+  injector sets `storeFailure`, the error as it was thrown, and
+  nothing else, and the top node shows it in place of the app,
+  `if let storeFailure { … } else { … }`. This was measured with a
+  store file that cannot be read. `\.modelContext` still answers a
+  context there. An insert and a save through it throw nothing, and a
+  count read back is 0. `.modelContainer(for:onSetup:)` reports the
+  same failure to its callback after one `body` of the tree below has
+  run with no failure set, so the injector opens the store itself.
 - **Whoever provides the arguments gets the dependencies for free**,
   since they are the arguments. Calling the member builds nothing. It
   is called on every render, and the query is built again only when

@@ -30,10 +30,11 @@ the data level (F122, F123, F124). There is no
 build step. The
 deliverable is the doctrine. The one piece of code is
 `data-coupling/scripts/habits.py`, which reads the Swift and reports
-a `Task` nobody holds, a lifecycle modifier in a view, a query
+a state built in an `init`, a `Task` nobody holds, a lifecycle
+modifier in a view, a query
 written in a view, a closure of a contract that a node calls and no
 scenario of the node sets, a flow the root does not collect, and
-`@AppStorage` below the root
+`@AppStorage` outside the root and its injectors
 (`scripts/test.sh` beside it runs its fixtures). No map of an app is drawn and kept
 (F113). The code is kept as nodes of dependencies, each node naming
 what it is handed and what it reads, so the tree and the dependencies
@@ -90,9 +91,10 @@ Every artifact describes one boundary, its own.
   system event the stack's owner subscribes to is not a cross-feature
   call.
 - **Four keys decide a design: construction, usage, actions,
-  mockability.** Whatever the root can name it builds and hands down
-  as a projection, `@AppStorage` by its key, the container, the
-  session; a node's own `@State` it could only invent, so that stays;
+  mockability.** Whatever the root can name it builds, through the
+  injectors it applies, and hands down as a projection, `@AppStorage`
+  by its key in the settings injector, the container in the store's
+  injector, the session; a node's own `@State` it could only invent, so that stays;
   a read of the store is a query, a filtered projection of the store,
   asked from the query service where it is read. A feature receives
   what it uses, a fact, a binding, a closure, and writes no query.
@@ -122,6 +124,8 @@ Every artifact describes one boundary, its own.
   `.task(id:)` and `.onChange` are used only on a value the app's code
   does not control. The app does not observe its own changes through
   the UI runtime. It intercepts the write where it is made.
+  `.onAppear` keeps one use, moving focus to a field when its screen
+  opens, since focus is held by the view on screen.
   Creation is not lifecycle, so
   a closure the root sets starts no `Task` nobody holds either. A task
   a dependency shares between its callers, a token refresh, is held
@@ -130,7 +134,9 @@ Every artifact describes one boundary, its own.
   at a boundary keeps or forwards what it was handed, whole. Narrowing
   to what a feature uses is a projection made afterwards, where the
   whole value is still held. A binding is handed only where the
-  receiver writes the value. What it only reads is a fact.
+  receiver writes the value. What it only reads is a fact. A struct
+  that receives a binding declares it `@Binding`, a contract
+  included, and nothing reads one through `wrappedValue`.
 - **No information is lost along the flow.** What travels through a
   stream, a flow, a contract's closure, or a thrown error travels
   whole to the node that uses it, and that node reads the part it
@@ -141,7 +147,10 @@ Every artifact describes one boundary, its own.
   reads its text from it. A dependency throws what its framework
   threw. Where a boundary adds what it knows, its error holds the
   original. `try?` is written only where the screen has nothing to
-  show for a failure.
+  show for a failure. The same holds where a dependency starts. The
+  injector that opens a store keeps the outcome of the open as its
+  state. Where the store did not open, it sets the error as a fact
+  and nothing else, and the top node shows it in place of the app.
 - **A value no scenario can construct travels in an enum of two
   cases**, `real` with the system's value whole and `fixed` with what
   a scenario writes in its place, as a `LazyQuery` is a query or a
@@ -173,8 +182,8 @@ Every artifact describes one boundary, its own.
   provider opens the store with a plain `try` when an intent asks,
   and what it throws reaches whoever ran the intent, so the root
   handles no error. `inject`
-  in `body` gives the views the same contracts, over the store
-  SwiftUI holds for the scene. `redirect` in `body`
+  in `body` gives the views the same contracts, over the store its
+  injector opens for the scene. `redirect` in `body`
   is the modifier of the one dependency that hears an intent SwiftUI
   hands to the scene, and it sends the intent, whole, into the one
   flow `appIntent`. That dependency is built for iOS only, so no file
@@ -189,8 +198,11 @@ Every artifact describes one boundary, its own.
   changes the input, builds it in the parent, and the parent hands it
   down. Where the built thing is the child's own detail, the child
   derives it, as a computed property, or with a Memo keyed by the
-  input when the instance is to be kept. A seed made lazy is still a
-  seed, built once from the first input. `.id()` and `.onChange` on
+  input when the instance is to be kept. A draft is held by the node
+  that uses the result. Where that is the node that edits, it holds
+  only what the user wrote, an optional that is `nil` until the first
+  edit, and the field shows the edit or the starting value. A
+  seed made lazy is still a seed, built once from the first input. `.id()` and `.onChange` on
   the input are repairs. A struct's creation is not a lifetime, so a
   view's `init` builds no class instance and no query. The root is
   the one exception. What has to exist before the runtime has
@@ -238,9 +250,8 @@ Every artifact describes one boundary, its own.
   no list of them is written. The query expression is written
   once, in the dependency that wraps the store, and tested there.
   A `@Query` written into a view is what a view not yet converted
-  has. The root's
-  `@AppStorage` reaches features as bindings, through the init or the
-  `settings` contract. Only consumption couples: a call logs, a read
+  has. `@AppStorage` is held by the settings dependency's injector
+  and reaches features as bindings, through the `settings` contract. Only consumption couples: a call logs, a read
   does not. `dbService` is writes only. A closure either does
   something or answers something, and not both. A write returns
   nothing, since the node may be gone when it is done, and an id a

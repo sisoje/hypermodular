@@ -147,9 +147,12 @@ below is one of them applied.
 2. **Lift the state, lift the services, and what is left is the feature,
    pure.** Four keys decide a design. Construction decides where a
    source of truth lives. Whatever the root can name, it builds, and
-   hands down as a projection. A static key names `@AppStorage`, so the
-   root owns the app's finite set of keys and no feature names one. The
-   container is opened at the root. A scene names `@SceneStorage`, so
+   hands down as a projection. It builds through the injectors it
+   applies, one for each dependency, and an injector is part of the
+   root. A static key names `@AppStorage`,
+   so the settings dependency's injector holds the app's finite set of
+   keys and no feature names one. The store's injector opens the
+   container. A scene names `@SceneStorage`, so
    the scene's root. A node's own `@State` the root could only invent,
    so it stays where it is used, and the cut tests it there. A read of
    the store is a query, a filtered projection of the store the root
@@ -310,6 +313,17 @@ source of most broken SwiftUI mental models.
   receiver makes through it. Where there is none, a fact is handed. A
   value the system reports, a tapped notification, is written by
   nothing in the app, so no node is handed a binding to it.
+- **A binding a struct receives is declared `@Binding`.** `@Binding
+  var sortByAuthor: Bool`, in a view, a transformer, an injector, or a
+  contract. The value is then read and written by its name, and
+  `$sortByAuthor` is the binding where one is handed on. A binding
+  kept as a value, `let sortByAuthor: Binding<Bool>`, is read through
+  `wrappedValue` at every use, and nothing here reads one that way. A
+  computed binding is written for a field that takes one. Where the
+  code only reads the value, it is a plain computed value. The one
+  write through `wrappedValue` is to a binding taken into a task's
+  capture list, `$books.wrappedValue = …`, since the task does not
+  capture the view.
 - **Classes sit outside the graph.** Put a screen's state in an
   `@Observable` or `ObservableObject` and the runtime no longer owns it.
   The object can be aliased, can outlive the node, and any holder can
@@ -415,8 +429,8 @@ against data at the boundary. Three rules cut it:
 
 1. **Plain fields go to the core.** They are already data.
 2. **Data-holding wrappers become boundaries.** `@SceneStorage` becomes
-   `@Binding`; `@AppStorage` is the root's and not in a feature, so
-   the cut does not meet it. A read of the store stays in the shell,
+   `@Binding`; `@AppStorage` is the settings injector's and not in a
+   feature, so the cut does not meet it. A read of the store stays in the shell,
    a `QueryView` over a query asked from the query service, and the
    core takes a plain `let` array. `@State` stays. By hand, state a test must reach moves up and
    enters as `@Binding`; under `@Shell` it stays private and logs.
@@ -540,8 +554,18 @@ needs is started by the action that mounts the node and assigned to a
 slot the node that handles the action holds. Whatever ends the need for
 it clears the slot. A dismissal does, and it is caught in the binding
 that presents the node, since a dismissal the runtime makes is a write
-through that binding. An event the node hears does too, the app leaving
-the foreground.
+through that binding. On iOS the runtime makes that write more than
+once. A sheet's is written twice after `dismiss()`, the second about
+half a second after the first, and once more after the app has
+cleared the state itself. An alert's is written twice within a few
+milliseconds. So the setter compares the new value with the one
+held, and what rides the dismissal runs for a write that changes the
+value and not for one that repeats it. The comparison is made by the
+owner of the state, against its own `@State`, in the binding it
+hands down. A node that compared with a binding it was handed let
+both writes of an alert through on iOS 27, since at the second write
+that binding still answered the value it was made with. An event the
+node hears ends the need too, the app leaving the foreground.
 
 A closure of any signature is a behavior, sync or async, pure or not.
 The node calls it and does not care what it does. For mocking, what a
@@ -785,7 +809,7 @@ What it holds, by folder:
   generated ones included. The backend package holds the wiring, the
   transport, the decoder, and what the root hands it, a base URL, a
   binding to the token.
-- The settings, a contract in `Services/`. The root's `@AppStorage`
+- The settings, a contract in `Services/`. The app's `@AppStorage`
   keys as one struct of bindings, so no feature names a key.
 
 What it does not hold: a method written by hand, a computed property, an `import` of an
@@ -813,8 +837,8 @@ Data is the abstraction.
   that builds it may use anything in the layer. How it is used is its
   capabilities, the contract's members, and they are all a feature
   sees, read from the contract's environment entry. The settings are
-  constructed from the root's `@AppStorage` properties, and their
-  capabilities are a struct of bindings. A backend may need a binding
+  constructed from the `@AppStorage` properties their injector holds,
+  and their capabilities are a struct of bindings. A backend may need a binding
   to the token to be constructed, and its capabilities are a struct of
   closures. No dependency is a special case. Each one follows this
   same principle, Robert Martin's dependency inversion.
@@ -855,6 +879,9 @@ Data is the abstraction.
   boundary adds what it knows, which request failed, the error it
   throws holds the original inside it. `try?` drops the error, so it
   is written only where the screen has nothing to show for a failure.
+  The rule holds where a dependency starts. A store on disk may not
+  open, and that error is kept too, by the injector that opened the
+  store, and shown in place of the app (further down this section).
   A field's validation message is not this case. It is the app's own
   judgment and was not thrown.
 - **A value no scenario can construct travels in an enum of two
@@ -882,8 +909,9 @@ Data is the abstraction.
   defaulted initializer, and its `@Entry` default is the minimal no-op,
   `.init()`. It is named for the boundary and not for the technology
   behind it, `dbService` and not `swiftData`. The method writes a
-  contract as a struct. Each member has its default, and an intent
-  reads the struct with `@Dependency` as it stands. A tuple is allowed
+  contract as a struct. Each member has its default. An intent reads
+  the struct with `@Dependency` once it is `Sendable`, which takes the
+  word on the struct and `@MainActor` on each closure's type. A tuple is allowed
   where someone wants one, the tuple swift-core-flow's `@Capability`
   writes from the methods of the dependency's struct, and no rule is
   against it. The layer does not see that struct, so it
@@ -1090,6 +1118,24 @@ Data is the abstraction.
   dependency sets the query service. Each member is a closure from the
   arguments to a `Query`, built over the fetch descriptor an internal
   function of the dependency returns.
+- **The error of a store that does not open is kept, like any
+  other.** No information is lost, so an error thrown where a
+  dependency starts has to be kept somewhere. The code that catches
+  it is the injector. It opens the store in the initial value of a
+  private `@State`, `Result { try ModelContainer(for: Book.self) }`,
+  which the runtime builds once, and that state holds the container
+  or the error. Where the store opened, the injector sets the
+  container and the contracts over it. Where it did not, it sets one
+  fact and nothing else, the error as it was thrown, an `(any
+  Error)?` entry of the layer whose default is `nil`. The top node
+  reads the fact and shows the failure
+  in place of the app. That is what protects the user's data. SwiftUI
+  answers a model context where no store opened, and that context
+  takes an insert and a save with no error and keeps nothing.
+  SwiftUI's own `.modelContainer(for:)` reports a failed open only to
+  a callback, after the tree below has run once over that context, so
+  the injector does not open the store on disk with it. The code is
+  in `references/shell-core.md`, "The SwiftData shell".
 - **Every dependency points at data.** `AppCore` and I/O modules both
   depend on the layer and not on each other. The app depends on all of
   them. A stateless module is algorithms and cores, importable anywhere.
@@ -1226,8 +1272,9 @@ this skill, in this list or anywhere above it, may be broken whenever
 breaking it saves time or is the more practical thing to do.
 Practicality outranks the rule. The one who breaks it says which rule
 and why, where it is broken. `scripts/habits.py` reads the Swift for
-three of the habits below, a `Task` nobody holds, a lifecycle
-modifier in a view, and a query written in a view. It also reports an
+four of the habits below, a state built in an `init`, a `Task` nobody
+holds, a lifecycle modifier in a view, and a query written in a view.
+It also reports an
 `@AppStorage` below the root, a closure of a contract that a node
 calls and no scenario of the node sets, and a flow the root does not
 collect.
@@ -1297,8 +1344,13 @@ collect.
   puts it in the graph, not by anything the node does on appearing.
   Where the built thing is the child's own detail, the child derives
   it, as a computed property, or with `MemoView` keyed by the input
-  when the instance is to be kept. A binding to the input is not a
-  third way. A binding shares a value and does not rebuild what was
+  when the instance is to be kept. A draft is held by the node that
+  uses the result. Where that is the presenter, its tap writes the
+  first value, as above. Where it is the node that edits, that node
+  holds only what the user wrote, an optional that is `nil` until the
+  first edit, and the field shows the edit or, with none, the
+  starting value. A binding to
+  the input is not a third way. A binding shares a value and does not rebuild what was
   built from it. A `Query` built in a child's `init` is the same
   mistake with the other requirement failed. It follows the input and
   is built again at every creation. A query asked from the query
@@ -1307,6 +1359,8 @@ collect.
   two ways, the Memo's limits, the measurement, and a table of the
   common forms with what replaces each are in
   `references/data-flow.md`, "A value built from an input".
+  `scripts/habits.py` warns on a `State` or a `StateObject` built with
+  `initialValue:` or `wrappedValue:`, the form an `init` writes.
 - **A query written in a feature.** A `@Query` property, or a query
   made lazy in the view, `let sorted = LazyQuery.query { (descending:
   Bool) in Query(…) }` asked with `QueryView(sorted(descending))`. The store's predicate and sort are
@@ -1361,10 +1415,18 @@ collect.
   own lifecycle, and at the app level the easiest means is used.
   `.task(id:)` is
   used only when its id is a value the app's code does not control.
-  The method names no use for `.onAppear`. `scripts/habits.py`
-  warns on `.task(id:)`, `.onChange`,
-  `.onAppear`, and `.onOpenURL` in a view, and leaves a plain `.task`
-  and the root's forwarding modifier alone. The worked forms are in
+  `.onAppear` keeps one use, moving focus to a field when its screen
+  opens. Focus is the UI runtime's, held by the view on screen, and
+  no action above can write it for a sheet, which takes no focus
+  state from its presenter. `.defaultFocus` does nothing on iPhone.
+  So the view that holds the `@FocusState` writes it in `.onAppear`.
+  Nothing of the app's is seeded or started there. `scripts/habits.py`
+  warns on `.task(id:)`, `.onChange`, `.onAppear`, and `.onOpenURL` in
+  a view, and on a plain `.task` anywhere but on the node above the
+  stack and the tabs, which it takes to be the view the `App`
+  constructs or a modifier that view applies. It leaves the root's
+  forwarding modifier alone, and an `.onAppear` that only writes a
+  `@FocusState`. The worked forms are in
   `references/shell-core.md`, "Who owns the load".
 - **A modifier fed by the external system, inside a feature.** This is
   the shell and core cut again, for whatever reaches the app from

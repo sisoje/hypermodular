@@ -2,11 +2,12 @@ import SwiftUI
 
 struct Furniture: View {
     @UnstructuredTask private var load: Task<Void, Never>?
-    // planted: two lifecycle modifiers in a view
+    // planted: three lifecycle modifiers in a view, a plain task among them
     var body: some View {
         Text("furniture")
             .onAppear { }
             .task(id: 1) { }
+            .task { }
     }
 
     // not planted: a task assigned through an optional's map is held, on one line or two

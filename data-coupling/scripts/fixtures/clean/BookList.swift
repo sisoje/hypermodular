@@ -7,9 +7,9 @@ struct BookList: View {
     @Environment(\.settings) private var settings: Settings
 
     var body: some View {
-        QueryView(bookQueries.sorted(settings.sortDescending.wrappedValue)) { $books in
+        QueryView(bookQueries.sorted(settings.sortDescending)) { $books in
             List {
-                Toggle("Descending", isOn: settings.sortDescending)
+                Toggle("Descending", isOn: settings.$sortDescending)
                 ForEach(books, id: \.title) { book in
                     Text(book.title)
                         .swipeActions { Button("Delete") { bookStore.delete(book) } }

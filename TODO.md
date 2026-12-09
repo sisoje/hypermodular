@@ -3637,6 +3637,388 @@
     layer whose default isolation is the main actor, and a scenario
     sets one member of either by key path,
     `.environment(\.dbService.water, { … })`.
+  - **F125, five rules from the conversion of an app. Who opens the
+    store, a store that does not open, where the settings keys live,
+    a draft that keeps only the edit, and focus when a screen
+    opens.**
+    2026-11-24. The agent that converted the owner's expenses app
+    wrote nine proposals for the skills, each with the commit that
+    shows the case, and the owner pasted them here. They are that
+    agent's. After a first answer the owner said: "think once more and
+    make rules best you can, dont slop them, if for example a new
+    model may be even trained to do things properly then we dont need
+    to add rule". Five were written and four dropped.
+    What that agent reports as the owner's rulings, which this agent
+    did not hear. The store's package opens the container, so the app
+    target imports no SwiftData (the app's commit fe0f71e). The
+    `@AppStorage` keys live in an injector package applied at the
+    root, like every other dependency (commit 3ba7bbb, whose message
+    says the owner accepted the checker's errors for that package).
+    SwiftUI puts a model context in the environment and no error
+    beside it, the two should have come together, and the check is
+    left to the app. His own words under F124 say the same of the
+    form, "if our custom one fails leave default one, and if it is
+    good then environment it".
+    Written. One, the four keys say the root builds through its
+    injectors, that an injector is part of the root, that the store's
+    injector opens the container, and
+    `modules.md` takes the container and the keys out of the app
+    shell. Two, a dependency that can fail to start keeps the outcome
+    as its injector's state, `Result { try ModelContainer(…) }` as the
+    initial value of a private `@State`. Where the store did not
+    open, the injector sets one fact, `storeFailure`, an `(any
+    Error)?` entry of the layer, and nothing else, and the top node
+    shows it in place of the app. The code is in `shell-core.md`,
+    "The SwiftData shell", and the App Intents example follows it,
+    with a new bullet that neither side of the store drops the
+    failure. Three, the settings dependency's injector holds the
+    `@AppStorage` keys. The example in `modules.md` is an injector,
+    `habits.py` reports a key in any file that is not the root's,
+    and the fixtures have a settings injector and a store injector.
+    Four, a draft is held by the node that uses
+    the result. Where that is the presenter, its tap writes the first
+    value, which is the rule as it stood. Where it is the node that
+    edits, that node holds only what the user wrote, an optional that
+    is `nil` until the first edit, and the field shows the edit or
+    the starting value. It is under "Down" in `data-flow.md`. Where
+    the parent can hand a different item while the node is mounted,
+    the edit is the parent's and its event clears it. The legacy form, a
+    copy written in `.onAppear` behind a flag, has a row in the table
+    of common forms. Five, `.onAppear` keeps one use, moving focus to
+    a field when its screen opens. The sentence that the method names
+    no use for `.onAppear` is replaced.
+    The agent's, not the owner's words. The wording of all five.
+    That who holds a draft decides which of the two forms it takes.
+    The sentence said before that a draft which starts from an item
+    is written by the tap, with no condition.
+    Opening the store in the injector and not with Apple's
+    `.modelContainer(for:onSetup:)`, on the measurement below.
+    The failure as a bare entry and not a contract of one
+    `let`. One form for focus, for a sheet and a pushed screen alike.
+    Ruled by the owner the same day, on `Result` as the type of that
+    state: "so result we can use ok its like an enum with two cases -
+    ok+bad". He had said of a `Result` at the root, under F124, "who
+    uses result in 2026?". Then, on the second of the five, he said
+    the general rule is "preserve information / prevent loss of
+    information", "imliying that error must be preserved somewhere".
+    So the second is not a rule of its own. It is the case of F120,
+    no information is lost and an error is kept as it was thrown,
+    at the place where a dependency starts. The skill's bullet "an
+    error is kept as it was thrown" now names that case. The bullet
+    on the store begins from the rule, and `AGENTS.md` has the
+    sentence under the same rule. The agent had given the second an
+    older name of its own, make illegal states unrepresentable
+    (Minsky 2010), with a row in `data-flow.md`. That row and its
+    source are withdrawn, since the rule already has its row there.
+    What stays the agent's is where the error is kept, the
+    injector's state, and the measured facts about SwiftUI's
+    context.
+    The agent on the app then read the change and disagreed with the
+    checker, and the owner pasted it as important. `habits.py` took
+    a file for the root's by what it declares, a `ViewModifier`. The
+    lifecycle check and the F114 check had done so before F125, and
+    F125 copied it for `@AppStorage`. So a modifier in a feature
+    passed all three, and the app has four, one with two `.onAppear`
+    and an `.onChange` of the scene phase that were not reported.
+    The script now takes a file for the root's by where it is, the
+    file that declares the `App` or a file under a folder named
+    `Dependencies`, where the method keeps every dependency. A
+    `ViewModifier` in a feature is read as a view. The broken fixture
+    has one, `LockGate`, and the injector fixtures are under
+    `Dependencies/`. Over the owner's app the errors stay at none and
+    the warnings go from 20 to 25, the five new ones in the lock
+    gate.
+    Dropped. A rule for a plain fact in the environment, since the
+    second rule shows where one lives and the skill already has the
+    contract of one `let`. A sentence that a preview wrapper follows
+    the rules, since the skill names a preview as a root and the
+    checker reported all seven. The checker's fallback for a view no
+    scenario names, which reads the view against every scenario, so
+    one scenario that sets `haptics.play` quiets every such view. It
+    is a known approximation, and a fix needs which view a scenario
+    reaches, which the script does not read. A rule for the default
+    of a closure that answers an optional, since `modules.md` says
+    what such a default does is of no importance.
+    Read by a fresh model. It was handed the code skill and three
+    references with five design questions and no hint, and it
+    answered all five as meant. It found the choice between the two
+    forms of a draft unclear, a parent's event writing a child's
+    private state, and whether an injector is the root, and those
+    sentences were rewritten. It also found "one per I/O boundary
+    that earns a package" in `modules.md` against "however small",
+    and the first now reads "one for each I/O boundary".
+    Measured, in the iPhone 18 Pro simulator on iOS 27.3, built with
+    the 27.2 SDK for a deployment target of 26.0, with a scratch app
+    kept at `~/Desktop/brief-measure`. With the store file replaced
+    by bytes that are not a database, the injector's own open set the
+    fact before any `body` below ran, and the initial value was built
+    once across three waves of the root. Apple's `onSetup` reported
+    the same failure once, after one `body` of the tree below had run
+    with no failure set. In both forms `\.modelContext` still
+    answered a context, an insert and a save through it threw nothing,
+    and a count read back 0. With the example of the App Intents
+    skill on the new injector, three runs each. A write by an intent
+    with no screen was there at the next launch, a write made in the
+    background was on screen when the app came forward, a write made
+    with the app in front was on screen at once, five writes by the
+    intent and the view in turn lost none, and a provider that threw
+    handed its error to the caller. The example builds for iOS, its
+    eight plain tests and its hosted test pass, and `habits.py`
+    reports nothing over it. Focus, with a text field and a text
+    editor, in a sheet and in a pushed screen. `.defaultFocus` moved
+    no focus in any of the four. `.onAppear` writing the focus state
+    focused the field and raised the keyboard in all four. A focus
+    state owned by the presenter and written by the tap that mounts
+    the screen worked for the pushed screen and did not reach the
+    field in the sheet, also when written after the sheet was up. The
+    draft, with the script of the table. The copy written in
+    `.onAppear` behind a flag ran `body` first with the empty draft
+    and showed the first input after the input changed. The edit kept
+    as an optional showed 1, then 2 when the input changed, then the
+    edit, and kept the edit when the input changed again. `habits.py`
+    over the expenses app went from eighteen errors to none.
+    Measured again the same day on iOS 26.0 (23A343), an iPhone 17
+    simulator, the same build. The agent on the app had named it as
+    the open risk, since that app's deployment target is 26.0. The
+    injector's initial value was built once across three waves of
+    the root, with the store opening and with it failing, three runs
+    each. The failed store, Apple's callback, the first wave, and the
+    two drafts gave what they gave on 27.3, one run each. Focus gave
+    the same but for one case, one run. The focus state owned by the
+    presenter and written by the mounting tap did not reach the
+    pushed screen on 26.0, where it had on 27.3. `.onAppear` focused
+    all four on both. Read in the SDK's interface and not measured:
+    for a deployment target of iOS 17 or later the `@State` macro
+    keeps the initial value as a closure in `LazyState`, a type the
+    system has had since iOS 17, and for an older target it builds
+    the value where the storage is made, at every creation.
+    Not measured. A store that does not open in the example app
+    itself, which has the form the scratch app measured. Focus on an
+    iPad or with a hardware keyboard.
+  - **F126, twelve recommendations from the same conversion. The
+    checker reads three habits more closely, a sheet's dismissal is
+    written more than once, and an edit over an optional value is an
+    optional of it.**
+    2026-11-24. The agent on the owner's expenses app wrote twelve
+    recommendations, five for `habits.py`, four for the
+    swift-core-flow skill, and three for this one, and the owner
+    pasted them with "see his report and tell if you agree". They are
+    that agent's. He was given a verdict for each, and said: "fix
+    only what you sure about". That sentence is all of his there is
+    here.
+    Written, in the checker. A label is not counted where another
+    contract's value is built, the `.environment` call that sets
+    another key or a call of another contract's initializer. The
+    check had taken an argument label anywhere in a scenario, so in
+    the app `ProfileService(save:)` stood for `passcodeStore.save`.
+    An `.onAppear` whose closure only writes a `@FocusState` of the
+    file is not reported. F125 keeps that use, and the skill's
+    sentence that a run leaves that one warning standing is gone. A
+    plain `.task` is reported when the folders given hold an `App`,
+    except in the root's files and in the file of a view the `App`
+    constructs, where the launch task is. Every plain `.task` had
+    passed since F85, and the app's Pro screen loads its plans in
+    one, on a presented sheet. The fixtures plant the three cases,
+    and the broken one is at two errors and twelve warnings.
+    Written, in the skills. `SKILL.md`, where a dismissal is caught
+    in the binding that presents the node, says that on iOS the
+    runtime makes that write more than once, and that the setter
+    compares the new value with the one held. `data-flow.md` says
+    that the edit over a value that is itself optional is an optional
+    of it, `Data??`, since with `Data?` a clear reads as no edit.
+    The swift-core-flow skill says that a cleared task slot logs
+    `nil`, and that an entry which arrives after the wait has matched
+    is not seen, with the wait on the count that sees it.
+    The agent's, not the owner's words. The wording of each. That a
+    label is left out where another contract is built, and not
+    required where this contract is built. Requiring it reported five
+    calls in an earlier garden run, whose scenarios hand their
+    loggers to one shared view that sets the contracts. That the top
+    node is taken to be a view the `App`'s file constructs.
+    Not written. A report of every view no scenario names, which
+    F125 dropped. A closure of a contract that a shell hands to its
+    core and does not call, which is wiring, and the core's scenario
+    logs the call. A check for a view that nothing constructs. The
+    first answer had it as a few lines and that was wrong. A private
+    view and a preview name a view in its own file, and a view
+    mounted through a method on `View` is named by no type, so the
+    check needs what the `App` reaches, which the script does not
+    read. `converting.md` has the walk from the entry point, and it
+    reports the components nobody mounts before anything is
+    converted. An exemption for a `Task` that is the only expression
+    of a closure. `Button("Save") { Task { … } }` is the same text,
+    and `return` written before the task passes the check. A
+    sentence on where a repo with no `TODO.md` keeps its rulings.
+    That a draft following its input until the first edit is a
+    pitfall, since it is the requirement.
+    Left to the owner. The report asks the skill to say that a
+    scenario may host a screen not cut yet, to pin what it does
+    before it is restructured. `converting.md` says a log is not read
+    out of legacy code. And it asks that the main-actor default of a
+    package be reconciled. The skills put it on every target that
+    holds views or contracts, and the owner's app keeps its packages
+    plain, on purpose, with closures typed `@MainActor`.
+    Measured, with a scratch app kept at
+    `~/Desktop/sheet-task-measure`, in the iPhone 18 Pro simulator on
+    iOS 27.2, three runs, and in an iPhone 17 simulator on iOS 26.0,
+    one run, with the same result in each. Only writes that came
+    through the binding handed to the sheet were counted. After
+    `dismiss()` the runtime wrote `nil` twice, after a swipe once,
+    and after the app had cleared the state itself once more.
+    `.sheet(isPresented:)` gave the same with `false`. On iOS 27.2,
+    three runs, the repeated write came 534 to 537 milliseconds after
+    the action. swift-core-flow's own hosted test of `dismiss`
+    expects two writes on iOS and one on macOS. A `.task` on a
+    `Group` over an `if`, written on the group or inside a modifier
+    that also adds an overlay, ran once across three flips of the
+    branch, and the modifier's `@State` was kept. The report had
+    reasoned that the launch task may run again there, and its
+    eleventh point was not taken. `Data?` and `Data??` as the edit
+    were compiled and run. After a clear the first showed the stored
+    value and the second `nil`. A temporary test in swift-core-flow's
+    hosted suite, since removed, ran the wait on the count. It
+    answered true for an entry that was there and false after a
+    second for one that never came.
+    The checker. `test.sh` passes. The checker of before reports
+    none of the three planted cases, and reports the clean fixture's
+    focus. Over 37 earlier outputs of engine runs and measuring apps
+    the two report the same, but for one measuring app that keeps a
+    dependency's package outside `Dependencies`. Over the owner's
+    app the warnings go from three to four. The notes editor's focus
+    is gone, and the `.task` of the lock gate and of the Pro screen
+    are new.
+    Not measured. The sheet on macOS. An app whose `App` constructs
+    its top node by a name other than the file's.
+    The agent on the app then read the change, and the owner pasted
+    its answer, which insisted on three points. Each stood up when it
+    was checked, and each is fixed.
+    One, the launch task. The new check let a plain `.task` pass only
+    in the file of the view the `App` constructs. The app's lock gate
+    is a modifier that view applies, in a file of its own, so its
+    launch task was reported for being where the skill puts it. The
+    check now also passes a plain `.task` in the file of a modifier
+    the top view applies, by the modifier's name or by the method of
+    `View` that wraps it.
+    Two, a node no scenario reaches. The check read a view no
+    scenario names against every scenario, so one scenario that sets
+    `biometrics.authenticate` quieted every such view. This agent had
+    refused to report those views, under F125 and again above, on the
+    ground that furniture and a child under its parent's scenario
+    would fill the list. Measured, that was wrong. Over the 37
+    earlier outputs such a line would have appeared in one app, five
+    times, for a node its scenarios mount through a view they share.
+    The check now follows what a scenario reaches, the view it
+    constructs and the views that one constructs, on down, a modifier
+    through its method of `View` included. A node's calls are read
+    against the scenarios that reach it, and a call in a node no
+    scenario reaches is reported. Over the 37 outputs nothing
+    changes. The app had meanwhile written the `return` and moved the
+    Pro screen's load into the action that presents it, and stood at
+    one warning. It now has 19, fourteen in views no scenario
+    reaches and five in views a scenario reaches without setting the
+    call.
+    Three, a binding a struct receives is declared `@Binding`. The
+    agent reports this as the owner's correction in the app, which
+    this agent did not hear. The app's commit bc9bb34 has it, "A
+    binding a struct receives is declared @Binding, and nothing reads
+    one through wrappedValue". The skill's own settings contract kept
+    its binding as a value, `var sortByAuthor: Binding<Bool>`, and
+    the clean fixture read one through `wrappedValue`. The contract
+    in `modules.md` and in both fixtures now declares `@Binding`,
+    with the initializer that gives each its default, since the
+    wrapper takes none where it is declared. `SKILL.md` has the rule
+    beside the other sentences on a binding, with the one write
+    through `wrappedValue` that stays, to a binding taken into a
+    task's capture list, and `AGENTS.md` has the sentence. The
+    example was typechecked, in a plain module and under the
+    main-actor default. The agent also asked for a check of it in
+    `habits.py`, which is not written.
+    The fixtures after the three. The broken one is at two errors
+    and thirteen warnings. It has a view no scenario reaches, a child
+    reached through its parent's scenario, which raises nothing, and
+    a launch task in a modifier the top view applies, which raises
+    nothing. `test.sh` passes.
+    The owner was then shown the pinning question with snippets from
+    his app's passcode screen, and answered the snippet. The screen
+    builds its state in its `init`, from an input, `_state =
+    State(initialValue: PasscodeScreenState(mode: mode))`. He: "dude
+    this is not allowed by apple docs", and then "is it so hard to
+    lift state up?". The line is from before the conversion, the app
+    has two of them, and nothing reported either. `habits.py` has a
+    seventh habit, a `State` or a `StateObject` built with
+    `initialValue:` or `wrappedValue:` in a file that is not the
+    root's, as a warning, and the broken fixture plants one, which
+    puts it at two errors and fourteen warnings. Over the 37 outputs
+    nothing is reported, and over the app both are. On the pinning
+    itself he said nothing in so many words. The lift is the skill's
+    rule for that screen, so this agent took back its recommendation
+    of a pin, and `converting.md` stays as it was, with no log read
+    out of legacy code.
+    The agent on the app then corrected the sentence on a dismissal,
+    and the owner pasted it with "evaluate". It had put the comparing
+    setter on an alert in a node that holds the value as a binding,
+    and the value was logged twice with the comparison in place. It
+    was right, and the measurement says where. An alert's dismissal
+    writes `false` twice, a few milliseconds apart, and a sheet's
+    second write comes about half a second after the first. Three
+    forms of the comparison were run for each. Where it read the
+    node's own `@State`, the second write was dropped for both.
+    Where the owner of the state built the comparing binding and
+    handed it down, the same. Where a node compared with a binding
+    it was handed, the sheet's second write was dropped and both of
+    the alert's went through, with the binding answering the old
+    value at the second write. That was on iOS 27.2 in all of three
+    runs. On iOS 26.0, one run, that form dropped the alert's second
+    write too. `SKILL.md` now says that the owner of the state makes
+    the comparison, against its own `@State`, in the binding it
+    hands down, and names the form that failed. The agent also took
+    back its sixth point, the screen hosted whole, and offered a
+    sentence that keeps a pin for a risky restructure. That sentence
+    is not written, since nothing here allows a pin.
+  - **F127, no package sets the main-actor default.** 2026-11-24. The
+    owner, on the ninth of the twelve points under F126: "no main
+    default for packages dude". The skills had put the default on
+    every target that holds views or contracts, and his own app keeps
+    its packages plain. `app-structure.md` says it now, and its
+    manifest has no isolation setting. The app's own targets, the app
+    and the test host, keep the default in the project.
+    Measured, by taking the setting out of every package of three
+    earlier outputs and running `swift build` and `swift test` in
+    each package. The address list, three packages, built and passed
+    with no other change. The garden of F116, eight packages, built
+    and passed but for one, the weather dependency. Its live value
+    was a free function handed a closure and called from a closure
+    built in `body`, the form F124 already replaces, and the compiler
+    refused to send the closure. Written as a struct over its
+    ingredient, the same capability compiled with no word about an
+    actor. The App Intents example needed the most, and its skill has
+    the new form. A contract an intent reads with `@Dependency` is
+    marked `Sendable` and each of its closures is typed `@MainActor`.
+    Either alone was refused. The live values behind it, and the
+    struct that opens the store for an intent, are marked
+    `@MainActor`, and so are its plain tests. No type of the example
+    is marked `nonisolated` any longer. In that form its packages
+    built, its eight plain tests passed, the app built for iOS, and
+    the hosted test passed in the iPhone 18 Pro simulator on iOS
+    27.3.
+    Also measured, by typechecking one file as a plain module. A
+    contract with no actor in its closure types compiled where a node
+    awaits one closure that takes a model and one that returns
+    models, and where a scenario hands it stored closures. With those
+    closures typed `@MainActor` the scenario's stored closures were
+    refused, and a closure written in place is needed. So a contract
+    carries no actor in its types unless an intent reads it, and
+    `modules.md` says so beside the sentence on `@Sendable`.
+    The agent's, not the owner's words. Everything after his
+    sentence, the rule for a contract an intent reads among it.
+    The swift-core-flow skill's install lines no longer put the
+    default on a package, and its `TestScenario` is `nonisolated`
+    only in a folder compiled into a host that has the default.
+    Not measured. The notification delegate at run time in a plain
+    package. It compiles there and its package's tests pass, and the
+    two sentences on it in `modules.md` no longer say that it is on
+    the main actor. The garden and the address list were built and
+    tested as packages and not run as apps.
   - **The test array**, ruled: the whole log, one equality, so an
     unnamed call fails; where the requirement names no order the test
     sorts those entries into one fixed order before comparing (F31);
