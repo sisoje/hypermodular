@@ -1,5 +1,13 @@
 # TODO
 
+Since F113, 2026-11-17, no map of an app is drawn and kept, and the
+mapping skill is deleted. The entries before F113 are kept as they
+were written. What they say about maps, `MAP.md`, `APP-MAP.md`,
+`Maps/`, `mapcheck.py`, cylinders, labels, evidence blocks, flow
+files, and Mermaid diagrams is history, and none of it is a ruling in
+force. A ruling about the code holds unless a later entry changes it.
+A drawing of an app is made from the code when someone asks for one.
+
 - **DONE: validation run, findings recorded.** CoreFlowExample mapped
   with the skill as-is. `hypermodular/references/coreflow-example-validation.md`
   holds the maps, three doctrine passes, and six findings (F1 two roots

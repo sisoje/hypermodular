@@ -270,21 +270,15 @@ neither can name anything of the other.
 
 ## The module graph
 
-```mermaid
-flowchart BT
-    Data["DataCoupling<br/>models · enums · values<br/>contracts: structs of closures + @Entry<br/>zero dependencies of your own · zero behavior"]
-    AppCore["AppCore<br/>all screens and business logic<br/>knows no implementation exists"]
-    CommonUI["CommonUI<br/>model-free presentation<br/>depends on nothing"]
-    Deps["Dependencies, one package each<br/>REST client · sync engine · StoreKit · Vision · Keychain · SwiftData · …<br/>each exposes one inject modifier"]
-    App["App: composition root<br/>applies the inject chain"]
-    AppCore --> Data
-    AppCore --> CommonUI
-    Deps --> Data
-    App --> AppCore
-    App --> Deps
-```
+| Package | What it holds | Depends on |
+|---|---|---|
+| `DataCoupling` | models, enums, values, and the contracts, structs of closures with their `@Entry`. Zero behavior | nothing of yours |
+| `AppCore` | all screens and business logic. It knows no implementation exists | `DataCoupling` and `CommonUI` |
+| `CommonUI` | model-free presentation | nothing |
+| a dependency, one package each | a REST client, a sync engine, StoreKit, Vision, Keychain, SwiftData, and so on. Each exposes one `inject` modifier | `DataCoupling` |
+| `App` | the composition root. It applies the `inject` chain | `AppCore` and every dependency |
 
-Read the arrows. Every dependency points at data. `AppCore` and the
+Read the last column. Every dependency points at data. `AppCore` and the
 dependency packages do not meet at compile time. A sync engine consumes
 the REST contract as a value read from the environment, not the
 package that implements it. What you will not find: a feature

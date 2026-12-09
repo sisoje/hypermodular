@@ -108,15 +108,17 @@ the runtime reads the stream, and the task calls a flow
 calls a contract there, and the screens are a projection of the
 state.
 
-```mermaid
-flowchart LR
-    W["write to a<br/>source of truth"] --> I["dependent identity<br/>slots invalidated"]
-    I --> T["their transformations<br/>re-run, and only those"]
-    T --> C["new node values,<br/>data entering inits"]
-    C --> D["diffed against the<br/>retained network"]
-    D --> R["render"]
-    R -. "next boundary event" .-> W
-```
+A wave runs in this order.
+
+1. A write lands in a source of truth.
+2. The identity slots that depend on it are invalidated.
+3. Their transformations re-run, and only those.
+4. The re-run gives new node values, the data entering the inits.
+5. The new values are diffed against the retained network.
+6. The result is rendered.
+
+The next boundary event makes the next write, and the next wave
+starts from step 1.
 
 A spreadsheet is the same scheme. Each formula records the cells it
 reads, and one edit recomputes the formulas downstream and no others.
