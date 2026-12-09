@@ -117,8 +117,8 @@ A wave runs in this order.
 5. The new values are diffed against the retained network.
 6. The result is rendered.
 
-The next boundary event makes the next write, and the next wave
-starts from step 1.
+A later boundary event that changes a source of truth is the next
+write, and the next wave starts from step 1.
 
 A spreadsheet is the same scheme. Each formula records the cells it
 reads, and one edit recomputes the formulas downstream and no others.
