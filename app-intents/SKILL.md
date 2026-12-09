@@ -400,7 +400,7 @@ private struct SystemControls: View {
 ### The store
 
 ```swift
-// Packages/Dependencies/PlantStore/Sources/PlantStore/PlantStore.swift
+// Packages/Dependencies/PlantStore/Sources/PlantStore.swift
 import AppIntents
 import DataCoupling
 import SwiftData
@@ -527,7 +527,7 @@ func allPlants() -> FetchDescriptor<Plant> {
 ### The dependency that hears the scene
 
 ```swift
-// Packages/Dependencies/SceneIntents/Sources/SceneIntents/SceneIntents.swift
+// Packages/Dependencies/SceneIntents/Sources/SceneIntents.swift
 import AppIntents
 import DataCoupling
 import SwiftUI
@@ -822,7 +822,7 @@ assignment. Nothing of the system runs. These are plain tests in the
 layer's test target, run with `swift test` on the Mac.
 
 ```swift
-// Packages/DataCoupling/Tests/DataCouplingTests/IntentTests.swift
+// Packages/DataCoupling/Tests/IntentTests.swift
 import AppIntents
 @testable import DataCoupling
 import Testing
@@ -887,7 +887,7 @@ private func fern() -> PlantEntity {
   has.
 
 ```swift
-// Packages/AppCore/Sources/AppCore/TestScenario.swift
+// Packages/AppCore/Sources/TestScenario.swift
 import SwiftUI
 
 /// Every hosted scenario, one case per scenario view.

@@ -4027,6 +4027,27 @@ A drawing of an app is made from the code when someone asks for one.
     two sentences on it in `modules.md` no longer say that it is on
     the main actor. The garden and the address list were built and
     tested as packages and not run as apps.
+  - **F128, a package's files are in `Sources` and `Tests`, and no
+    folder repeats its name.** 2026-12-09. The owner, on the packages
+    of an app as Xcode shows them: "these local packages have sources
+    and tests but in sources again folder name... its weird
+    structure... its hard to navigate from xcode, what you suggest?".
+    The skills had SwiftPM's default, `Sources/AddressFile/` and
+    `Tests/AddressFileTests/` inside a package already named
+    `AddressFile`. The suggestion was the agent's, and he took it.
+    Each package has one library target, so its manifest points the
+    target at the folder itself, `path: "Sources"`, and the test
+    target at `path: "Tests"`. A file is at
+    `Packages/AppCore/Sources/AddressScreen.swift`.
+    `app-structure.md` has the tree, the two lines in the manifest,
+    and a line in the checklist, and the file paths in
+    `shell-core.md` and the app-intents skill follow.
+    Measured. A copy of the address example in that form, three
+    packages, with a folder inside `Sources`, an `@_exported import`,
+    a path dependency, and a `@testable import` in each test. `swift
+    test` built and passed in the two packages that have tests, on
+    Swift 6.4.4.
+    Not measured. How Xcode's navigator draws it.
   - **The test array**, ruled: the whole log, one equality, so an
     unnamed call fails; where the requirement names no order the test
     sorts those entries into one fixed order before comparing (F31);

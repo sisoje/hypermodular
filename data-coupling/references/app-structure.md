@@ -11,12 +11,18 @@ again per app.
 ```
 AddressForm/
   Packages/
-    DataCoupling/                    the layer: Models/ Values/ Enums/ Services/
-    AppCore/                         the nodes, their cores, transformers, and rules
-      Tests/AppCoreTests/            plain tests of calculations and transformers
+    DataCoupling/
+      Package.swift
+      Sources/                       the layer: Models/ Values/ Enums/ Services/
+    AppCore/
+      Package.swift
+      Sources/                       the nodes, their cores, transformers, and rules
+      Tests/                         plain tests of calculations and transformers
     Dependencies/
       AddressFile/                   one package per dependency that does I/O
-        Tests/AddressFileTests/      the one integration test of its boundary
+        Package.swift
+        Sources/AddressFile.swift
+        Tests/                       the one integration test of its boundary
   App/
     generate.sh                      the script that writes the Xcode project
     AddressForm.xcodeproj/           its output, one JSON file, committed
@@ -35,7 +41,10 @@ which makes it the app's core, and the app target, the one place that
 builds the live values, is its shell. The Xcode
 project is written into `App/` by the script beside it, and both are
 committed. Every package is a folder under `Packages/`, and every
-dependency is a folder under `Packages/Dependencies/`. No map of the
+dependency is a folder under `Packages/Dependencies/`. A package's
+files are in two folders, `Sources` and `Tests`, and no folder under
+them repeats the package's name. A file's path names its package
+once, `Packages/AppCore/Sources/AddressScreen.swift`. No map of the
 app is kept. The tree and the dependencies are read off the code.
 
 ## Who sees whom
@@ -59,10 +68,10 @@ The layer depends on swift-core-flow and re-exports it. `AppCore`
 re-exports the layer. Each is one file of one line.
 
 ```swift
-// Packages/DataCoupling/Sources/DataCoupling/Exports.swift
+// Packages/DataCoupling/Sources/Exports.swift
 @_exported import CoreFlow
 
-// Packages/AppCore/Sources/AppCore/Exports.swift
+// Packages/AppCore/Sources/Exports.swift
 @_exported import DataCoupling
 ```
 
@@ -97,14 +106,21 @@ let package = Package(
     targets: [
         .target(
             name: "AddressFile",
-            dependencies: [.product(name: "DataCoupling", package: "DataCoupling")]),
+            dependencies: [.product(name: "DataCoupling", package: "DataCoupling")],
+            path: "Sources"),
         .testTarget(
             name: "AddressFileTests",
-            dependencies: ["AddressFile"]),
+            dependencies: ["AddressFile"],
+            path: "Tests"),
     ],
     swiftLanguageModes: [.v6]
 )
 ```
+
+A package has one library target, and each target names its folder,
+`path: "Sources"` and `path: "Tests"`. Without the two lines SwiftPM
+looks for `Sources/AddressFile/` and `Tests/AddressFileTests/`, a
+folder named as the package inside the package.
 
 `DataCoupling` lists swift-core-flow and nothing else. `AppCore` lists
 `DataCoupling` and has an `AppCoreTests` target. The layer's two lines
@@ -129,7 +145,7 @@ entity's query reads one of its contracts, it also exposes `register`
 for `App.init` (the app-intents skill). It exposes nothing else.
 
 ```swift
-// Packages/Dependencies/AddressFile/Sources/AddressFile/AddressFile.swift
+// Packages/Dependencies/AddressFile/Sources/AddressFile.swift
 import DataCoupling
 import Foundation
 import SwiftUI
@@ -334,6 +350,8 @@ brief or the machine gives.
       I/O dependency under `Packages/Dependencies/`.
 - [ ] The layer re-exports swift-core-flow, and `AppCore` re-exports
       the layer. No feature file imports either by name.
+- [ ] Each manifest points its target at `Sources` and its test
+      target at `Tests`, and no folder repeats the package's name.
 - [ ] No dependency's manifest lists `AppCore` or another dependency.
 - [ ] Each dependency's public surface is its `inject` function, and
       a `register` function where an App Intent or an entity's query
