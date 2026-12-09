@@ -273,7 +273,7 @@ neither can name anything of the other.
 | Package | What it holds | Depends on |
 |---|---|---|
 | `DataCoupling` | models, enums, values, and the contracts, structs of closures with their `@Entry`. Zero behavior | nothing of yours |
-| `AppCore` | all screens and business logic. It knows no implementation exists | `DataCoupling` and `CommonUI` |
+| `AppCore` | every feature, its nodes and the rules it owns. It knows no implementation exists | `DataCoupling` and `CommonUI` |
 | `CommonUI` | model-free presentation | nothing |
 | a dependency, one package each | a REST client, a sync engine, StoreKit, Vision, Keychain, SwiftData, and so on. Each exposes one `inject` modifier | `DataCoupling` |
 | `App` | the composition root. It applies the `inject` chain | `AppCore` and every dependency |
@@ -286,7 +286,8 @@ importing a dependency, a dependency importing another or importing
 `AppCore`, a protocol, a container, a mock target. Dependencies
 meet only through data, wired by the environment at runtime.
 
-- **`AppCore`** holds all screens and feature logic plus a pure shared
+- **`AppCore`** holds every feature, its nodes and the rules it owns,
+  plus a pure shared
   layer: side-effect-free calculators, extensions on the layer's types,
   pure components. SwiftData reads in shells are allowed. Ambient I/O
   (system frameworks, files, the network) is not. That goes through a
@@ -301,7 +302,7 @@ meet only through data, wired by the environment at runtime.
   the view tree, a `View` extension, `injectSyncEngine()`, over an
   internal modifier that builds the live value and sets the contract,
   and `register` for `App.init` where an App Intent or an entity's
-  query reads one of its contracts. Its logic is a struct over its
+  query reads one of its contracts. Its live value is a struct over its
   inputs with each capability as a method, and the contract is
   projected from the methods. A derived
   one declares `@Environment` reads of its ingredients, whose

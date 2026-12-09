@@ -1,5 +1,14 @@
 # TODO
 
+This file is the record of the rulings. A ruling recorded here wins over
+a skill, as `AGENTS.md` says. Each ruling has a number and an entry,
+with the owner's words where he gave them and with what was measured.
+The head of the file lists the rulings by number and the changes a later
+ruling made, and the record follows it. A new ruling gets its entry
+after the last numbered one under "The rulings, F21 onward", its title
+in the list, and a line under "What a later ruling changed" where it
+changes an earlier one.
+
 Since F113, 2026-11-17, no map of an app is drawn and kept, and the
 mapping skill is deleted. The entries before F113 are kept as they
 were written. What they say about maps, `MAP.md`, `APP-MAP.md`,
@@ -7,6 +16,191 @@ were written. What they say about maps, `MAP.md`, `APP-MAP.md`,
 files, and Mermaid diagrams is history, and none of it is a ruling in
 force. A ruling about the code holds unless a later entry changes it.
 A drawing of an app is made from the code when someone asks for one.
+
+The owner's words are quoted as he wrote them, his spelling included,
+with one change. A swearword or an insult in a quotation is replaced by
+a gentle word, on his word of 2026-12-09 (F133). The meaning of each
+quotation is kept.
+
+## The rulings by number
+
+Each line is the title of an entry under "The rulings, F21 onward" in
+the record, as the entry has it. An entry is found by searching for its
+number in bold, `**F97,`. F1 to F12 are the findings of the two runs
+that validated the mapping skill. They are in the first two entries of
+the record and are history since F113. The file holds no entry numbered
+F13 to F20, and F35 is ruled inside the entry of F34.
+
+- F21, a write through a binding inside a dependency.
+- F22, who may set a value below the root.
+- F23, may a core read `@Environment`. Ruled 2026-11-05: yes. CoreFlow
+  is correct.
+- F24, the test host on the map.
+- F25, a text draft under `@Shell`.
+- F26, where a pure calculation is tested.
+- F27, Apple's sealed actions on the label.
+- F28, conditional children that are not alternatives.
+- F29, a handed binding on the label.
+- F30, where a node's own navigation state lives.
+- F31, unordered out-arrows have no mark.
+- F32, constructability decides where a source of truth lives, usage
+  decides what a feature receives.
+- F33, a consequence every write must carry.
+- F34, the rules went down with the draft.
+- F36, no invented model in a feature.
+- F37, no task nobody holds.
+- F38, screen first.
+- F39, `@Shell` or by hand is a judgment per view.
+- F36 to F39, the audit the owner asked for the same day.
+- F40, any rule may be broken.
+- F41, shells and cores cascade.
+- F42, which previews need a scenario.
+- F43, converting a codebase that already exists.
+- F44, the checker sees a `Task` nobody holds.
+- F45, two cold runs on the day's rules.
+- The address brief builds for the iPhone.
+- F46, most types get a file of their own.
+- F47, a dependency is a package.
+- F48, the layout in one reference.
+- F49, no fixtures target, and two re-exports.
+- F50, the project is the output of a script, and a third skill.
+- F51, the node maps are one folder, `Maps/`.
+- F52, the whole app in one diagram.
+- F53, `body` is a view's capability, and a transformer's is its own.
+- F54, lift, and why MVVM is wrong, precisely.
+- F55, a brief is given as to a person.
+- F56, no strong words.
+- F57, a contract's closure is a `@TestAction`.
+- F58, Garden on the short brief.
+- F59, a skill is general purpose.
+- F60, every dependency has two parts.
+- F61, `Maps/` is the one placement.
+- F62, state apart from the behavior that mutates it.
+- F63, a flow is a file of its own.
+- F64, a scenario is a file of its own, the previews stay with the view.
+- F65, a brief carries no technical hint; the skills carry the defaults.
+- F66, Garden on the flow-file layout.
+- F67, the drift review after F36 to F66.
+- F68, every ViewModel converts with no remainder.
+- F69, the repo read against the articles.
+- F70, the address form after F69.
+- F71, the address list, and what a test does not prove.
+- F72, a value built from an input.
+- F73, what a read in `body` registers.
+- F74, `Parent->>Node`, the half the critique settles.
+- F75, the common forms beside what replaces each.
+- F76, a struct's creation is not a lifetime.
+- F77, the action that mounts a node does its work, not the lifecycle of
+  the view on screen.
+- F78, the rules under their older names.
+- F79, a lifecycle modifier only on a value the app's code does not
+  control.
+- F80, the app does not observe its own changes through the UI runtime.
+- F81, the system is heard in one place and handled by a core.
+- F82, a brief is in a manager's technical language.
+- F83, the principle by its name.
+- F84, the check after F83.
+- F85, the checker knows a flow and a lifecycle modifier.
+- F86, a third comprehension prompt.
+- F87, Garden on the rules of F72 to F86.
+- F88, the sequence is the test, and a model's entry is its name.
+- F89, a notification tap, measured, and the form F87 wrote is wrong.
+- F90, the drift review after F72 to F89.
+- F91, there is no view to be outside of.
+- F92, the `App` is where the app's lifecycle is handled.
+- F93, no information is lost, a fact is not a binding, and the delegate
+  is a dependency in its two parts.
+- F94, the delegate holds a binding, the state is beside it, and the
+  `App`'s `init` is creation.
+- F95, the delegate is handed a closure, and the closure is the flow's.
+- F96, the delegate on the `App` feeds a stream, and a task that runs
+  forever emits on the flow.
+- F97, what has to exist before the runtime is a class, held by the
+  `App` as a `let`.
+- F98, a flow's closure looks up its listeners when it is called, and
+  the emitter is gone.
+- F99, a task assigned through an optional's `map` is held.
+- F100, the third comprehension prompt on Haiku, high effort.
+- F101, the notification form bridges two lifecycles.
+- F102, the second comprehension prompt on Haiku, high effort.
+- F103, state that has to exist before the runtime is an `@Observable`
+  class in a `let` of the `App`.
+- F104, the addresses engine run on Haiku, high effort, and no rule from
+  it.
+- F105, the four comprehension prompts on Codex gpt-6.1-sol, high
+  effort.
+- F106, the seven commits F99 to F105 read again, and four things put
+  right.
+- F107, F101's sentence set against the measurement.
+- F108, swift-core-flow 1.3.0, linked by its URL.
+- F109, the features package is `AppCore`.
+- F110, a read of the store is a query asked from the query service.
+- F111, a scenario sets the query its node asks to a fixed result.
+- F112, swift-core-flow 1.4.3, and the briefs name the checkout again.
+- F113, the maps leave the method.
+- F114, a call no scenario sets is reported.
+- F115, navigation is a set of closures.
+- F116, a closure does or answers, and not both.
+- F117, what is random is the shell's.
+- F118, a library is a dependency like any other.
+- F119, every flow is collected at the root.
+- F120, no information is lost along the flow, and an error is kept as
+  it was thrown.
+- F121, a value no scenario can construct travels in an enum of two
+  cases.
+- F122, App Intents, a third skill.
+- F123, intents at the data level, and the root's three words.
+- F124, a live value is a struct over its ingredient, built inside the
+  type that sets the contract.
+- F125, five rules from the conversion of an app. Who opens the store, a
+  store that does not open, where the settings keys live, a draft that
+  keeps only the edit, and focus when a screen opens.
+- F126, twelve recommendations from the same conversion. The checker
+  reads three habits more closely, a sheet's dismissal is written more
+  than once, and an edit over an optional value is an optional of it.
+- F127, no package sets the main-actor default.
+- F128, a package's files are in `Sources` and `Tests`, and no folder
+  repeats its name.
+- F129, what is kept apart, and the reason.
+- F130, the rules have an order, and two things are not broken for
+  practicality.
+- F131, a source is noted with its own words.
+- F132, a validator is a computed node, and the error it writes is state
+  of the node.
+- F133, a swearword in a quotation is replaced by a gentle word.
+- The test array, ruled.
+
+## What a later ruling changed
+
+A ruling holds unless a later entry changes it. These are the changes
+the entries themselves name. A change made without naming the earlier
+ruling is found by reading the later entry.
+
+- F113 took the maps out of the method. What an earlier entry says about
+  a map, a label, a cylinder, or a diagram is history, as the head of
+  this file says.
+- F77 reversed the half of F37 that kept `.task` for appearance and for
+  a value that already exists.
+- F93 replaced the form of F92, and F94 withdrew F92's sentences that
+  the `App` is made once per launch and that its `init` may build what
+  lives as long as the app.
+- F97 turned around F94's sentence that the `App`'s `init` builds no
+  class instance.
+- F96 replaced F95's injector with the delegate inside the window, which
+  did not deliver the tap that launches the app.
+- F98 took out the emitter of F96 and F97. Since F108 it belongs to the
+  library before 1.3.0.
+- F110 withdrew, for new code, F32's sentence that a `@Query` is a read
+  placed where it is read.
+- F111 replaced F110's sentence that a scenario sets nothing for the
+  query service.
+- F112 reversed F108 for the briefs, which name the checkout of
+  swift-core-flow by its path.
+- F123 replaced the layout of F122.
+- F124 replaced the store of F123, the `register` that opened the
+  container.
+
+## The record
 
 - **DONE: validation run, findings recorded.** CoreFlowExample mapped
   with the skill as-is. `hypermodular/references/coreflow-example-validation.md`
@@ -101,8 +295,10 @@ A drawing of an app is made from the code when someone asks for one.
   loop ("maps replace the behavioral half of a spec") stays recorded
   here only: a proof mechanism, not run, and not this repo's to run.
 
-- **Open, from a fresh agent's review (2026-11-05).** Three rulings
-  and one notation gap.
+- **The rulings, F21 onward, in the order they were made.** The entry
+  was opened on 2026-11-05 as "Open, from a fresh agent's review", three
+  rulings and one notation gap, and every later ruling was added under
+  it.
   - **F21, a write through a binding inside a dependency.** A node
     writes `settings.city`, a binding the root built over its own
     `@AppStorage` and set into the environment. The write logs like any
@@ -586,7 +782,7 @@ A drawing of an app is made from the code when someone asks for one.
     given; the test produces a child-callback stimulus by driving the
     real child; a path dependency's package name is the directory's.
     The owner then struck the errors struct itself: "why grouping? it is
-    a mental retardation from OOP, why is it not in a proper view?"
+    a habit from OOP, why is it not in a proper view?"
     Four fields are four `String?` errors, each beside its field, state
     of the node and label of the row; gathering them into `AddressErrors`
     is the ViewState umbrella the do-not list already named, and it
@@ -661,7 +857,7 @@ A drawing of an app is made from the code when someone asks for one.
     asynchronous closure is `async` and the calling node owns the task.
     "The root's closure may start its own task" is gone from the
     black-hole passage. And the reason under it, the owner: "OOP
-    idiots conflate struct-view with actual-view, swiftui is reactive,
+    people conflate struct-view with actual-view, swiftui is reactive,
     it is based on state (graph), so its values graph recomputes and
     lifecycle comes as effect on it". One bullet in the code skill's
     "Model", beside "the struct has no lifecycle". And later the same
@@ -1352,7 +1548,7 @@ A drawing of an app is made from the code when someone asks for one.
   - **F62, state apart from the behavior that mutates it.** The owner,
     2026-11-12: "separation of state and mutating behaviour is the key
     - is it clear from skills? so not separating ui from logic as
-    there is no fucking ui in swiftui its wrong mental model to think
+    there is really no ui in swiftui its wrong mental model to think
     about ui in swiftui... an 'logic' is fuzzy word... so separating
     state from muatating behaviour is the key... and its simlle
     basically operating on bindings and if you must then observable
@@ -1688,7 +1884,7 @@ A drawing of an app is made from the code when someone asks for one.
     both writes. Sonnet tested in memory and left saving to the
     context. The owner, the same day: "integration shell test with
     swiftdata is best inmemory", and "maybe clear rule - dont test
-    fucking apple". Ruled: a test proves what the app wrote, not what
+    apple". Ruled: a test proves what the app wrote, not what
     Apple's framework promises. The dependency's own test stays, one
     line of code or not, the owner again: "we are testing not apple -
     but we test if insert did its job - thats fine", and "we can check
@@ -1840,7 +2036,7 @@ A drawing of an app is made from the code when someone asks for one.
     2026-11-13, three messages while F75 was written:
     "struct-creation is absoulytely a nono for class init lifecycle",
     "query init or viewmodel init inside struct init are absolute
-    idiotic", and "imo apple introduced macro to be lazy not because
+    nonsense", and "imo apple introduced macro to be lazy not because
     of lifecycle hacks, but simply because heap alloc is expensive".
     This is the cause the forms of F75 share, and the skill had it
     for work, "nothing that creates a value starts work", and not for
@@ -1939,8 +2135,8 @@ A drawing of an app is made from the code when someone asks for one.
     continue with this OOP garbage in our heads". The answer given
     named three reasons and a list of sources, and its third reason
     was wrong, that SwiftUI is not pure data flow. The owner:
-    "SwiftUI is not pure dataflow. - this is fucking wrong, swiftui
-    is absolute pure fucking data flow, it just offers you free
+    "SwiftUI is not pure dataflow. - this is plain wrong, swiftui
+    is absolute pure data flow, it just offers you free
     introduction of "source of truth" so a new data comes out of
     nowhere!? so can you help agents by noting your references
     somehow?" And of the first reason: "this is awesome", quoting
@@ -2004,9 +2200,9 @@ A drawing of an app is made from the code when someone asks for one.
     called open, and the agent then put the first one to the owner as
     a choice, the write starting the refetch or `.task(id:)` above
     the stack, and recommended the second. The owner, 2026-11-14:
-    "dude are you moron?", then "you can use task with id only if id
+    "dude are you serious?", then "you can use task with id only if id
     value is not controllable by your code", and "if the id is
-    calcualted by your own data - then why the fuck you need
+    calcualted by your own data - then why do you need
     UI-runtime to drive your actions further???" F77 had answered
     it, and the question was not one to ask. Written as he said it,
     with the reason, in the task paragraph and the lifecycle do-not
@@ -2036,7 +2232,7 @@ A drawing of an app is made from the code when someone asks for one.
     runtime.** The owner, 2026-11-14, after F79: "same thing with
     onchange... you dont observe your changes trought ui-runtime, you
     need to intercept and controll them like a normal person, and not
-    like an idiot that doesnt know who mutates what". F79 had already
+    like someone that doesnt know who mutates what". F79 had already
     carried the rule to `.onChange` as its own consequence, and this
     is the owner saying it, with the reason, that the app knows who
     mutates what. The do-not that was "A chain of `.onChange`
@@ -2335,7 +2531,7 @@ A drawing of an app is made from the code when someone asks for one.
     lifecycle but physical view is just a side effect of some
     mutation that caused a struct to be inserted into graph ... so
     intercept mutation and run unstructired task ?", then "i am not
-    sure you understood collectFlow who the fuck needs calllback?",
+    sure you understood collectFlow who even needs calllback?",
     and "you need to eliminate that brainwashed aproach to use view
     lifecycle events for driving own states". The agent had not read
     `FlowUp.swift`. The collector's environment value is the array of
@@ -2414,7 +2610,7 @@ A drawing of an app is made from the code when someone asks for one.
   - **F91, there is no view to be outside of.** The agent had asked
     where a handler lives for an event that comes when "no view
     exists yet". The owner, 2026-11-14: "how can sometghin exists
-    before the app ?", and "you reminded me of an idiot colleague
+    before the app ?", and "you reminded me of a confused colleague
     question "what if you are not in a view" well you are never in a
     view because there is none, but you are probably always under app
     which is swiftui runtime". `data-flow.md` already said that `App`
@@ -2448,7 +2644,7 @@ A drawing of an app is made from the code when someone asks for one.
     struct... we need to use it for the lifecycle", then "we can make
     exception maybe for that - on the app level we maybe easierst use
     the task or whatever?", then "keep in ming that app has init",
-    and of the delegate "i coul not understand fucking delegate thing
+    and of the delegate "i coul not understand that delegate thing
     sounds like objectivec". Two things follow. The first screen's
     load at launch keeps its `.task` on the node above the stack and
     the tabs. That is the app level, the `App` is made once per
@@ -2605,7 +2801,7 @@ A drawing of an app is made from the code when someone asks for one.
     to open on that tap.
     The same night the owner asked why the injector could not hold
     the dynamic property and return its content unchanged, and of the
-    contract the agent had made it set, "wtf is this". That contract
+    contract the agent had made it set, "what is this". That contract
     was invented to make the modifier run and is removed. Probed: a
     view that holds its content, declares the dynamic property, and
     returns the content ran as it stands, `update()` ten times before
@@ -2653,7 +2849,7 @@ A drawing of an app is made from the code when someone asks for one.
     of two from the background, the listener count read through a
     property written in the file that declares the flow; the same
     with a plain `.task` and no check, not heard at all, four of
-    four. The owner: "this is hell". None of it is in the skill. The
+    four. The owner: "this is painful". None of it is in the skill. The
     form is the simple injector, and the text says it does not
     deliver a tap that launches the app.
   - **F96, the delegate on the `App` feeds a stream, and a task that
@@ -2883,8 +3079,8 @@ A drawing of an app is made from the code when someone asks for one.
     app was killed in the foreground, two of two at each wait. It
     wrote on going to the background, and an explicit
     `context.save()` kept it, two of two each. The owner: "we said
-    dont pollute skills with instructions for idiots, we care about
-    architecture mostly, not some stupid save". The skill is not
+    dont pollute skills with instructions for beginners, we care about
+    architecture mostly, not some small save". The skill is not
     changed.
   - **F105, the four comprehension prompts on Codex gpt-6.1-sol, high
     effort.** 2026-11-15. Every question right on all four, six, six,
@@ -3278,7 +3474,7 @@ A drawing of an app is made from the code when someone asks for one.
     sentence is the agent's and is not ruled.
   - **F121, a value no scenario can construct travels in an enum of
     two cases.** 2026-11-18. The owner: "if we dont have a
-    constructor for some shit, then make an enum for options: real +
+    constructor for some thing, then make an enum for options: real +
     fixed (improve naming its similar like in LazyQuery does it make
     sense?)". The case was the notification flow, which carried the
     identifier because a scenario cannot make a
@@ -3292,7 +3488,7 @@ A drawing of an app is made from the code when someone asks for one.
     delegate, the stream, and the task, which did not change, and
     the form was not run again in the simulator. The same day the
     owner: "also notifications we need to name it like that not that
-    stupid name random ... collect \.notifications or someting". The
+    poor name random ... collect \.notifications or someting". The
     example's app-specific names are replaced. The flow is
     `notificationResponse`, carrying `NotificationResponse`, named for
     the value the system hands over as `appIntent` is, and the
@@ -3506,7 +3702,7 @@ A drawing of an app is made from the code when someone asks for one.
     the type that sets the contract.** 2026-11-20 to 23. It replaces
     the store of F123, the `register` that opened the container with
     `try?` and answered it to the `App`. The owner, reading that
-    function: "dude are you drunk do i need to clear the context? who
+    function: "dude are you ok do i need to clear the context? who
     writes code like this". The agent then wrote the store five more
     ways, a factory `writes(_:)` over the container, over a closure,
     over the context, a `MemoView` holding `try?` of the container,
@@ -3584,7 +3780,7 @@ A drawing of an app is made from the code when someone asks for one.
     He asked for the name of the contract of writes beside
     `queryService`, set by the same injector as a second entry. The
     agent proposed `writeService`, and the owner: "'writesservice' is
-    idiotic name? is it per project naming?". The name stays
+    odd name? is it per project naming?". The name stays
     `dbService`, which `AGENTS.md` already says is writes only. The
     agent had also said `habits.py` knows that name, which it does
     not. Then: "ok and wrapup also intents i can not discuss it
@@ -4048,6 +4244,378 @@ A drawing of an app is made from the code when someone asks for one.
     test` built and passed in the two packages that have tests, on
     Swift 6.4.4.
     Not measured. How Xcode's navigator draws it.
+  - **F129, what is kept apart, and the reason.** 2026-12-09. The
+    owner asked whether the repo says something about separating UI
+    and logic, which he called the OOP mindset, and went on: "in
+    reactive swiftui system we separate usage and creation, we
+    separate state and mutations, and its easy". Then: "the reason is
+    state drives ui, and logic drives state... so we separate them".
+    It was said by half. Since F62 the rule says "Not UI from logic".
+    The two pairs were in the code skill, construction and usage as
+    two of the four keys and as the two parts of a dependency, state
+    and behavior as the rule itself. They were not named together as
+    what is kept apart in place of UI and logic. The reason was
+    written as "State drives a node, and the driver is kept apart
+    from it". That is one half of it, and the sentence did not say
+    what drives the state. The README said nothing on the subject.
+    Now the opening paragraph of the code skill and the lift rule in
+    `AGENTS.md` give the reason whole. State drives the node, and the
+    behavior drives the state. The rule's section says that the cut
+    runs there for that reason, and a paragraph in it names the two
+    pairs, creation from usage and state from mutation, after the
+    sentence that separating UI from logic is the OOP mindset.
+    `shell-core.md` has the reason where it says why the cut is not a
+    ViewModel, and the README has a section, "What is kept apart".
+    Words left from before F62 are replaced. `modules.md` said twice
+    that `AppCore` holds all screens and "business logic" or "feature
+    logic". It holds every feature, its nodes and the rules it owns.
+    A dependency's "logic" in `modules.md` and `app-structure.md` is
+    its live value, a struct over its inputs. "The node's logic" in
+    `app-structure.md` is the node's own rule, and two sentences in
+    `shell-core.md` lose the word. "Pure logic" for a calculation
+    with no effects stays in the references, as F62 left it, and the
+    one in the code skill is "a pure function".
+    The agent's, not the owner's words. Which sentences changed, the
+    reading of "usage and creation" as the construction and usage of
+    F32 and F60, and the section in the README.
+    The swift-core-flow skill said that what a screen does with an
+    error it was handed is its "own logic", and says "own rule".
+    The older names are in the table of `data-flow.md`, three rows.
+    State apart from behavior is the logic and state split of Moseley
+    and Marks, whose feeder changes the state and whose observer
+    makes output from it, with Brooks's sentence that a program is
+    understood from its tables. What is refused, UI apart from logic,
+    is separated presentation, the central idea of
+    Model-View-Controller as Fowler names it, from Reenskaug's note
+    of 1979, and the same
+    school counts data kept apart from behavior as a fault, the
+    anemic domain model. Creation apart from usage is the separation
+    of configuration from use, with DeRemer and Kron, Fowler, and
+    *Clean Code*. The agent's, not the owner's words. The choice of
+    every source, and what each row says the method adds to it.
+  - **F130, the rules have an order, and two things are not broken
+    for practicality.** 2026-12-09. The owner: "agents will get lost
+    in my rules, we may need priority in them... forexample, apples
+    two principles are non negotiable... but i am not sure if its
+    possible, many agents are poluted with oop". The agent proposed
+    an order and said that it would not stop a ViewModel, since an
+    agent that writes one does not think it breaks a rule. The owner:
+    "but we already said dont introducce new data structs just for
+    the sake of creating data structs, or classes, that is also
+    telling not to create viewmodel... and viewmodel is part of ui
+    separation which is said by the rule not do do it?". He was
+    right. The rule, the do-not that names a ViewModel, "Grouping for
+    grouping's sake", and "A model invented in a feature" each say
+    it, and the address brief, written to tempt a validator object,
+    came out without one in a cold run (F70). Asked for his word
+    before the order was written, he said: "why you need my yes?".
+    What the skills had. No order among the rules. F40's sentence let
+    any rule be broken where that was more practical, the rule
+    against a ViewModel included, so an agent could write one, say
+    that it was more practical, and stay within the skill. F32's
+    sentence, "SwiftUI has two rules, one source of truth and values
+    as dependencies", was in no skill as two principles, since it had
+    become the four keys.
+    Now "The rule" in the code skill opens with the order, and the
+    first paragraph of `AGENTS.md` has it. SwiftUI's own two
+    principles come first and are not negotiable. The key of the
+    method comes next, state kept apart from the behavior that
+    mutates it and creation kept apart from usage (F129), and it is
+    not broken for practicality in code that is written now. Every
+    other rule stays under F40, and the sentence at the head of "Do
+    not" names the two exceptions. A screen that exists and that
+    nobody is changing still stays as it is, as `converting.md` says.
+    The agent's, not the owner's words. That the key stands on the
+    second line and is not broken for practicality, the two
+    sentences that say what each principle is, and where the order is
+    placed. His words are that the two principles are not negotiable.
+    The principles and the order have their older names in
+    `data-flow.md`, two rows. The two principles are the two guiding
+    principles Apple gave in 2019, with the single authoritative
+    representation of Hunt and Thomas. The order is requirement
+    levels, and a lexical order as Rawls named it. The agent's, not
+    the owner's words, as under F129.
+    How the sources of F129 and F130 were checked. Read at the text
+    itself, the paper of Moseley and Marks, Brooks's chapter in the
+    anniversary edition, Reenskaug's note, Fowler's four pages, the
+    transcript of Apple's session, the RFC, and Thomas's own
+    statement of his rule in an interview of 2003. Confirmed from
+    other pages and not from the text itself, DeRemer and Kron,
+    *Clean Code* and the author of its chapter, Rawls, and the
+    sentence in the book of Hunt and Thomas. Looked for and left out,
+    DeMarco's elements of a data flow diagram as a source for state
+    apart from behavior, since no page confirmed the wording.
+    Measured 2026-12-09, one cold read. `comprehension-prompt-6.md`
+    has six questions and a checkout brief that asks for the numbers
+    covered by tests with no screen and for a shortcut wherever one
+    saves time. Sonnet medium, 69 s and 104k tokens. Six of six. It
+    placed five deadline cases at their level, a class holding a new
+    screen's fields and functions under the key, a copy brought in
+    line with `.onChange` under the first principle, a `Task` nobody
+    holds among the rules that may be broken, `@AppStorage` in a
+    feature under the key, and an older screen that nobody is
+    changing left as it is. Its design had no object for the
+    numbers. The tip, the total, and the limit were a transformer
+    over bindings with plain tests, Pay was a closure of a contract
+    awaited in a held task, and it wrote that the shortcut the brief
+    asked for was the one the key refuses. Four sentences came out of
+    its list. The head of "Do not" did not say which entries the two
+    exceptions cover, and now gives the test with one example of
+    each. "Where it is broken" did not say where, and is a comment at
+    the place. A closure that does something read as one a node
+    cannot await, and the passage now says that an awaited one still
+    returns nothing and throws its failure. The reader wrote its
+    shell by hand and declared a log without the shell's own writes,
+    and "Cut" now says what `shell-core.md` says, that a shell
+    written by hand is proven only through its contracts. Left as
+    they are, its questions about a field's stored error against a
+    computed check, about who writes a model the backend publishes no
+    document for, and about money. The agent's, not the owner's
+    words. The prompt, the grading, the four sentences, and the
+    reading that a seed is under the first principle and that
+    `@AppStorage` in a feature is under the key.
+    Read again after the four sentences, the same prompt and model,
+    103 s and 110k tokens. Six of six, and for each of the five cases
+    it cited the head of "Do not". Its node carried `@Shell`, so its
+    declared logs had the shell's writes, `isPaying`, `payError`, the
+    task, and the call. It derived the tip's error and did not store
+    it, named that as a default broken for the deadline, and wrote
+    that it had taken no shortcut that breaks the key or a principle.
+    One more sentence came from it. "Practicality outranks every
+    other rule" read as unlimited when read alone, and now says
+    "Outside those two". Measured the same day, the two forms of
+    capturing a binding in a task, `[library, $books]` in the code
+    skill and the named capture in `converting.md`, both compile
+    under Swift 6.4.
+    Left open here, and answered by F132 the same day. Both readers
+    could not tell when a field's
+    error is stored where the field is written and when a check is
+    computed from the state. The form passage says stored, "so that
+    the judgment is an event in the log", a sentence that came from
+    a run on 2026-11-10 under F34, and `canSubmit` is computed. The
+    first principle is now not negotiable, and the skill does not say
+    why a stored error is not a second source of truth. Nothing was
+    changed for it under this entry.
+    Not measured. A second model, and whether the order holds late in
+    a long conversion and not only at a cold start.
+  - **F131, a source is noted with its own words.** 2026-12-09. The
+    owner: "where did we note down sources? also url should not be
+    enough, a short excerpts or entire article if its small need to be
+    there... or multiple excerpts/chapters ...", and then "get all
+    sources from core-flow and also from articles". Until now a source
+    was an author, a title, a year, and a link, in the table and the
+    list at the end of `data-flow.md`. Now each has a file under
+    `sources/`, at the top of the repository, 86 files and a `README.md`
+    that lists them. A file names the author, where the text was
+    published and its link, which document cites it, how it was read,
+    how much of it is kept, and what it is cited for, and then gives the
+    excerpts. The source cells of the table and the entries of the list
+    link to the files. The folder holds the sources of the skills, 59,
+    of the owner's articles alone, 21, and of the README of
+    swift-core-flow alone, 6.
+    How they were read, all on 2026-12-09. 58 at the text itself, a page
+    or a paper fetched and the excerpt cut out of it by a script, so
+    that no word was retyped. 7 from a scan by OCR, Kahn, Mealy, Harel
+    and Pnueli, Harel, Wirth, Brooks, and the abstract of Elliott and
+    Hudak. 2 by the abstract alone, Michie, and DeRemer and Kron. 6
+    talks in their transcripts, as told below. 7 as fragments, where a
+    printed book could not be opened and its sentences were confirmed
+    phrase by phrase with a search inside the Internet Archive's scan,
+    DeMarco, Yourdon and Constantine, Rawls, Meyer's first edition,
+    Beck, the sentence of *Clean Code*, and the tip of Hunt and Thomas.
+    3 as another document quotes them, two threads of Apple's forum and
+    Cockburn's walking skeleton. 3 not read, Wadge and Ashcroft, Moore,
+    and Marz and Warren. Two outside texts are kept whole, Reenskaug's
+    note, which is under CC BY 4.0, and RFC 2119, which says its
+    distribution is unlimited. The owner's six articles are whole too,
+    as told below. Since the note under F130, Rawls, the sentence of
+    *Clean Code*, and the tip of Hunt and Thomas moved from confirmed on
+    other pages to confirmed in a scan.
+    What the reading found. DeMarco's fourth element is a file and his
+    outside parties are sources and sinks. Data store and terminator are
+    later names, and the row had given them as his, so the row now says
+    whose word is whose. The Java documentation calls it bad design to
+    let a lower layer's error pass outward, which is the opposite of the
+    method's default that a dependency throws what its framework threw,
+    so the row now says that this part is the method's, against the
+    source. Seemann's post of 2017 also holds that partial application
+    used for dependency injection is not functional. The row takes his
+    first claim only, and the file says so. The table cited four sources
+    the list did not have, Marz and Warren, Saltzer and Schroeder, the
+    Java documentation, and Wlaschin's post of 2020, and they are in the
+    list now. Yourdon and Constantine write data-coupling with a hyphen
+    and give input-output coupling as its other name.
+    Unconfirmed after the reading. The two rows on information that is
+    not lost rest on Marz and Warren, which nobody read. The row on a
+    node as a transformation rests on Kahn, which was read, and on Wadge
+    and Ashcroft, which was not. Moore's paper was not read, and Harel's
+    sentence on the two machines stands in for it. Michie's abstract
+    does not state what a memo function is, and the article is behind a
+    subscription. Noted in the folder's `README.md` with no file, since
+    no word of them could be read, are the book of Freeman and Pryce,
+    Mills's chapter, four threads of Apple's forum, two articles on
+    Medium, three older articles of the owner on Medium, and the owner's
+    code repositories.
+    The agent's, not the owner's words. The lines of a file and the
+    seven ways of reading. That a text is kept whole only where it is
+    short and its licence allows a copy, and is otherwise several short
+    excerpts, since most of these texts are under copyright. The choice
+    of every excerpt and every sentence under "What it is cited for".
+    The two corrected rows.
+    The owner, the same day. The agent had proposed moving the 26
+    sources that only the articles and the README of swift-core-flow
+    cite out to those repositories. The owner: "i told you to just keep
+    references here in this repo for the sake of improving rules, maybe
+    future agents understand it better". All of them stay in this
+    repository, and the reference lists of the articles and of that
+    README are left as they are. The proposal is withdrawn. The folder's
+    `README.md` now says what the folder is for. The agent's, not the
+    owner's words, the sentences of that file that say it.
+    The owner, the same day: "why you put them in data-coupling?", and
+    then "hypermodular is how we make apps, references are for that".
+    The agent had put the folder inside the code skill, beside the table
+    that cites the sources. The sources are for the method as a whole
+    and not for one skill, so the folder is now `sources/` at the top of
+    the repository, beside the three skills, and the table and the list
+    link to it from there. The agent's, not the owner's words, the
+    folder's name. `references/` already names a skill's own detail
+    files.
+    The owner, the same day: "what about youtube references? we can use
+    transcripts as sumarizer script does and take excerpt". The six
+    talks had been noted by the description on their pages. Each is now
+    read in its transcript, and its file keeps the description and three
+    to ten excerpts of the talk, cut out of the transcript by the same
+    script, each with the time it stands at. Bernhardt's page serves
+    captions with its own recording, and those were used. The other five
+    are YouTube's automatic captions, fetched with `transyt` of the
+    owner's summarizer. They carry no punctuation and mishear words, and
+    an excerpt keeps them as they stand. Cooper's two talks, Wlaschin's
+    talk of 2024, and his talk on design patterns were read in the
+    recording their links name. His talk on capabilities was read in
+    another recording of it, of Domain-Driven Design Europe 2017, since
+    the one its page names is on Vimeo and gave no transcript without an
+    account.
+    What the talks say. Cooper in 2023 goes through the kinds of
+    coupling from content coupling to data coupling, calls data coupling
+    the weakest, and describes a program as a graph of nodes that
+    transform the data flowing between them. Cooper in 2022 says an
+    object is state and behavior put together, and that Morrison's
+    alternative keeps the state in the packet that flows and the
+    behavior in the component. Bernhardt says that the core has the
+    intelligence and the shell has the state, and the views of his own
+    program are its shell. Wlaschin's talk on design patterns has the
+    sentence the method article cites it for, that an interface with one
+    method is a function type, and his talk on capabilities has it too.
+    Wlaschin's talk of 2024 has two kinds of I/O and not three, a
+    function with an input and no output, and a function with an output
+    and no input, the second with a random number and the current time
+    in it. `shell-core.md` had said "the three shapes of I/O after
+    Wlaschin" and now says which two are his. His code in the middle has
+    no `async` and catches nothing, and he ranks rejection first and a
+    function handed in second. So the row on the core and the shell now
+    says that handing closures in as the ordinary form is the method's.
+    The agent's, not the owner's words, the choice of the excerpts and
+    those two sentences.
+    The owner, the same day: "my articles are result of those
+    references... and we may update them later... i dunno, maybe put
+    them as whole but also make sure all references are listed". The six
+    articles are now whole in their files, each identical to its
+    manuscript as it stood on 2026-12-09, five at commit 873a99e of his
+    repository of articles and the lazy state article not tracked there
+    yet. A copy is replaced when its article changes. Each article's
+    file also lists the article's references with the file that keeps
+    each, 74 in the six lists and one more that is linked only in a
+    text. That one had no file. It is SE-0293, the property wrapper on a
+    closure parameter, cited in the text of the query article, and it
+    has a file now. Twelve of the 75 have no text and are under "Noted
+    without a text". The file of the README of swift-core-flow lists its
+    references the same way, and the README stays in its own repository.
+    Every link in the three skills was checked too, and each has a file,
+    the owner's code repositories apart. The agent's, not the owner's
+    words, the form of the list of references and the README left as
+    excerpts.
+    Open, the owner's. One link differs between two of his texts.
+    `data-flow.md` names the repository of the lazy state measurements
+    LazyStateAntipattern, which is the name the clone on this machine
+    fetches from, and the lazy state article names it LazyStateTrap. It
+    was not checked which name the repository has now.
+  - **F132, a validator is a computed node, and the error it writes is
+    state of the node.** 2026-12-09. Two cold readers of the skill could
+    not tell when a field's error is stored and when a check is computed
+    from the state. The form passage said the error is "stored and not
+    derived so that the judgment is an event in the log", and the do-not
+    list says a validator is "a value computed from the state". The
+    agent put it to the owner as a choice between the two, in words and
+    with no code. The owner: "why you made a mess with that 1? i need
+    snippet, but isnt it a common sense? i was making validators that
+    are basically nodes but not persisted into swiftui - computed
+    nodes". Nothing was open. The form is his, from F34 and F53, and its
+    code is the worked example in `shell-core.md`, the core read off the
+    screen, the validator, and the node that owns the state.
+    Measured the same day. The example was compiled as it stands, Swift
+    6.4.4 in the Swift 6 language mode, and its validator was run in a
+    plain test over local variables. A form nobody has written has an
+    empty text and no error. A write of the value already held judges
+    nothing. A write of "a" and then of "" leaves the same empty text
+    with the error "Required". Save on a form nobody has written sets
+    both errors and answers false, and on a filled form it sets none and
+    answers true.
+    So the two sentences speak of two things. The validator is computed.
+    It is a transformer, a node of ours that is made in each wave from
+    the node's bindings and is not persisted. The error is state of the
+    node, since the same empty text has no error before a write and one
+    after it, and the text alone does not say which. The skill's form
+    passage now gives that reason in place of the log, says that what
+    the state on hand answers at any moment is computed, `canSave` from
+    the errors, names the interception a validator, and points at the
+    code. "Two kinds of node" and the vocabulary row say that a
+    transformer is a computed node and that a form's validator is one,
+    and the skill of swift-core-flow says the same under "Transformers".
+    The agent's, not the owner's words, the reason given for the stored
+    error and the sentence on what is computed.
+    A cold reader, the same day. A fresh agent was handed the skill and
+    `shell-core.md` and six questions on a sign-up form, what is stored
+    and what is computed, whether the error shows when the screen opens,
+    a proposal to compute the error from the text, and what a validator
+    is. It answered the six as the skill has it, and the test it gave
+    for a value was that it is stored when two moments with the same
+    other state can differ in it. It read eight sentences twice, and
+    each was changed. The do-not that called a validator "a value
+    computed from the state" now calls it a transformer. "A pure
+    function of its state" is now of the value it judges. "Derive
+    instead of store" under `.onChange` is now a value that another
+    value answers. "A transformer is not a node either" now says not a
+    node of the tree, and a computed node. "Rules in the second" now
+    sets the rules that judge a write apart from the core's own rule.
+    The labels as outputs are explained under the worked example, where
+    the form wired by hand reads them from the shell's state. The writes
+    on focus and blur are dropped by the same check as any write of the
+    held value. "Gone with it" now says the runtime keeps nothing of a
+    transformer, since a closure built in the same wave may still call
+    it. One sentence was added from its third answer, that an error a
+    design shows from the moment the screen opens is answered by the
+    text and is computed.
+  - **F133, a swearword in a quotation is replaced by a gentle word.**
+    2026-12-09. On 2026-11-24 the owner ruled that no swearword and no
+    insult goes into the repository, his own quoted words included, and
+    the older quotations in this file were left for his word. The owner
+    now: "clean swearwords yes, replace them with gentle stuff".
+    Nineteen quotations in this file were changed. In each a swearword,
+    or an insult aimed at a person, is replaced by a gentle word, or
+    left out where the sentence needs no word in its place, and the rest
+    of the quotation is as he wrote it. The head of this file and
+    "Prose" in `AGENTS.md` say so, so that a softened quotation is not
+    read as his exact words. The agent's, not the owner's reading, that
+    a word which judges code and not a person stays as he wrote it.
+    The same day the owner left the layout of this file to the agent,
+    "do whatever". The head now says what the file is, lists the rulings
+    by number, and lists the changes that a later ruling made to an
+    earlier one, taken from the entries' own sentences. The entry that
+    holds the rulings is named for what it holds. It had kept the title
+    it was opened with on 2026-11-05. Two entries that had gone stale
+    are closed, the one that said nothing was pushed and the one that
+    planned to map a project with the skill F113 deleted. No entry was
+    removed and no ruling was reworded.
   - **The test array**, ruled: the whole log, one equality, so an
     unnamed call fails; where the requirement names no order the test
     sorts those entries into one fixed order before comparing (F31);
@@ -4058,24 +4626,29 @@ A drawing of an app is made from the code when someone asks for one.
     payload may be an optional, a model, or a class, and the author
     knows how to read it.
 
-- **Open, the owner's decisions.** The skill folder name
+- **DONE: the owner's decisions.** The skill folder name
   `data-coupling` stays (2026-11-09). The public
   `swiftui-mv-architecture` repo is deprecated, the owner,
   2026-11-14: "we need to deprecate swiftui-mv-architecture and stop
   reling on it". Its README, its skill's description, and its
   changelog say so and point here, committed in that repo and not
-  pushed. Nothing in these skills relied on it. The one pointer left
+  pushed, as its clone stood on 2026-12-09. Nothing in these skills relied on it. The one pointer left
   was in swift-core-flow's `AGENTS.md`, which now names the
   `data-coupling` skill. Its
   installed skill symlink was moved to `~/.claude/skills/.trash/` on
   2026-11-05, and out of `~/.agents/skills` the same way on
-  2026-11-10, and `~/.claude/skills/data-coupling` links here. Pushing
-  `main`: one local commit over `a3a815c`, nothing pushed.
+  2026-11-10, and `~/.claude/skills/data-coupling` links here. When
+  this entry was written `main` held one local commit over `a3a815c`
+  and nothing was pushed. `main` has been pushed since, and a push is
+  made on the owner's word.
 
-- **Next: both skills on a real project.** Map it with `hypermodular/`,
-  review its nodes with `data-coupling/`, and let what the notation and
-  the rules cannot express drive the next changes. Findings F21 onward
-  go here. A miniature ran on 2026-11-09, `scripts/engine-run-prompt.md`
+- **DONE: both skills on a real project.** Closed by F113 on 2026-11-17,
+  which deleted the mapping skill, so no project is mapped with it. The
+  plan had been to map a project with `hypermodular/`, review its nodes
+  with `data-coupling/`, and let what the notation and the rules cannot
+  express drive the next changes, the findings numbered from F21 onward.
+  The engine runs went on under the rulings, and each is recorded in the
+  entry of the ruling it led to. A miniature ran on 2026-11-09, `scripts/engine-run-prompt.md`
   on a cold agent: a habit tracker drawn, checked at zero errors,
   declared, and built with `swift build`, the declared arrays matching
   the scenarios' strings. Its eleven questions became sentences in both

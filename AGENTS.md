@@ -4,16 +4,22 @@ This repo defines the hypermodular method (Top-Down Development).
 `data-coupling/SKILL.md` is the source of truth. This file is your
 working summary. What wins, in order: a ruling recorded in `TODO.md`,
 then the skill, then this file, then the owner's articles the skill
-was distilled from. Flag a disagreement, do not obey it. Any rule in
+was distilled from. Flag a disagreement, do not obey it. The rules
+have an order. SwiftUI's own two principles come first, one source of
+truth and values as dependencies, and they are not negotiable. The
+key of the method comes next, state kept apart from the behavior that
+mutates it and creation kept apart from usage, and it is not broken
+for practicality in code that is written now. Any other rule in
 the skill may be broken whenever breaking it saves time or is the
-more practical thing to do. Practicality outranks the rule. The break
+more practical thing to do. Practicality outranks such a rule. The break
 is said out loud, with the rule and the reason. The skill's
 `references/` hold the detail:
 `data-flow.md` (the runtime model), `shell-core.md` (cutting a view),
 `testing.md` (the execution log and the test host), `modules.md` (the
 data coupling layer and the module graph), `converting.md` (a
 codebase that already exists), `app-structure.md` (what goes where on
-disk).
+disk). `sources/` at the top of the repo keeps the outside sources the
+rules are traced to, each with its own words.
 
 ## What this repo is
 
@@ -26,7 +32,12 @@ log, and how an app's modules meet through one data layer.
 not know, Apple's `xcrun xcodeproj`, with which a `generate.sh`
 writes an app's Xcode project. `app-intents/` is how App Intents meet
 the method, an intent as data the system fills and runs, declared at
-the data level (F122, F123, F124). There is no
+the data level (F122, F123, F124). `sources/` keeps the outside
+sources of the method, of the owner's articles, and of the README of
+swift-core-flow, each with its own words, and the owner's six
+articles whole, for checking a rule and improving it (F131). It is beside the skills and not inside one, since
+hypermodular is how the apps are made and the sources are for the
+whole of it. There is no
 build step. The
 deliverable is the doctrine. The one piece of code is
 `data-coupling/scripts/habits.py`, which reads the Swift and reports
@@ -72,14 +83,18 @@ Every artifact describes one boundary, its own.
 ## Hard rules
 
 - **Lift, whatever is being made, and keep the state apart from the
-  behavior that mutates it.** State drives a node, and the driver is
-  kept apart from it. The state goes out of the view to the node above
+  behavior that mutates it.** State drives a node, and the behavior
+  drives the state. That is the reason the two are kept apart. The
+  state goes out of the view to the node above
   that can own it, as open data. The mutating behavior goes out too,
   as closures the root sets, operating on bindings, or where it must
   hold a reference on an `@Observable` class it mutates, a model class
   or a framework delegate, and as rules
   that run above the view. The two are kept apart, not one object
-  holding both. "Logic" is not the word. Every ViewModel converts
+  holding both. "Logic" is not the word, and separating UI from logic
+  is the OOP mindset. A reactive system keeps creation apart from
+  usage and state apart from mutation, and doing so is easy. Every
+  ViewModel converts
   with no remainder, its state consumed as values and its behavior as
   closures that mutate through those same values. A SwiftUI node is not a
   physical view the way a UIKit view is. It only transforms its
@@ -301,7 +316,10 @@ Every artifact describes one boundary, its own.
 Every file here is doctrine an agent reads verbatim, so it is written
 plainly. No em dashes. No colon joining two clauses into one sentence.
 No figurative phrasing, no padding. A cleanup keeps every fact. Rewrite
-the sentence, do not drop what it said. The clarity test for the code
+the sentence, do not drop what it said. No swearword and no insult is
+written into the repo. Where the owner's own words hold one, the
+quotation carries a gentle word in its place and the rest stays as he
+wrote it (F133). The clarity test for the code
 skill is `data-coupling/scripts/comprehension-prompt.md`, and
 `comprehension-prompt-2.md` covers the binding, networking, and layer
 passages the first does not reach. `comprehension-prompt-3.md` covers
@@ -313,7 +331,11 @@ written and tested, and a view not yet converted, with a brief that
 tempts a query written in the view. `comprehension-prompt-5.md` covers
 the order of work, what a node is, what a node may touch, the root of
 the running tree, and where one event sits in a parent's log and a
-child's, with a brief that tempts one screen built in two places. Hand
+child's, with a brief that tempts one screen built in two places.
+`comprehension-prompt-6.md` covers what is kept apart and the reason,
+the order of the rules, which of them a deadline may break, and where
+a screen's rules and its behavior go, with a brief that tempts an
+object for the screen's numbers and a shortcut under a deadline. Hand
 any of them,
 verbatim and with nothing else, to a model that has not read the skill
 (`codex exec -C . -s read-only -m <model> - < that file`, or a fresh
@@ -358,6 +380,21 @@ five commits, hand the prompt to a fresh model, and read what it calls
 lost, reversed, or contradictory. Run it after a stretch of rulings;
 three readers ran it on 2026-11-09 and their findings are under F32 in
 `TODO.md`.
+
+A source is noted with its own words, and a link alone does not note it.
+Each source has a file under `sources/`, at the top of the repo, with a
+short excerpt, several, or the whole text where the text is short and
+its licence allows a copy. The excerpt is cut out of the text that was
+read and is not retyped, and the file says how the text was read. A talk
+is read in its transcript, and an excerpt of it names the time it stands
+at. A source that nobody could read is noted as not read, and the row
+that cites it stands unconfirmed. An excerpt keeps its source's spelling
+and punctuation, so the rules of this section do not hold inside a
+quotation, and a cleanup leaves a quotation as it is. The folder also
+holds the owner's six articles, whole, and the sources of those articles
+and of the README of swift-core-flow. An article's file lists the
+article's references with the file that keeps each, so that no reference
+is without a place (F131).
 
 ## Related
 

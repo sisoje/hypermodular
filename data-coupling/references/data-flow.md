@@ -692,78 +692,149 @@ comes from. It is not a claim that the source states the rule. Where a
 row says the method goes further than its source, that part is the
 method's own claim, and it is the first place to doubt.
 
+A link does not note a source, since a page moves and a paper sits
+behind a subscription. So each source in the last column leads to a file
+in `sources/`, the folder at the top of the repository beside the
+skills, that keeps the source's own words, a short excerpt, several, or
+the whole text where it is short. A row can then be checked against its
+source without leaving the repository. The folder's `README.md` says how
+each source was read, and which could not be read at all, so that a row
+resting on one of those is known to be unconfirmed. A copy of the skill
+alone does not hold the folder. It is in the repository,
+`sisoje/hypermodular`.
+
 | The rule here | Its older name | Source |
 |---|---|---|
-| A node is a transformation, coupled to the others only by the values that flow | a process in a dataflow network, coupled only by streams of values. A Kahn process may keep state of its own and runs on. A node value keeps none and is made again each wave | Kahn 1974; Wadge and Ashcroft 1985; Morrison |
-| Data coupling, the loosest coupling that works | data coupling | Yourdon and Constantine 1979 |
-| The tree of nodes, what a parent hands a child, and the dependencies at the app's edge | a data flow diagram, a process, a data flow, and the terminators, the sources and sinks outside the system. Its data store is the one dependency that is the store | DeMarco 1978 |
-| Hide a design decision, how a thing is represented or done. Do not hide the state | information hiding. Parnas hides the decision that may change. Leaving the state open is this method's reading | Parnas 1972 |
-| What can be computed from a source of truth is computed and not stored. A seed is a stored copy | accidental state, state that could be derived, against essential state | Moseley and Marks 2006 |
-| A wave re-runs the transformations whose inputs changed | change propagation, the mechanism in general. It says nothing of SwiftUI's own scheduling | Acar 2005 |
-| What is built from an input follows the input and is kept while the input does not change. A Memo | a build that is correct and minimal, a step run again only when an input it depends on has changed. Keeping the same instance is this method's addition | Mokhov, Mitchell, and Peyton Jones 2018 |
-| State drives the node, and a write or a call is the event | a "behavior", that literature's word for a value over time, against an "event", a discrete occurrence. Its behavior is this skill's state, not this skill's closures | Elliott and Hudak 1997 |
-| The network is reactive, so the nodes do not have to be | the distinction between a reactive system and a transformational one. The sentence about the nodes is this method's | Harel and Pnueli 1985 |
-| The action that puts a node in the graph starts the node's work, not `.task` on appearance | the two places an effect can hang, on the transition, as in a Mealy machine, or on entering the state, as in a Moore machine and a statechart's entry action. The sources name both and prefer neither. The choice of the transition is this method's | Mealy 1955; Moore 1956; Harel 1987 |
-| The core decides as a function of what it was handed, and the I/O is at the edge, in the shell and in the closures handed in | functional core, imperative shell, the impure, pure, impure sandwich shaped as views (`shell-core.md`, "The lineage") | Bernhardt 2012; Wlaschin; Seemann |
-| No information is lost where a value enters the app. The boundary keeps the whole value, and narrowing is a projection made afterwards | rawness. The data kept is the rawest form available, since the questions asked of it later are not known when it arrives, and every narrower view is derived from it. The source says it of a store of records. Applying it to a value at an app's boundary is this method's | Marz and Warren 2015 |
-| No information is lost along the flow. What travels through a stream, a flow, a closure, or a thrown error travels whole to the node that uses it | the same rawness, held past the boundary. A projection is made by the reader that needs it and not by a step on the way, since a step cannot know what a later reader asks. Holding it for every step inside an app is this method's | Marz and Warren 2015 |
-| An error is kept as it was thrown. Where a boundary adds what it knows, its error holds the original | the chained exception, a cause carried inside the error that reports it, so the first failure is still there to read. Keeping the caught error itself as the node's state is this method's | the chained exception facility of Java 1.4, `Throwable.getCause`, 2002 |
-| A value no scenario can construct travels in an enum of two cases, the real one and a fixed one | a test double that is data and not an object. Meszaros calls the stand-in with canned answers a stub. Making the real value and the stub two cases of one type, so the choice is in the data, is this method's | Meszaros 2007 |
-| Every flow is collected at the root | the composition root, the one place near the entry point where the application is wired | Seemann 2011 |
-| A binding is handed where the receiver writes. What it only reads is a fact | least privilege. Each part is given the least access that its job needs, here the read without the write | Saltzer and Schroeder 1975 |
-| A read of the store is a query asked from a service, apart from the contract that writes. The values it is asked with are its dependencies, and it is built again only when one of them changes | command and query separation, a query answers and changes nothing, a command changes and answers nothing, and a memo function, a function that keeps its last result under the arguments it was called with. Keeping the query unbuilt until a view asks, and making its arguments the key, is this method's | Meyer 1988; Michie 1968 |
-| A closure of a contract either does something or answers something, and not both. A write returns nothing, and the id a later step needs is in the data the node hands over | command and query separation, held for every operation and not only the store's. A create that returns the id the server made is the known case against it, and the answer given there is that the caller supplies the id and the create returns nothing | Meyer 1988; Fowler 2005; Seemann 2014 |
-| The date, a new id, a random number are the shell's, and reach the core as data a scenario can fix | non-determinism is impurity. Code that is not deterministic is kept with the I/O, apart from the pure code that decides | Wlaschin 2020; Seemann 2020 |
-| A conformance a framework requires of a data type is declared with the type, in the layer, with the method it requires | coherence. A conformance belongs to the module that owns the type or the one that owns the protocol, so every module that sees the type sees the same conformance. Rust refuses any other place, the orphan rule, and Swift asks for the word `@retroactive` there | Swift Evolution SE-0364; The Rust Reference |
-| The live value of a contract is a struct that holds its ingredient, with each capability as a method, and the contract's closures are those methods | partial application. A function that needs a dependency is given it first and its other arguments later, and what is left is the function the caller sees. A method taken from a value, `writes.save`, is the method with the value already applied. Seemann shows that this is dependency injection, and Wlaschin hands out capabilities as functions made this way. Keeping the ingredient in a struct that is tested as data is this method's | Seemann 2017; Wlaschin 2015 |
+| A node is a transformation, coupled to the others only by the values that flow | a process in a dataflow network, coupled only by streams of values. A Kahn process may keep state of its own and runs on. A node value keeps none and is made again each wave | [Kahn 1974](../../sources/kahn-1974.md); [Wadge and Ashcroft 1985](../../sources/wadge-ashcroft-1985.md); [Morrison](../../sources/morrison-flow-based-programming.md) |
+| Data coupling, the loosest coupling that works | data coupling | [Yourdon and Constantine 1979](../../sources/yourdon-constantine-1979.md) |
+| The tree of nodes, what a parent hands a child, and the dependencies at the app's edge | a data flow diagram, a process, a data flow, and the sources and sinks of data outside the system, which later texts call terminators. Its file, which later texts call a data store, is the one dependency that is the store | [DeMarco 1978](../../sources/demarco-1978.md) |
+| Hide a design decision, how a thing is represented or done. Do not hide the state | information hiding. Parnas hides the decision that may change. Leaving the state open is this method's reading | [Parnas 1972](../../sources/parnas-1972.md) |
+| What can be computed from a source of truth is computed and not stored. A seed is a stored copy | accidental state, state that could be derived, against essential state | [Moseley and Marks 2006](../../sources/moseley-marks-2006.md) |
+| A wave re-runs the transformations whose inputs changed | change propagation, the mechanism in general. It says nothing of SwiftUI's own scheduling | [Acar 2005](../../sources/acar-2005.md) |
+| What is built from an input follows the input and is kept while the input does not change. A Memo | a build that is correct and minimal, a step run again only when an input it depends on has changed. Keeping the same instance is this method's addition | [Mokhov, Mitchell, and Peyton Jones 2018](../../sources/mokhov-mitchell-peyton-jones-2018.md) |
+| State drives the node, and a write or a call is the event | a "behavior", that literature's word for a value over time, against an "event", a discrete occurrence. Its behavior is this skill's state, not this skill's closures | [Elliott and Hudak 1997](../../sources/elliott-hudak-1997.md) |
+| The network is reactive, so the nodes do not have to be | the distinction between a reactive system and a transformational one. The sentence about the nodes is this method's | [Harel and Pnueli 1985](../../sources/harel-pnueli-1985.md) |
+| The action that puts a node in the graph starts the node's work, not `.task` on appearance | the two places an effect can hang, on the transition, as in a Mealy machine, or on entering the state, as in a Moore machine and a statechart's entry action. The sources name both and prefer neither. The choice of the transition is this method's | [Mealy 1955](../../sources/mealy-1955.md); [Moore 1956](../../sources/moore-1956.md); [Harel 1987](../../sources/harel-1987.md) |
+| The core decides as a function of what it was handed, and the I/O is at the edge, in the shell and in the closures handed in | functional core, imperative shell, the impure, pure, impure sandwich shaped as views (`shell-core.md`, "The lineage"). The sources keep the core free of dependencies. Wlaschin calls a function handed in parameterization and ranks it second, since a write that is handed in still returns nothing. Handing closures in as the ordinary form is this method's, and the log is its answer | [Bernhardt 2012](../../sources/bernhardt-2012.md); [Wlaschin](../../sources/wlaschin-2024-moving-io-to-the-edges.md); [Seemann](../../sources/seemann-2020-impureim-sandwich.md) |
+| No information is lost where a value enters the app. The boundary keeps the whole value, and narrowing is a projection made afterwards | rawness. The data kept is the rawest form available, since the questions asked of it later are not known when it arrives, and every narrower view is derived from it. The source says it of a store of records. Applying it to a value at an app's boundary is this method's | [Marz and Warren 2015](../../sources/marz-warren-2015.md) |
+| No information is lost along the flow. What travels through a stream, a flow, a closure, or a thrown error travels whole to the node that uses it | the same rawness, held past the boundary. A projection is made by the reader that needs it and not by a step on the way, since a step cannot know what a later reader asks. Holding it for every step inside an app is this method's | [Marz and Warren 2015](../../sources/marz-warren-2015.md) |
+| An error is kept as it was thrown. Where a boundary adds what it knows, its error holds the original | the chained exception, a cause carried inside the error that reports it, so the first failure is still there to read. The source wraps. It calls it bad design to let a lower layer's error pass outward, since that error has little to do with what the layer above offers and ties the layer above to its implementation. Letting a dependency throw what its framework threw is this method's, against the source, and so is keeping the caught error itself as the node's state | [the chained exception facility of Java 1.4, `Throwable.getCause`, 2002](../../sources/java-throwable-2002.md) |
+| A value no scenario can construct travels in an enum of two cases, the real one and a fixed one | a test double that is data and not an object. Meszaros calls the stand-in with canned answers a stub. Making the real value and the stub two cases of one type, so the choice is in the data, is this method's | [Meszaros 2007](../../sources/meszaros-2007.md) |
+| Every flow is collected at the root | the composition root, the one place near the entry point where the application is wired | [Seemann 2011](../../sources/seemann-2011-composition-root.md) |
+| A binding is handed where the receiver writes. What it only reads is a fact | least privilege. Each part is given the least access that its job needs, here the read without the write | [Saltzer and Schroeder 1975](../../sources/saltzer-schroeder-1975.md) |
+| A read of the store is a query asked from a service, apart from the contract that writes. The values it is asked with are its dependencies, and it is built again only when one of them changes | command and query separation, a query answers and changes nothing, a command changes and answers nothing, and a memo function, a function that keeps its last result under the arguments it was called with. Keeping the query unbuilt until a view asks, and making its arguments the key, is this method's | [Meyer 1988](../../sources/meyer-1988.md); [Michie 1968](../../sources/michie-1968.md) |
+| A closure of a contract either does something or answers something, and not both. A write returns nothing, and the id a later step needs is in the data the node hands over | command and query separation, held for every operation and not only the store's. A create that returns the id the server made is the known case against it, and the answer given there is that the caller supplies the id and the create returns nothing | [Meyer 1988](../../sources/meyer-1988.md); [Fowler 2005](../../sources/fowler-2005-command-query-separation.md); [Seemann 2014](../../sources/seemann-2014-cqs-versus-server-generated-ids.md) |
+| The date, a new id, a random number are the shell's, and reach the core as data a scenario can fix | non-determinism is impurity. Code that is not deterministic is kept with the I/O, apart from the pure code that decides | [Wlaschin 2020](../../sources/wlaschin-2020-six-approaches-to-dependency-injection.md); [Seemann 2020](../../sources/seemann-2020-impureim-sandwich.md) |
+| A conformance a framework requires of a data type is declared with the type, in the layer, with the method it requires | coherence. A conformance belongs to the module that owns the type or the one that owns the protocol, so every module that sees the type sees the same conformance. Rust refuses any other place, the orphan rule, and Swift asks for the word `@retroactive` there | [Swift Evolution SE-0364](../../sources/haskins-2022-se-0364.md); [The Rust Reference](../../sources/rust-reference-trait-coherence.md) |
+| The live value of a contract is a struct that holds its ingredient, with each capability as a method, and the contract's closures are those methods | partial application. A function that needs a dependency is given it first and its other arguments later, and what is left is the function the caller sees. A method taken from a value, `writes.save`, is the method with the value already applied. Seemann shows that this is dependency injection, and Wlaschin hands out capabilities as functions made this way. Keeping the ingredient in a struct that is tested as data is this method's | [Seemann 2017](../../sources/seemann-2017-partial-application.md); [Wlaschin 2015](../../sources/wlaschin-2015-functional-approach-to-authorization.md) |
+| State is kept apart from the behavior that mutates it. The behavior drives the state, and state drives the node | the logic and state split. The state is specified on its own and refers to no other part. A feeder turns input into a change of the state, and an observer makes output from a change it observes. Their word logic means what is true of the state, and it does not change the state, so it is what this skill computes from the state and not this skill's behavior. They name object-oriented programming as the approach that couples state tightly with the behavior related to it. Brooks held earlier that a program is understood from its tables, its data, and not from its flowcharts. Reading the chain here, behavior to state to node, as their feeder, state, and observer is this method's | [Moseley and Marks 2006](../../sources/moseley-marks-2006.md); [Brooks 1975](../../sources/brooks-1975.md) |
+| UI is not separated from logic. Separating them is the OOP mindset | separated presentation, which Fowler names as the central idea of Model-View-Controller. Code that manipulates presentation only manipulates presentation, and all domain and data source logic is kept in separated areas of the program. In Reenskaug's note a view is attached to its model, gets the data it presents by asking the model, and may update the model by sending it messages. The same school counts the cut this method makes as a fault. It names objects with hardly any behavior, with the logic in service objects beside them, the anemic domain model, since the basic idea of object-oriented design is to combine data and process. A node here is handed values and asks no object, and that it then has no presentation to separate is this method's | [Reenskaug 1979](../../sources/reenskaug-1979.md); [Fowler 2003](../../sources/fowler-2003-anemic-domain-model.md); Fowler 2006, [Separated Presentation](../../sources/fowler-2006-separated-presentation.md) and [GUI Architectures](../../sources/fowler-2006-gui-architectures.md) |
+| Creation is kept apart from usage. The root builds what it can name, and a feature receives what it uses | separating configuration from use. DeRemer and Kron held that putting modules together into a system is a different activity from writing a module, and gave it a language of its own. Fowler says of services that their configuration is separated from their use, and *Clean Code* says of a system that constructing it is a very different process from using it. The sources speak of modules, services, and objects. Holding it for a source of truth as well, which the root builds and a feature receives as a fact or a binding, is this method's | [DeRemer and Kron 1976](../../sources/deremer-kron-1976.md); [Fowler 2004](../../sources/fowler-2004-inversion-of-control-containers.md); [Martin 2008](../../sources/martin-2008.md) |
+| SwiftUI's own two principles, one source of truth and values as dependencies, come before every other rule | the two guiding principles Apple gave for the data flow of SwiftUI. Reading a piece of data in a view makes a dependency of that view, and every piece of data has a source of truth, a single one. The second is older as the single authoritative representation of every piece of knowledge. The first is what the first row of this table says of a network, that only values couple its nodes. Putting the two before every other rule is this method's | [Apple 2019](../../sources/apple-2019-data-flow-through-swiftui.md); [Hunt and Thomas 1999](../../sources/hunt-thomas-1999.md) |
+| The rules have an order. Two principles are not negotiable, the key is not broken for practicality, and any other rule may be broken with the reason said | requirement levels. A standard sets an absolute requirement apart from an item that valid reasons may let one ignore, once the full implications are understood and weighed. A lexical order is Rawls's name for principles ranked so that a lower one does not override a higher one, and the first is not weighed against the rest. Which rule stands at which level is this method's | [Bradner 1997](../../sources/bradner-1997.md); [Rawls 1971](../../sources/rawls-1971.md) |
 
 ## Where the model came from
 
+Each entry ends with the file that keeps the source's own words, in
+`sources/` at the top of the repository. The folder's `README.md` says
+how each was read.
+
 - Gilles Kahn, "The Semantics of a Simple Language for Parallel
   Programming" (IFIP Congress 74, 1974), processes that communicate
-  only through streams of values
+  only through streams of values. Kept in [`kahn-1974.md`](../../sources/kahn-1974.md).
 - William Wadge & Edward Ashcroft, *Lucid, the Dataflow Programming
-  Language* (Academic Press, 1985)
-- J. Paul Morrison, [Flow-Based Programming](https://jpaulmorrison.com/fbp/) (2nd ed. 2010)
+  Language* (Academic Press, 1985). Not read, noted in [`wadge-ashcroft-1985.md`](../../sources/wadge-ashcroft-1985.md).
+- J. Paul Morrison, [Flow-Based Programming](https://jpaulmorrison.com/fbp/) (2nd ed. 2010).
+  Kept in [`morrison-flow-based-programming.md`](../../sources/morrison-flow-based-programming.md).
 - Tom DeMarco, *Structured Analysis and System Specification* (Yourdon
-  Press, 1978), the data flow diagram
-- Edward Yourdon & Larry Constantine, *Structured Design* (1979), the coupling taxonomy
+  Press, 1978), the data flow diagram. Kept in [`demarco-1978.md`](../../sources/demarco-1978.md).
+- Edward Yourdon & Larry Constantine, *Structured Design* (1979), the coupling taxonomy.
+  Kept in [`yourdon-constantine-1979.md`](../../sources/yourdon-constantine-1979.md).
 - David Parnas, [On the Criteria To Be Used in Decomposing Systems into Modules](https://doi.org/10.1145/361598.361623)
-  (CACM, 1972)
+  (CACM, 1972). Kept in [`parnas-1972.md`](../../sources/parnas-1972.md).
 - George Mealy, "A Method for Synthesizing Sequential Circuits" (Bell
   System Technical Journal, 1955); Edward Moore, "Gedanken-experiments
-  on Sequential Machines" (Automata Studies, 1956)
+  on Sequential Machines" (Automata Studies, 1956). The first is kept
+  in [`mealy-1955.md`](../../sources/mealy-1955.md). The second was not read
+  and is noted in [`moore-1956.md`](../../sources/moore-1956.md).
 - David Harel & Amir Pnueli, [On the Development of Reactive Systems](https://doi.org/10.1007/978-3-642-82453-1_17)
   (1985); David Harel, [Statecharts: A Visual Formalism for Complex Systems](https://doi.org/10.1016/0167-6423(87)90035-9)
-  (Science of Computer Programming, 1987)
-- Conal Elliott & Paul Hudak, [Functional Reactive Animation](http://conal.net/papers/icfp97/) (ICFP 1997)
+  (Science of Computer Programming, 1987). Kept in [`harel-pnueli-1985.md`](../../sources/harel-pnueli-1985.md) and [`harel-1987.md`](../../sources/harel-1987.md).
+- Conal Elliott & Paul Hudak, [Functional Reactive Animation](http://conal.net/papers/icfp97/) (ICFP 1997).
+  Kept in [`elliott-hudak-1997.md`](../../sources/elliott-hudak-1997.md).
 - Andrey Mokhov, Neil Mitchell & Simon Peyton Jones, [Build Systems à la Carte](https://www.microsoft.com/en-us/research/publication/build-systems-la-carte/)
-  (ICFP 2018)
+  (ICFP 2018). Kept in [`mokhov-mitchell-peyton-jones-2018.md`](../../sources/mokhov-mitchell-peyton-jones-2018.md).
 - Gary Bernhardt, [Boundaries](https://www.destroyallsoftware.com/talks/boundaries) (2012);
   Scott Wlaschin, *Moving I/O to the edges of your app: Functional
-  Core, Imperative Shell*; Mark Seemann, [Impureim sandwich](https://blog.ploeh.dk/2020/03/02/impureim-sandwich/)
+  Core, Imperative Shell*; Mark Seemann, [Impureim sandwich](https://blog.ploeh.dk/2020/03/02/impureim-sandwich/).
+  Kept in [`bernhardt-2012.md`](../../sources/bernhardt-2012.md), [`wlaschin-2024-moving-io-to-the-edges.md`](../../sources/wlaschin-2024-moving-io-to-the-edges.md), and [`seemann-2020-impureim-sandwich.md`](../../sources/seemann-2020-impureim-sandwich.md).
 - Ian Cooper, [Hustle and Flow](https://www.youtube.com/watch?v=p0bKMuBdpL8) (NDC Porto 2022);
-  [Succeeding at Reactive Architecture](https://www.youtube.com/watch?v=YyWKczrfxW4) (NDC London 2023)
+  [Succeeding at Reactive Architecture](https://www.youtube.com/watch?v=YyWKczrfxW4) (NDC London 2023).
+  Kept in [`cooper-2022-hustle-and-flow.md`](../../sources/cooper-2022-hustle-and-flow.md) and [`cooper-2023-succeeding-at-reactive-architecture.md`](../../sources/cooper-2023-succeeding-at-reactive-architecture.md).
 - Bertrand Meyer, *Object-Oriented Software Construction* (Prentice
-  Hall, 1988), command and query separation
+  Hall, 1988), command and query separation. Kept in [`meyer-1988.md`](../../sources/meyer-1988.md).
 - Martin Fowler, [CommandQuerySeparation](https://www.martinfowler.com/bliki/CommandQuerySeparation.html)
   (2005); Mark Seemann, [CQS versus server generated IDs](https://blog.ploeh.dk/2014/08/11/cqs-versus-server-generated-ids/)
-  (2014), a create that returns nothing, the caller supplying the id
+  (2014), a create that returns nothing, the caller supplying the id.
+  Kept in [`fowler-2005-command-query-separation.md`](../../sources/fowler-2005-command-query-separation.md) and [`seemann-2014-cqs-versus-server-generated-ids.md`](../../sources/seemann-2014-cqs-versus-server-generated-ids.md).
 - Donald Michie, "'Memo' Functions and Machine Learning" (Nature 218,
-  1968), a function that remembers what it answered for its arguments
-- Ben Moseley & Peter Marks, [Out of the Tar Pit](https://curtclifton.net/papers/MoseleyMarks06a.pdf) (2006)
+  1968), a function that remembers what it answered for its arguments.
+  Kept in [`michie-1968.md`](../../sources/michie-1968.md).
+- Ben Moseley & Peter Marks, [Out of the Tar Pit](https://curtclifton.net/papers/MoseleyMarks06a.pdf) (2006).
+  Kept in [`moseley-marks-2006.md`](../../sources/moseley-marks-2006.md).
 - Umut Acar, [Self-Adjusting Computation](https://www.cs.cmu.edu/~rwh/students/acar.pdf) (CMU 2005);
-  Jane Street, [Introducing Incremental](https://blog.janestreet.com/introducing-incremental/)
+  Jane Street, [Introducing Incremental](https://blog.janestreet.com/introducing-incremental/).
+  Kept in [`acar-2005.md`](../../sources/acar-2005.md) and [`minsky-introducing-incremental.md`](../../sources/minsky-introducing-incremental.md).
 - Apple, [Demystify SwiftUI](https://developer.apple.com/videos/play/wwdc2021/10022/) (WWDC21);
-  [Data Essentials in SwiftUI](https://developer.apple.com/videos/play/wwdc2020/10040/) (WWDC20)
+  [Data Essentials in SwiftUI](https://developer.apple.com/videos/play/wwdc2020/10040/) (WWDC20);
+  [Data Flow Through SwiftUI](https://developer.apple.com/videos/play/wwdc2019/226/) (WWDC19),
+  the two guiding principles. Kept in [`apple-2021-demystify-swiftui.md`](../../sources/apple-2021-demystify-swiftui.md), [`apple-2020-data-essentials-in-swiftui.md`](../../sources/apple-2020-data-essentials-in-swiftui.md), and [`apple-2019-data-flow-through-swiftui.md`](../../sources/apple-2019-data-flow-through-swiftui.md).
 - React, [Thinking in React](https://react.dev/learn/thinking-in-react);
-  Elm, [The Elm Architecture](https://guide.elm-lang.org/architecture/)
+  Elm, [The Elm Architecture](https://guide.elm-lang.org/architecture/).
+  Kept in [`react-thinking-in-react.md`](../../sources/react-thinking-in-react.md) and [`elm-the-elm-architecture.md`](../../sources/elm-the-elm-architecture.md).
 - Gerard Meszaros, *xUnit Test Patterns* (Addison-Wesley, 2007), the
   test stub; Mark Seemann, *Dependency Injection in .NET* (Manning,
-  2011), the composition root
+  2011), the composition root. Kept in [`meszaros-2007.md`](../../sources/meszaros-2007.md) and [`seemann-2011-composition-root.md`](../../sources/seemann-2011-composition-root.md).
 - Harlan Haskins, "Warning for Retroactive Conformances of External
   Types", Swift Evolution SE-0364 (2022); The Rust Reference, "Trait
-  implementation coherence", the orphan rule
+  implementation coherence", the orphan rule. Kept in [`haskins-2022-se-0364.md`](../../sources/haskins-2022-se-0364.md) and [`rust-reference-trait-coherence.md`](../../sources/rust-reference-trait-coherence.md).
 - Mark Seemann, [Partial application is dependency injection](https://blog.ploeh.dk/2017/01/30/partial-application-is-dependency-injection/)
   (2017); Scott Wlaschin, [A functional approach to authorization](https://fsharpforfunandprofit.com/posts/capability-based-security/)
-  (2015), a capability handed out as a function
+  (2015), a capability handed out as a function. Kept in [`seemann-2017-partial-application.md`](../../sources/seemann-2017-partial-application.md) and [`wlaschin-2015-functional-approach-to-authorization.md`](../../sources/wlaschin-2015-functional-approach-to-authorization.md).
+- Scott Wlaschin, [Six approaches to dependency injection](https://fsharpforfunandprofit.com/posts/dependencies/)
+  (2020), a call that is not deterministic as an impure dependency.
+  Kept in [`wlaschin-2020-six-approaches-to-dependency-injection.md`](../../sources/wlaschin-2020-six-approaches-to-dependency-injection.md).
+- Nathan Marz & James Warren, *Big Data: Principles and Best Practices
+  of Scalable Realtime Data Systems* (Manning, 2015), rawness. Not
+  read, noted in [`marz-warren-2015.md`](../../sources/marz-warren-2015.md).
+- Sun Microsystems, [`java.lang.Throwable`](https://docs.oracle.com/javase/8/docs/api/java/lang/Throwable.html),
+  the chained exception facility of Java 1.4 (2002). Kept in [`java-throwable-2002.md`](../../sources/java-throwable-2002.md).
+- Jerome Saltzer & Michael Schroeder, [The Protection of Information in Computer Systems](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)
+  (Proceedings of the IEEE, 1975), least privilege. Kept in [`saltzer-schroeder-1975.md`](../../sources/saltzer-schroeder-1975.md).
+- Frederick Brooks, *The Mythical Man-Month* (Addison-Wesley, 1975),
+  chapter 9, "Representation Is the Essence of Programming", a
+  program understood from its tables and not from its flowcharts.
+  Kept in [`brooks-1975.md`](../../sources/brooks-1975.md).
+- Trygve Reenskaug, [Models - Views - Controllers](https://zenodo.org/records/3676092)
+  (Xerox PARC, 10 December 1979), the note that defines the three
+  terms. Kept whole in [`reenskaug-1979.md`](../../sources/reenskaug-1979.md).
+- Frank DeRemer & Hans Kron, [Programming-in-the-Large Versus Programming-in-the-Small](https://doi.org/10.1109/TSE.1976.233534)
+  (IEEE Transactions on Software Engineering, 1976), a system put
+  together in a language apart from the one its modules are written in.
+  Kept in [`deremer-kron-1976.md`](../../sources/deremer-kron-1976.md).
+- Martin Fowler, [AnemicDomainModel](https://martinfowler.com/bliki/AnemicDomainModel.html)
+  (2003); [Inversion of Control Containers and the Dependency Injection pattern](https://www.martinfowler.com/articles/injection.html)
+  (2004), "Separating Configuration from Use"; [Separated Presentation](https://martinfowler.com/eaaDev/SeparatedPresentation.html)
+  and [GUI Architectures](https://martinfowler.com/eaaDev/uiArchs.html) (2006).
+  Kept in [`fowler-2003-anemic-domain-model.md`](../../sources/fowler-2003-anemic-domain-model.md), [`fowler-2004-inversion-of-control-containers.md`](../../sources/fowler-2004-inversion-of-control-containers.md), [`fowler-2006-separated-presentation.md`](../../sources/fowler-2006-separated-presentation.md), and [`fowler-2006-gui-architectures.md`](../../sources/fowler-2006-gui-architectures.md).
+- Robert C. Martin, *Clean Code* (Prentice Hall, 2008), chapter 11,
+  "Systems", by Kevin Dean Wampler, "Separate Constructing a System
+  from Using It". Kept in [`martin-2008.md`](../../sources/martin-2008.md).
+- Andrew Hunt & David Thomas, *The Pragmatic Programmer*
+  (Addison-Wesley, 1999), a single authoritative representation of
+  every piece of knowledge. Kept in [`hunt-thomas-1999.md`](../../sources/hunt-thomas-1999.md).
+- Scott Bradner, [Key words for use in RFCs to Indicate Requirement Levels](https://www.rfc-editor.org/rfc/rfc2119)
+  (RFC 2119, 1997); John Rawls, *A Theory of Justice* (Harvard
+  University Press, 1971), the lexical order of principles. The first
+  is kept whole in [`bradner-1997.md`](../../sources/bradner-1997.md), the
+  second in [`rawls-1971.md`](../../sources/rawls-1971.md).

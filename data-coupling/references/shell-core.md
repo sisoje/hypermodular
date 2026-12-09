@@ -2,11 +2,14 @@
 
 Read this when a view has become hard to construct in a preview or a
 test, when someone proposes a ViewModel "so we can test it", or when a
-view mixes live runtime wrappers with the logic that decides things.
+view mixes live runtime wrappers with the code that decides things.
 
 Sources: the masterclass (the cut by hand), the method article (lifting,
 the shell, who owns the load), the swift-core-flow README (the cut as a
-macro), and the three shapes of I/O after Wlaschin.
+macro), and the shapes of I/O after Wlaschin. His talk has two of the
+three, a function with an input and no output, and a function with an
+output and no input. The third, an effect the core awaits that can fail,
+is this method's. His code in the middle awaits nothing.
 
 ## The lineage
 
@@ -253,8 +256,8 @@ struct AddressFormCore: View {
 }
 
 // AddressFields.swift
-// 2. The transformer, where a write is judged. Raw bindings in,
-//    intercepted bindings out. No state.
+// 2. The validator, a transformer, where a write is judged. Raw
+//    bindings in, intercepted bindings out. No state.
 struct AddressFields {
     @Binding var street: String
     @Binding var streetError: String?
@@ -328,16 +331,23 @@ sentence about Save is a computed value in the core. The rule, what
 makes a street wrong, is in the transformer, and a plain test writes
 through `streetField` over local variables and reads `streetError`
 back. A write of the value already held is dropped before the rule
-runs, and an error is written only when it changes. The shell holds
+runs, and an error is written only when it changes. The errors are
+state of the shell and are not computed from the texts. The form
+opens with both texts empty and no error, and the same empty text
+has the error after the field was filled and emptied, or after Save.
+The shell holds
 four loose `@State`s and assembles the `Address` only when Save hands
 it on. Where the shell's own writes are to log, it carries `@Shell`
 ("When to split" below).
 
 The example wires the transformer by hand so that it reads without the
-library. With swift-core-flow the transformer carries `@Capability`,
-and the shell takes `AddressFields(...).capability`, one tuple of the
-field bindings, the messages, and `judge`, and hands the core nothing
-else (the library's skill, "Transformers").
+library. By hand the error labels are the shell's own state, read
+where the core is built. With swift-core-flow the transformer carries
+`@Capability`, and the shell takes `AddressFields(...).capability`, one
+tuple of the field bindings, the messages, and `judge`, and hands the
+core nothing else. The messages are the labels as outputs of the
+transformer, each a computed property that answers the error (the
+library's skill, "Transformers").
 
 ## What a core consumes: three shapes of I/O
 
@@ -366,7 +376,7 @@ asynchronous is an `async` closure, and the node that calls it owns the
 task. Effects belong in the type signature. A closure
 typed `() async throws -> Void` reads as "async effect that can fail".
 See `async` or `throws` in a signature and you are looking at a
-boundary that belongs behind a contract, not inline in view logic.
+boundary that belongs behind a contract, not inline in a view.
 Pure logic is synchronous and non-throwing, which is the proof that it
 is pure. `grep async` finds every awaited boundary.
 
@@ -803,7 +813,8 @@ A ViewModel cut separates "UI" from "logic". But there is no UI in a
 node, and a node is already a transformation from inputs to children.
 Pulling that out of it moves a transformation into an object and adds
 the object to hold it. The cut that matters is state from the behavior
-that mutates it.
+that mutates it. State drives the node, and the behavior drives the
+state.
 
 The shell/core cut runs between I/O and pure, and only data crosses.
 The core has nowhere to hide state or behavior outside its declared

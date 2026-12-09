@@ -27,7 +27,8 @@ description: >
 
 **Whatever you are making, lift, and keep the state apart from the
 behavior that mutates it.** State drives a SwiftUI node, and the
-driver is kept apart from it. Lift the state out of the view, to the
+behavior drives the state. That is the reason the two are kept apart.
+Lift the state out of the view, to the
 node above that can own it, as open data. Lift the mutating behavior
 out of the view too, as closures the root sets and as rules that run
 above the view. Keep the two apart, the state plain data, the behavior
@@ -73,6 +74,17 @@ file).
 
 ## The rule
 
+The rules of this skill have an order. SwiftUI's own two principles
+come first, and they are not negotiable. Every piece of data has one
+source of truth, and what a node depends on is values, handed to it
+at its initializer or read from the environment. The key of the
+method comes next, and it is this section, state kept apart from the
+behavior that mutates it and creation kept apart from usage. It is
+not broken for practicality in code that is written now, and a screen
+that already exists and that nobody is changing stays as it is
+(`references/converting.md`). Every other rule may be broken where
+breaking it is the more practical thing to do, as "Do not" says.
+
 **Decouple state from the behavior that mutates it.** Not UI from
 logic. There is no UI in a node to separate, and "logic" names nothing
 precise. A `View` holds data, closures, and a transformation
@@ -89,11 +101,12 @@ that is already only a transformation of its inputs, and adds an
 object to hold it with the state. The cut that matters runs between
 data and the closures that act on it. State is open, plain data that
 drives the node. Behavior is closures the app sets into the flow at
-the root, and it operates on bindings, or where it must hold a
+the root, and it drives the state, which is the reason the cut runs
+there. It operates on bindings, or where it must hold a
 reference, on an `@Observable` class it mutates, a model class or a
 framework delegate. A rule the feature owns, a validation, is a pure
-function of its state and stays with the feature, run above the view
-that shows its result.
+function of the value it judges and stays with the feature, run above
+the view that shows its result.
 The node is pure and data-driven, and the main app is where behavior
 enters. That is also why every ViewModel converts with no remainder.
 It holds state and the behavior that mutates it, and nothing else.
@@ -103,6 +116,13 @@ same way, as a closure, and it mutates through the same bindings the
 view reads, or the same model object. Both halves arrive as values,
 construction above and capabilities below, the two meet in the
 binding, and nothing is left over that needs an object to hold it.
+
+Separating UI from logic is the OOP mindset. A reactive system keeps
+two other pairs apart, and doing so is easy. Creation is kept apart
+from usage. The root builds what it can name, a source of truth or a
+dependency, and a feature receives what it uses, a fact, a binding, a
+closure. State is kept apart from mutation. State is plain data, and
+the behavior that mutates it is closures that operate on bindings.
 
 That is the opposite of the OOP doctrine. Kay's object retained,
 protected, and hid its state. Parnas had asked only to hide the design
@@ -253,14 +273,20 @@ source of most broken SwiftUI mental models.
   waves, re-creates the value each wave over that slot, and calls its
   capability, `body`. A transformer is a transformative node, and it is
   ours. The runtime does not know it and keeps no slot for it. It is
-  pure flow, references in, bindings and labels out, created in the
-  wave and gone with it. Its capability is not fixed by a protocol the
+  pure flow, references in, bindings and labels out. It is created in
+  the wave, and the runtime keeps nothing of it. A closure built in
+  the same wave may call it, and the next wave builds both again. It
+  is a computed node, to a view what a
+  computed property is to a stored one, and a form's validator is
+  one. Its capability is not fixed by a protocol the
   way `body` is. It is what its consumer needs, the intercepted
   bindings, the labels, a `judge()`, and the consumer is our own code,
   a view's `body`. That is what swift-core-flow's `@Capability` is for.
   It declares a transformer's capability as one tuple, `capability`,
   which is to a transformer what `body` is to a view. State lives in
-  the first kind, rules in the second. A transformer has no state, so its
+  the first kind, and the rules that judge a write live in the second.
+  What the design says the screen does with a value it was handed is
+  the core's own rule and stays in the core. A transformer has no state, so its
   methods make no object, and its plain test is data in and data out,
   like any calculation; the node's log stays the test of the node.
 - **Dependencies are recorded by access.** A wrapper read during `body`
@@ -499,7 +525,11 @@ contract, or a closure that assembles and forwards. The view above
 owns and wires. Where nothing is judged on a write there is no
 transformer. The screen's view owns no live wrapper, so it is a core
 as written and is not cut. The view above is a shell written by
-hand, or a `@Shell` where its writes are to log. That choice is made
+hand, or a `@Shell` where its writes are to log. A shell written by
+hand is proven only through its contracts. So where a criterion names
+a write the shell makes to its own state, progress while a call runs
+or an error it shows, the shell carries `@Shell` and the log has
+those writes. That choice is made
 per view (`references/shell-core.md`, "When to split"). The three
 pieces as code are "Worked example, screen first" in the same file.
 
@@ -585,7 +615,10 @@ synchronous because the core does not await it. A closure either
 does something or answers something, and not both. One that does, a
 write, a send, a schedule, has a side effect and returns nothing. The
 node may not be there any longer when the work is done, so nothing
-comes back to it. One that answers, a load, a search, changes nothing
+comes back to it. Where the screen shows the progress of such a call
+or its failure, the node awaits it in a task it holds. The closure is
+then `async throws`, it still returns nothing, and a failure is
+thrown. One that answers, a load, a search, changes nothing
 and returns what the node awaits. What a later step needs from a
 write, the id of a new record, is in the data the node hands over.
 The root's closure
@@ -597,7 +630,7 @@ default, or by `.task` when no action can be determined and the
 runtime's lifecycle is all there is. A closure whose work is asynchronous
 is `async`, and the node that calls it owns the task it runs in. An
 `async` or `throws` closure announces a boundary
-that belongs behind a contract. Pure logic is synchronous and
+that belongs behind a contract. A pure function is synchronous and
 non-throwing, and needing `async` in it means the code is in the wrong
 layer. `grep async` finds every awaited boundary. The wrapper table, the worked
 examples, and who owns the loading flow are in
@@ -722,22 +755,38 @@ The sequence of names is the same either way.
   loose state composes, since any field can be handed anywhere as a
   binding, and the model is assembled only when Save hands it on. The
   node intercepts each field's binding to store the text and write
-  that field's error, stored and not derived so that the judgment is an
-  event in the log, and the fields view is the core read off the
+  that field's error, and the fields view is the core read off the
   screen, bindings and labels. It decides nothing about whether a field
   is wrong, and what the screen does with an error it was handed is its
-  own rule. The errors are not gathered into a struct;
-  four fields are four errors, each beside its field. The interception is one value, a transformer, the transformative
-  kind of node: a struct whose stored properties are `@Binding`s, the
+  own rule. The error is stored and not derived. It is what was judged
+  at the last write of the field or at Save, so a field nobody has
+  written shows no error while its text is empty, and the same empty
+  text shows one after the field was filled and emptied, or after
+  Save. The text alone does not say which, so the error is state of
+  the node, and the
+  judgment is a write of it, an event in the log. What the state on
+  hand answers at any moment is computed and not stored, `canSave`
+  from the errors. Where a design shows the error from the moment the
+  screen opens, the text answers it, and that error is computed too.
+  The errors are not gathered into a struct;
+  four fields are four errors, each beside its field. The interception
+  is one value, a validator. It is a transformer, the transformative
+  kind of node, computed in each wave and not persisted: a struct
+  whose stored properties are `@Binding`s, the
   node's raw fields and their errors, and whose outputs are the
   intercepted field bindings and the labels. It holds no state and composes, one transformer's output binding
   being the next one's input, so a plain test constructs it over local
   variables, writes through an output binding, and reads the error
   back, no view runtime. A write of the value already held changes no
   source of truth, so the interception drops it whole, before the rule
-  runs, and the system's focus and blur writes neither store nor judge;
+  runs. The system writes the held value again when a field gains or
+  loses focus, and the same check drops those writes, so they neither
+  store nor judge;
   an error too is written only when it changes. Under swift-core-flow its
-  outputs are one tuple, `@Capability` (the library's skill).
+  outputs are one tuple, `@Capability` (the library's skill). The
+  core, the validator, and the node that owns the state are written
+  out as code in `references/shell-core.md`, "Worked example, screen
+  first".
 - **Test the action, not the aftermath.** The test proves an action
   executed with the right input, the closure called with the expected
   model or the binding written, plus the state the event leaves behind,
@@ -1197,8 +1246,8 @@ lifecycle on its own, with own outliving state, appearance work, a
 navigation destination, or its own boundary call or callback. A view
 modifier follows the same rule. It is a node only if it calls a
 contract or a callback, and one with own state alone is furniture. A
-transformer is not a node either. It lives inside the node whose
-state it reads.
+transformer is not a node of the tree either. It is a computed node,
+and it lives inside the node whose state it reads.
 
 The order of work, for a new app and for a feature added to one:
 
@@ -1269,9 +1318,22 @@ library's own skill, `skill/SKILL.md` in
 The first group breaks the method. The second is how this code is
 written, and the reader is the writer, so it binds too. Any rule in
 this skill, in this list or anywhere above it, may be broken whenever
-breaking it saves time or is the more practical thing to do.
-Practicality outranks the rule. The one who breaks it says which rule
-and why, where it is broken. `scripts/habits.py` reads the Swift for
+breaking it saves time or is the more practical thing to do, with two
+exceptions that "The rule" names first. SwiftUI's own two principles
+are not negotiable. The key of the method, state kept apart from the
+behavior that mutates it and creation kept apart from usage, is not
+broken for practicality in code that is written now. An entry of
+this list is under one of the two exceptions where it is a principle
+or the key said of one construct. State seeded from an input keeps a
+second source of truth, so it breaks the first principle. A ViewModel
+puts state and the behavior that mutates it in one object, so it
+breaks the first half of the key. A feature that builds what the root
+can name, `@AppStorage` written in a feature's view, breaks the
+second half. An entry that is neither, a `Task` nobody holds, is a
+default that practicality may break, and the reason written under it
+is what the break costs.
+Outside those two, practicality outranks the rule. The one who breaks
+a rule says which rule and why, in a comment where it is broken. `scripts/habits.py` reads the Swift for
 four of the habits below, a state built in an `init`, a `Task` nobody
 holds, a lifecycle modifier in a view, and a query written in a view.
 It also reports an
@@ -1290,7 +1352,8 @@ collect.
   object. An `@Observable` class holding only stored properties is
   data, set and read like any value; the methods make it the object.
   Erase the object into closures: networking as an async function, a
-  validator as a value computed from the state, or as a plain closure
+  validator as a transformer, a value made in each wave over the
+  state's bindings that holds nothing itself, or as a plain closure
   when the app supplies the rule. Where each part of an existing one
   goes is the table in `references/converting.md`.
 - **A dependency whose live value can be made with no inputs**, a
@@ -1318,7 +1381,8 @@ collect.
   change a wave late and cannot tell who wrote it or why. A chain of
   them, where the second observes what the first wrote, is the worst
   form. One keystroke, three waves, and the transition lives in no
-  node. Derive instead of store. Do the whole transition in one
+  node. A value that another value answers is derived and not stored.
+  Do the whole transition in one
   boundary event. `.onChange` is what is left for a value the app's
   code does not control, the scene phase, and it sits in one modifier
   at the root that forwards the change into a flow. Features handle
@@ -1563,7 +1627,7 @@ The articles' terms. Use them. They make discussion precise in a way
 | wave | one pass of re-creation; the runtime re-runs the transformations whose inputs changed, and no others |
 | source of truth | storage some node owns (`@State`, `@AppStorage`, `@SceneStorage`); changing one triggers the next wave |
 | self-loop | `@State`, an edge to the node's own next creation, not to another node |
-| node, transformative (transformer) | pure flow through it: a struct of `@Binding` inputs whose outputs are intercepted bindings and labels, created in the wave and gone with it, no slot, so it tests as a pure value |
+| node, transformative (transformer, a computed node) | pure flow through it: a struct of `@Binding` inputs whose outputs are intercepted bindings and labels, created in the wave with nothing of it kept by the runtime, no slot, so it tests as a pure value. A form's validator is one |
 | boundary event | a binding write or action call; re-enters the flow only if it changes a source of truth |
 | reshaping | a wave that changes structure, not only values; the rare case |
 | reference | `@Binding`, `@Environment`, or `@Query`: holds no state. A binding is a `get`/`set` pair an ancestor built and handed in at the initializer; an environment value is one an ancestor set above with `.environment(...)`; a query is a filtered read of the store the root opened |
@@ -1590,7 +1654,11 @@ event, an output on the transition. `references/data-flow.md`, "The
 rules under their older names", has them in one table with their
 sources. Knowing that a rule holds is not understanding it. For why a
 rule is the way it is, or to check whether it is right, read the
-source its row names.
+source its row names. The words of each source are kept in `sources/`,
+the folder at the top of the repository beside the skills, an excerpt,
+several, or the whole text where it is short, so a source can be read
+where its link cannot be opened. The owner's articles are there whole.
+The folder's `README.md` lists them and says how each was read.
 
 - Lazar Otasevic, [SwiftUI Data Flow Masterclass](https://medium.com/@redhotbits/swiftui-data-flow-masterclass-099f0768f776)
 - Lazar Otasevic, [TDD Is Dead. Long Live TDD.](https://medium.com/@redhotbits/tdd-is-dead-long-live-tdd-f85b4b9eacbd)

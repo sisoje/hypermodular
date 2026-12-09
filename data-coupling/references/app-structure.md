@@ -186,7 +186,7 @@ struct AddressWrites {
   contract, so the package is `AddressFile`. Nor is it named as the
   framework it wraps. A package `Photos` that imports `Photos` names
   itself, so it is `PhotoLibrary`.
-- **Its logic is a struct over its inputs**, here `AddressWrites`
+- **Its live value is a struct over its inputs**, here `AddressWrites`
   over a directory, with each capability as a method. The contract is
   projected from the methods, and the injector builds the struct
   where it sets the contract.
@@ -199,7 +199,7 @@ struct AddressWrites {
 - **A failure is thrown.** Work that can fail makes the closure
   `throws`. A dependency does not catch its own failure to hand back a
   string or a default in a result's place. What a failure shows is the
-  node's logic, and the node cannot decide it once the failure has been
+  node's own rule, and the node cannot decide it once the failure has been
   dressed as a result.
 - **Its test target holds the one integration test of the boundary.**
   The real file is written, the real request is made, once. It proves

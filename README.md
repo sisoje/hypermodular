@@ -73,6 +73,16 @@ node answers, and no node constructs a screen of another feature. The
 state a route writes lives at the root. A node's own sheet or stack is
 its own state.
 
+## What is kept apart
+
+UI is not separated from logic here. Separating them is the OOP
+mindset, and a SwiftUI view is a node with no UI in it to separate. A
+reactive system keeps two other pairs apart, and doing so is easy.
+Creation is kept apart from usage. The root builds a source of truth
+or a dependency, and a feature receives what it uses, a fact, a
+binding, a closure. State is kept apart from the behavior that mutates
+it, because state drives the node and the behavior drives the state.
+
 ## Evidence
 
 What does a node do at its edge? One log per acceptance criterion.
@@ -130,6 +140,10 @@ a drawing of them is made from the code when someone asks for one.
   mechanics: macros for the functional-core / imperative-shell split,
   the execution log, and a hosted UI-test host that asserts it.
   Its `skill/SKILL.md` is the adoption skill, the method mechanized.
+- [`sources/`](sources/README.md),
+  the outside sources the rules are traced to, from 1955 onward, each
+  kept with its own words and not as a link alone, and the six
+  articles whole.
 - **data-coupling** (this repo, `data-coupling/`), the method: the
   order of work, the node model, lifting, the shell/core cut by hand or
   with `@Shell`, the execution log, the data coupling layer and the
