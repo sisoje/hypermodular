@@ -32,10 +32,17 @@ Lift the state out of the view, to the
 node above that can own it, as open data. Lift the mutating behavior
 out of the view too, as closures the root sets and as rules that run
 above the view. Keep the two apart, the state plain data, the behavior
-closures over it, not one object holding both. Mutating behavior is
+closures over it, not one object holding both. How they are kept
+apart has a simple answer, the binding. State lives in the runtime,
+which keeps it for the node that owns it. The behavior consumes a
+binding to it, a `get` and a `set` over a value that it does not
+hold. So the behavior is a struct with functions around bindings,
+created in a wave and not kept, a transformer. Mutating behavior is
 simple. It operates on bindings, and where it must hold a reference,
 on an `@Observable` class it mutates, in the class cases this skill
-names, a model class and a framework delegate. The word is not "logic", which
+names, a model class and a framework delegate. State that lives in a
+model class is the exception, and that class is state only, with no
+behavior that mutates it written in it. The word is not "logic", which
 names nothing precise. Do this first, before anything else in this
 skill, for every view you write.
 
@@ -116,6 +123,34 @@ same way, as a closure, and it mutates through the same bindings the
 view reads, or the same model object. Both halves arrive as values,
 construction above and capabilities below, the two meet in the
 binding, and nothing is left over that needs an object to hold it.
+
+**The binding is how the two are kept apart.** State lives in the
+runtime, which keeps it in the slot of the node that owns it. The
+behavior that mutates it consumes a binding to it. So the behavior is
+a struct with functions around bindings. It is created in a wave, and
+the runtime keeps nothing of it. It is the transformer, the second
+kind of node ("Two kinds of node", in "Model"). A binding is a `get`
+and a `set` over state that is stored elsewhere, so the behavior
+reads and writes a value that it does not hold, and the runtime still
+holds the only copy. Apple's definition of the type says the same, "A
+property wrapper type that can read and write a value owned by a
+source of truth." Apple says of it "A binding connects a property to
+a source of truth stored elsewhere, instead of storing data
+directly." An object holds state and behavior together for as long as
+it lives. Here the state stays in the runtime, and the behavior is
+created again in the next wave. State that lives in an `@Observable`
+class, a model, is the exception. That class is state only, and no
+behavior that mutates it is written in it. A framework delegate is
+the other class, and it holds no state. A closure the root sets is
+projected from a struct of the same kind, one with methods around its
+ingredient ("Layer"). The pair is used in two ways. Behavior that is
+handed a binding writes state it does not own. Behavior written into
+the `set` of a binding runs when that state is written, and a rule
+judges a field so ("A binding is an interception point", in "Model").
+Behavior cannot tell what is behind the pair, a `@State`, a setting
+in the defaults, a property of a model, or two closures a test wrote,
+so a test hands it a binding of its own. Apple's words are in
+`sources/apple-binding-documentation.md`.
 
 Separating UI from logic is the OOP mindset. A reactive system keeps
 two other pairs apart, and doing so is easy. Creation is kept apart
@@ -199,6 +234,64 @@ the view one, which is why this skill is written in SwiftUI. It fails
 on any node built from objects that own state and the behavior that
 mutates it, a ViewModel, however reactive the pipeline around them. A
 model class read as data is a value to it.
+
+**The object habit.** A reader who has learned from object-oriented
+code, a person or a model, reaches first for an object that holds a
+screen's state together with the methods that change it, a ViewModel,
+a store, a manager, a controller, a service class. That design is the
+habit and not the answer. When it is the first design that comes,
+name it as the habit, and write the state and the behavior apart, as
+this section says. The habit goes unnoticed because it is familiar.
+Rich Hickey said it of the objects of the object-oriented languages,
+which hold state and change it, "because we’re so familiar with this,
+we’re absolutely, completely blind to it." He made the case against
+an object that holds state in talks of 2009, 2011, and 2012. Each row
+below sets his words beside a habit and beside the rule of this skill
+that takes its place.
+
+| The habit | The rule here | Hickey |
+|---|---|---|
+| One object holds a screen's state and the methods that change it, under any name | State is what a node reads, and it drives the node. It is plain data that the node above owns. Behavior makes things happen. It is closures the root sets, they act on bindings, and they are kept apart from the state | "making things happen and perceiving things are completely different! They’re completely different. They shouldn’t be in the same construct." "Objects complect state, identity, and value. They mix these three things up in a way that you cannot extricate the parts." "Methods complect function and state" |
+| The state is behind `private(set)` or an accessor, so that only the object's methods reach it | State is open. What is hidden is how a thing is done | "Encapsulation is for implementation details, and information does not have implementation." |
+| A model gets methods, `book.markAsRead()` | Data carries no behavior. A model is stored properties, and what is computed from it is a pure extension in the feature | "the important thing about values is that they do not _need_ to have methods." |
+| A test calls the object, one call after another, until it is in the state to be tested | A state is constructed from literals, and the test is a comparison of two values | "If your program can only get into a particular state by a series of interactions through objects, how are you going to algorithmically drive that program to different kinds of test cases?" |
+
+"Complect" is his word, and he gives its meaning as "to braid
+together". In the rationale he wrote for his language, Clojure, his
+judgment of the whole is "Mutable stateful objects are the new
+spaghetti code", and the line after it is "Hard to understand, test,
+reason about". He does not reject every object. He leaves them "the
+very few places where they are appropriate", which he calls "more
+process oriented places". This skill keeps a class in two cases, data
+that earns one and a framework delegate, and "Layer" names them. His
+words are kept in `sources/`, in the files whose names begin with
+`hickey-`, each with the text or the talk it is from, and an excerpt
+of a talk with the time it stands at.
+
+Two things are said for the object, and each has an answer. The first
+is that this is Apple's platform, which came from UIKit, and that the
+functional programming of Wlaschin and of Hickey's Clojure is another
+world. The answer is Apple's own. Of a SwiftUI view Apple says "our
+views are not persistent objects that we update over time using
+imperative event-based code. Instead, our views are defined
+declaratively as a function of their inputs." A UIKit view was a
+persistent object, which is why an object beside it held its state
+and its behavior. A program of values and of functions of their
+inputs is what the functional literature describes. Apple pointed
+there itself in 2015, when it made its case against objects that are
+shared and changed. Of data that is not changed in place it said "If
+you go talk to someone in the functional programming community, they
+will say, yeah, we have been doing this for decades!", and then it
+gave Swift's answer, values that can be changed and are not shared.
+Those writers are not the authority here. Apple's two principles come
+first, the rules of this skill follow, and a source is an older name
+for a rule, kept to say why the rule holds and to check it. The
+second is that SwiftUI offers classes. It does, and this skill uses a
+class as data ("Layer"). `@Observable` makes the stored properties of
+a class observable, and nothing in it asks that the methods that
+change them be in the same class. Apple's words are in
+`sources/apple-2019-swiftui-essentials.md` and
+`sources/apple-2015-building-better-apps-with-value-types-in-swift.md`.
 
 ## Model: a node in a network
 
@@ -704,6 +797,24 @@ The sequence of names is the same either way.
   a fetch descriptor, and that dependency's integration test proves
   it, fetching with the descriptor from a seeded in-memory container;
   the hosted scenario still proves the core reacts to the sort state.
+- **A test follows a node as it runs, top-down.** A unit test of
+  object-oriented code tests an object. It calls a method, the method
+  involves the object's state, and the test reads the state that is
+  left. That is the static kind of test. The object is taken out of
+  the app that runs it, its state is set up by calls before the method
+  under test, and nothing keeps the object or removes it. The test
+  here is the other kind. It is written top-down, a node at a time
+  from the root, and it tests the flow, the behavior, and the
+  lifecycle. The scenario runs in the real runtime, which makes the
+  node, keeps its state, and removes it, and the log records each
+  write and each call in order while that happens. A unit test is poor
+  at lifecycle, since nothing in it keeps a node or removes one. A
+  calculation still gets a plain test, data in and data out, and so
+  does a transformer, driven by bindings over local variables. Neither
+  is an object with state of its own. The two kinds have older names, state
+  verification and behavior verification, and
+  `references/data-flow.md` gives them with their sources, in "The
+  rules under their older names".
 - **A test proves what the app wrote, not what Apple's framework
   promises.** That a saved model is on disk after the app is closed and
   opened again, that the context saves on its own, and that a query
@@ -1040,10 +1151,12 @@ Data is the abstraction.
   contract with a route and data, `navService.showDetail(bookId)`. It
   does not construct that screen, and it does not know which node
   answers. The navigation contract is a set of closures, like any
-  other contract. What a closure does is defined in the levels above
-  the node that calls it, where the navigation state it writes lives.
-  In general that state is a navigation path, owned above and bound
-  to the `NavigationStack`, and the closure appends a route to it.
+  other contract, and the root sets it as it sets every contract. What
+  a closure does is defined in the levels above the node that calls
+  it, where the navigation state it writes lives. In general that
+  state is a navigation path. The root owns it, hands it down as a
+  binding to the node that has the `NavigationStack`, and sets the
+  closure, which appends a route to it.
   The node's log holds the call and nothing of what follows it. A
   node's own sheet or stack is its own state, lifted only when
   another node must drive it. A system event a node subscribes to, a
@@ -1052,8 +1165,8 @@ Data is the abstraction.
   its own navigation state. Moving that decision out of the node,
   into a router or a service beneath it so that the view only
   displays, is the object reflex. The node is the transformation. The
-  state is lifted, and `navService` appears, when another node must
-  open the same destination, or when the event must be handled while
+  state is lifted to the root, and `navService` appears, when another
+  node must open the same destination, or when the event must be handled while
   the stack's owner is not mounted. Then the listener sits in a node
   that is mounted, and that node calls `navService`. A screen that
   shows because state changed, the login screen after the token is
@@ -1334,9 +1447,8 @@ default that practicality may break, and the reason written under it
 is what the break costs.
 Outside those two, practicality outranks the rule. The one who breaks
 a rule says which rule and why, in a comment where it is broken. `scripts/habits.py` reads the Swift for
-four of the habits below, a state built in an `init`, a `Task` nobody
-holds, a lifecycle modifier in a view, and a query written in a view.
-It also reports an
+a state built in an `init`, a `Task` nobody holds, a
+lifecycle modifier in a view, a query written in a view, an
 `@AppStorage` below the root, a closure of a contract that a node
 calls and no scenario of the node sets, and a flow the root does not
 collect.
@@ -1351,11 +1463,18 @@ collect.
   dependency changes nothing. A dependency with methods is still an
   object. An `@Observable` class holding only stored properties is
   data, set and read like any value; the methods make it the object.
+  The live value of a contract has methods too ("Layer"), and it is
+  not that object. It is a struct over an ingredient, the model
+  context or a base URL, it holds no state of a screen, and it stays
+  inside the dependency's package. What a feature is handed is the
+  closures projected from it.
   Erase the object into closures: networking as an async function, a
   validator as a transformer, a value made in each wave over the
   state's bindings that holds nothing itself, or as a plain closure
   when the app supplies the rule. Where each part of an existing one
-  goes is the table in `references/converting.md`.
+  goes is the table in `references/converting.md`. The habit behind
+  it, and Hickey's case against it, are at the end of "The rule",
+  under "The object habit".
 - **A dependency whose live value can be made with no inputs**, a
   formatter, a calendar, a pure calculation. It is a constant. Use it
   directly, not through the environment. I/O with no inputs, a file
@@ -1643,7 +1762,7 @@ The articles' terms. Use them. They make discussion precise in a way
 | wireframe you can type-check | the feature modeled against nothing: compiles, names every dependency, implements no behavior |
 | dependency rejection | data at the boundary; the core has no dependencies, values in, values out (Seemann's term, via Wlaschin) |
 | dependency parameterization | closures at the boundary; behavior handed in as a function (Wlaschin) |
-| data coupling layer | the one shared module, free of behavior: models, closure signatures, and the `EnvironmentValues` entries that propagate them |
+| data coupling layer | the one shared module, free of behavior but for a method a framework's protocol requires of a data type: models, closure signatures, and the `EnvironmentValues` entries that propagate them |
 | the consumer is the test | a boundary's implementation is judged by the feature that consumes it |
 
 ## References
@@ -1683,6 +1802,12 @@ The folder's `README.md` lists them and says how each was read.
   a command changes and returns nothing, a query returns and changes
   nothing
 - Gary Bernhardt, [Boundaries](https://www.destroyallsoftware.com/talks/boundaries)
+- Rich Hickey, [Are We There Yet?](https://www.infoq.com/presentations/Are-We-There-Yet-Rich-Hickey/)
+  (2009), [Simple Made Easy](https://www.youtube.com/watch?v=SxdOUGdseq4)
+  (2011), [The Value of Values](https://www.infoq.com/presentations/Value-Values)
+  and [Simplicity Matters](https://www.youtube.com/watch?v=rI8tNMsozo0)
+  (2012), the case against an object that holds state, set beside the
+  rules in "The object habit"
 - Apple, [Data Flow Through SwiftUI](https://developer.apple.com/videos/play/wwdc2019/226/)
   (WWDC19) and [Demystify SwiftUI](https://developer.apple.com/videos/play/wwdc2021/10022/)
   (WWDC21)

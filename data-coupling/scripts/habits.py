@@ -43,10 +43,13 @@
                                      root's. The settings dependency's
                                      injector holds the keys
 
-The first six are warnings, since a rule may be broken on purpose,
-and a run reports each one it leaves standing with the reason. The
-seventh is an error. The reading is textual. The code is written by the
-method, so its forms are few.
+The first six are warnings, and a run reports each one it leaves
+standing with the reason. Most of them are rules that may be broken on
+purpose. A state built in an init from an input is not one of those,
+since it keeps a second source of truth (F130), and the reading cannot
+tell an input from a literal, so it warns there too. The seventh is an
+error. The reading is textual. The code is written by the method, so
+its forms are few.
 
 A file is the root's by where it is and not by what it declares. It
 is the file that declares the App, or a file of a dependency's

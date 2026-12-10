@@ -72,7 +72,11 @@ someone asks for one.
    of truth the node owns or was handed, whoever holds the pen. No mock
    object is written, and effects behind a boundary are not observed. What Apple's framework
    promises is not tested, only the app's use of it. A boundary in
-   a test is a logger. Checking a node is comparing two values.
+   a test is a logger. Checking a node is comparing two values. A
+   unit test of an object calls a method and reads the state that is
+   left, which is the static kind of test. A test here follows a node
+   as it runs, top-down, its flow, its behavior, and its lifecycle,
+   and a unit test is poor at lifecycle.
 
 ## One law: depth 1, the cure for death by a thousand mocks
 
@@ -91,8 +95,20 @@ Every artifact describes one boundary, its own.
   hold a reference on an `@Observable` class it mutates, a model class
   or a framework delegate, and as rules
   that run above the view. The two are kept apart, not one object
-  holding both. "Logic" is not the word, and separating UI from logic
-  is the OOP mindset. A reactive system keeps creation apart from
+  holding both. The binding is how. State lives in the runtime, which
+  keeps it for the node that owns it. The behavior consumes a binding
+  to it, a `get` and a `set` over a value it does not hold, so the
+  behavior is a struct with functions around bindings, created in a
+  wave and not kept, a transformer. State that lives in an
+  `@Observable` class is the exception, and such a class is state
+  only. "Logic" is not the word, and separating UI from logic
+  is the OOP mindset. An object that holds a screen's state together
+  with the methods that change it is the design a reader trained on
+  objects reaches for first. It is the habit and not the answer, and
+  the skill sets Rich Hickey's case against it beside the rules ("The
+  object habit"). The same passage answers the two things said for
+  the object, that the platform came from UIKit and that SwiftUI
+  offers classes, in Apple's own words. A reactive system keeps creation apart from
   usage and state apart from mutation, and doing so is easy. Every
   ViewModel converts
   with no remainder, its state consumed as values and its behavior as
@@ -276,8 +292,9 @@ Every artifact describes one boundary, its own.
   the node's edge. A subtree is a node of its own only when it joins the app
   lifecycle on its own (own outliving state, appearance work,
   navigation destination, own boundary call or callback).
-- **The shell/core cut is implementation detail.**
-  The cut is by hand or with `@Shell`, judged per view, and
+- **How one view is cut into shell and core is a detail of the
+  node.** The principle the cut follows is functional core, imperative
+  shell. The cut is by hand or with `@Shell`, judged per view, and
   `data-coupling/references/shell-core.md` says how.
 
 ## Workflows
@@ -333,8 +350,9 @@ the order of work, what a node is, what a node may touch, the root of
 the running tree, and where one event sits in a parent's log and a
 child's, with a brief that tempts one screen built in two places.
 `comprehension-prompt-6.md` covers what is kept apart and the reason,
-the order of the rules, which of them a deadline may break, and where
-a screen's rules and its behavior go, with a brief that tempts an
+the order of the rules, which of them a deadline may break, where
+a screen's rules and its behavior go, by what the behavior reaches
+the state, and the two kinds of test, with a brief that tempts an
 object for the screen's numbers and a shortcut under a deadline. Hand
 any of them,
 verbatim and with nothing else, to a model that has not read the skill

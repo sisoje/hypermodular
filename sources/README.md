@@ -1,8 +1,9 @@
 # Sources
 
 Read this when a row of "The rules under their older names" in
-`../data-coupling/references/data-flow.md` names a source and you want its words, when you doubt
-that a source says what a row says of it, or when you add a source.
+`../data-coupling/references/data-flow.md` names a source, or a passage of a skill quotes one,
+and you want its words, when you doubt that a source says what is said
+of it, or when you add a source.
 
 A link does not note a source. A page moves or is taken down, a paper
 sits behind a subscription, and a reader who cannot open the link is
@@ -102,16 +103,23 @@ say how it was read. Then add the source to the list at the end of
 | Source | File | Read | Kept here |
 |---|---|---|---|
 | Umut Acar, Self-Adjusting Computation | [`acar-2005.md`](acar-2005.md) | the text | 2 excerpts |
+| Apple, Building Better Apps with Value Types in Swift | [`apple-2015-building-better-apps-with-value-types-in-swift.md`](apple-2015-building-better-apps-with-value-types-in-swift.md) | the text | 2 excerpts |
 | Apple, Data Flow Through SwiftUI | [`apple-2019-data-flow-through-swiftui.md`](apple-2019-data-flow-through-swiftui.md) | the text | 2 excerpts |
+| Apple, SwiftUI Essentials | [`apple-2019-swiftui-essentials.md`](apple-2019-swiftui-essentials.md) | the text | 2 excerpts |
 | Apple, Data Essentials in SwiftUI | [`apple-2020-data-essentials-in-swiftui.md`](apple-2020-data-essentials-in-swiftui.md) | the text | 1 excerpt |
 | Apple, Demystify SwiftUI | [`apple-2021-demystify-swiftui.md`](apple-2021-demystify-swiftui.md) | the text | 1 excerpt |
+| Apple, The documentation of `Binding` | [`apple-binding-documentation.md`](apple-binding-documentation.md) | the text | 2 excerpts |
+| Kent Beck, Test Desiderata | [`beck-test-desiderata.md`](beck-test-desiderata.md) | the text | 1 excerpt |
 | Gary Bernhardt, Boundaries | [`bernhardt-2012.md`](bernhardt-2012.md) | a transcript | 8 excerpts |
 | Scott Bradner, Key words for use in RFCs to Indicate Requirement Levels | [`bradner-1997.md`](bradner-1997.md) | the text | the whole text |
 | Frederick Brooks, The Mythical Man-Month | [`brooks-1975.md`](brooks-1975.md) | a scan | 1 excerpt |
 | Ian Cooper, Hustle and Flow | [`cooper-2022-hustle-and-flow.md`](cooper-2022-hustle-and-flow.md) | a transcript | 4 excerpts |
 | Ian Cooper, Succeeding at Reactive Architecture | [`cooper-2023-succeeding-at-reactive-architecture.md`](cooper-2023-succeeding-at-reactive-architecture.md) | a transcript | 5 excerpts |
+| James O Coplien, Why Most Unit Testing is Waste | [`coplien-why-most-unit-testing-is-waste.md`](coplien-why-most-unit-testing-is-waste.md) | the text | 4 excerpts |
 | Tom DeMarco, Structured Analysis and System Specification | [`demarco-1978.md`](demarco-1978.md) | fragments | 2 excerpts |
 | Frank DeRemer and Hans Kron, Programming-in-the-Large Versus Programming-in-the-Small | [`deremer-kron-1976.md`](deremer-kron-1976.md) | the abstract | 1 excerpt |
+| Kent C. Dodds, Why I Never Use Shallow Rendering | [`dodds-2018-why-i-never-use-shallow-rendering.md`](dodds-2018-why-i-never-use-shallow-rendering.md) | the text | 1 excerpt |
+| Kent C. Dodds, Testing Implementation Details | [`dodds-2020-testing-implementation-details.md`](dodds-2020-testing-implementation-details.md) | the text | 3 excerpts |
 | Conal Elliott and Paul Hudak, Functional Reactive Animation | [`elliott-hudak-1997.md`](elliott-hudak-1997.md) | a scan | 1 excerpt |
 | the Elm guide, The Elm Architecture | [`elm-the-elm-architecture.md`](elm-the-elm-architecture.md) | the text | 1 excerpt |
 | Martin Fowler, AnemicDomainModel | [`fowler-2003-anemic-domain-model.md`](fowler-2003-anemic-domain-model.md) | the text | 2 excerpts |
@@ -119,17 +127,27 @@ say how it was read. Then add the source to the list at the end of
 | Martin Fowler, CommandQuerySeparation | [`fowler-2005-command-query-separation.md`](fowler-2005-command-query-separation.md) | the text | 2 excerpts |
 | Martin Fowler, GUI Architectures | [`fowler-2006-gui-architectures.md`](fowler-2006-gui-architectures.md) | the text | 1 excerpt |
 | Martin Fowler, Separated Presentation | [`fowler-2006-separated-presentation.md`](fowler-2006-separated-presentation.md) | the text | 1 excerpt |
+| Martin Fowler, Mocks Aren't Stubs | [`fowler-2007-mocks-arent-stubs.md`](fowler-2007-mocks-arent-stubs.md) | the text | 5 excerpts |
 | David Harel, Statecharts: A Visual Formalism for Complex Systems | [`harel-1987.md`](harel-1987.md) | a scan | 1 excerpt |
 | David Harel and Amir Pnueli, On the Development of Reactive Systems | [`harel-pnueli-1985.md`](harel-pnueli-1985.md) | a scan | 1 excerpt |
 | Harlan Haskins, Warning for Retroactive Conformances of External Types | [`haskins-2022-se-0364.md`](haskins-2022-se-0364.md) | the text | 3 excerpts |
+| Rich Hickey, Are We There Yet? | [`hickey-2009-are-we-there-yet.md`](hickey-2009-are-we-there-yet.md) | a transcript | 11 excerpts |
+| Rich Hickey, Simple Made Easy | [`hickey-2011-simple-made-easy.md`](hickey-2011-simple-made-easy.md) | a transcript | 6 excerpts |
+| Rich Hickey, Simplicity Matters | [`hickey-2012-simplicity-matters.md`](hickey-2012-simplicity-matters.md) | a transcript | 2 excerpts |
+| Rich Hickey, The Value of Values | [`hickey-2012-the-value-of-values.md`](hickey-2012-the-value-of-values.md) | a transcript | 7 excerpts |
+| Rich Hickey, A History of Clojure | [`hickey-2020-a-history-of-clojure.md`](hickey-2020-a-history-of-clojure.md) | the text | 6 excerpts |
+| Rich Hickey, Rationale | [`hickey-clojure-rationale.md`](hickey-clojure-rationale.md) | the text | 1 excerpt |
+| Rich Hickey, Values and Change: Clojure's approach to Identity and State | [`hickey-values-and-change.md`](hickey-values-and-change.md) | the text | 6 excerpts |
 | Andrew Hunt and David Thomas, The Pragmatic Programmer | [`hunt-thomas-1999.md`](hunt-thomas-1999.md) | fragments | 2 excerpts |
 | Sun Microsystems, The chained exception facility of Java, the class Throwable | [`java-throwable-2002.md`](java-throwable-2002.md) | the text | 1 excerpt |
 | Gilles Kahn, The Semantics of a Simple Language for Parallel Programming | [`kahn-1974.md`](kahn-1974.md) | a scan | 3 excerpts |
 | Alan Kay, An email to Stefan Ram on the meaning of object-oriented programming | [`kay-2003.md`](kay-2003.md) | the text | 1 excerpt |
+| Erik Kuefler, edited by Tom Manshreck. The book is curated by Titus Winters, Tom Manshreck, and Hyrum Wright, Unit Testing, chapter 12 of *Software Engineering at Google* | [`kuefler-2020-unit-testing.md`](kuefler-2020-unit-testing.md) | the text | 2 excerpts |
+| Adam Martin, Entity Systems are the future of MMOG development, Part 2 | [`martin-2007.md`](martin-2007.md) | the text | 2 excerpts |
 | Robert C. Martin, Clean Code | [`martin-2008.md`](martin-2008.md) | fragments | 1 excerpt |
 | Nathan Marz and James Warren, Big Data: Principles and Best Practices of Scalable Realtime Data Systems | [`marz-warren-2015.md`](marz-warren-2015.md) | not read | nothing |
 | George Mealy, A Method for Synthesizing Sequential Circuits | [`mealy-1955.md`](mealy-1955.md) | a scan | 1 excerpt |
-| Gerard Meszaros, xUnit Test Patterns | [`meszaros-2007.md`](meszaros-2007.md) | the text | 2 excerpts |
+| Gerard Meszaros, xUnit Test Patterns | [`meszaros-2007.md`](meszaros-2007.md) | fragments | 9 excerpts |
 | Bertrand Meyer, Object-Oriented Software Construction | [`meyer-1988.md`](meyer-1988.md) | fragments | 1 excerpt |
 | Donald Michie, "Memo" Functions and Machine Learning | [`michie-1968.md`](michie-1968.md) | the abstract | 1 excerpt |
 | Yaron Minsky, Jane Street, Introducing Incremental | [`minsky-introducing-incremental.md`](minsky-introducing-incremental.md) | the text | 2 excerpts |
@@ -137,6 +155,8 @@ say how it was read. Then add the source to the list at the end of
 | Edward Moore, Gedanken-experiments on Sequential Machines | [`moore-1956.md`](moore-1956.md) | not read | nothing |
 | J. Paul Morrison, Flow-Based Programming | [`morrison-flow-based-programming.md`](morrison-flow-based-programming.md) | the text | 1 excerpt |
 | Ben Moseley and Peter Marks, Out of the Tar Pit | [`moseley-marks-2006.md`](moseley-marks-2006.md) | the text | 8 excerpts |
+| Glenford J. Myers, The Art of Software Testing | [`myers-1979.md`](myers-1979.md) | fragments | 2 excerpts |
+| Dan North, Introducing BDD | [`north-2006-introducing-bdd.md`](north-2006-introducing-bdd.md) | the text | 2 excerpts |
 | Lazar Otasevic, Don't Separate Networking From Your UI, Eliminate It From the App | [`otasevic-eliminate-networking.md`](otasevic-eliminate-networking.md) | the text | the whole text |
 | Lazar Otasevic, swift-core-flow | [`otasevic-swift-core-flow.md`](otasevic-swift-core-flow.md) | the text | 1 excerpt |
 | Lazar Otasevic, SwiftUI Data Flow Masterclass | [`otasevic-swiftui-data-flow-masterclass.md`](otasevic-swiftui-data-flow-masterclass.md) | the text | the whole text |
@@ -154,7 +174,9 @@ say how it was read. Then add the source to the list at the end of
 | Mark Seemann, CQS versus server generated IDs | [`seemann-2014-cqs-versus-server-generated-ids.md`](seemann-2014-cqs-versus-server-generated-ids.md) | the text | 2 excerpts |
 | Mark Seemann, Partial application is dependency injection | [`seemann-2017-partial-application.md`](seemann-2017-partial-application.md) | the text | 2 excerpts |
 | Mark Seemann, Impureim sandwich | [`seemann-2020-impureim-sandwich.md`](seemann-2020-impureim-sandwich.md) | the text | 2 excerpts |
+| Yehonathan Sharvit, Principles of Data-Oriented Programming | [`sharvit-2022.md`](sharvit-2022.md) | the text | 4 excerpts |
 | William Wadge and Edward Ashcroft, Lucid, the Dataflow Programming Language | [`wadge-ashcroft-1985.md`](wadge-ashcroft-1985.md) | not read | nothing |
+| Alfred North Whitehead, Process and Reality: An Essay in Cosmology | [`whitehead-1929.md`](whitehead-1929.md) | a scan | 4 excerpts |
 | Scott Wlaschin, A functional approach to authorization | [`wlaschin-2015-functional-approach-to-authorization.md`](wlaschin-2015-functional-approach-to-authorization.md) | the text | 2 excerpts |
 | Scott Wlaschin, Six approaches to dependency injection | [`wlaschin-2020-six-approaches-to-dependency-injection.md`](wlaschin-2020-six-approaches-to-dependency-injection.md) | the text | 3 excerpts |
 | Scott Wlaschin, Moving IO to the edges of your app: Functional Core, Imperative Shell | [`wlaschin-2024-moving-io-to-the-edges.md`](wlaschin-2024-moving-io-to-the-edges.md) | a transcript | 11 excerpts |

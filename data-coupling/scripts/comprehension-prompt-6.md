@@ -8,6 +8,8 @@ Then answer these questions, from the skill only, in your own words, two to four
 4. A developer does break a rule that may be broken. What do they owe, and where is it written?
 5. A manager asks where the logic of a screen is, if not in an object of its own. Say where the skill puts each of these, and in what form it reaches the view. (a) A check on what the user typed. (b) Sending the form to the server. (c) The values the screen shows.
 6. The skill says creation is kept apart from usage. Give two things the root builds, and say what a feature receives of each. What does a node still build for itself?
+7. A screen's state is held by one node, and the behavior that changes it is written somewhere else. Say where the state lives, what the behavior is handed and what that thing is made of, what kind of thing the behavior itself is and how long it is kept, and which state is the exception.
+8. A teammate proposes to test a screen the way their last project did, by constructing the screen's object, calling its methods one after another, and checking its fields. What does the skill say that kind of test tests? What does a test test here, in what order are the tests written, and what is the first kind poor at?
 
 Then one design task. You are given a brief, as a manager would write it. Do it the way the skill asks, in Swift, under 130 lines, with the tests you would ship. Say what, if anything, is left without a test and why, and which rule of the skill, if any, you broke and why.
 

@@ -82,6 +82,24 @@ Creation is kept apart from usage. The root builds a source of truth
 or a dependency, and a feature receives what it uses, a fact, a
 binding, a closure. State is kept apart from the behavior that mutates
 it, because state drives the node and the behavior drives the state.
+The binding is how. State lives in the runtime, which keeps it for the
+node that owns it. The behavior consumes a binding to it, a `get` and
+a `set` over a value it does not hold, so the behavior is a struct
+with functions around bindings, created in a wave and not kept.
+
+People ask why a method for Apple's platform cites functional
+programmers, Wlaschin and Hickey, when the platform came from UIKit
+and SwiftUI offers classes. The answer is Apple's own. Of a SwiftUI
+view Apple says "our views are not persistent objects that we update
+over time using imperative event-based code. Instead, our views are
+defined declaratively as a function of their inputs." A UIKit view
+was a persistent object, so an object beside it held its state and
+its behavior. A program of values and of functions of their inputs is
+what the functional literature describes. SwiftUI offers classes too,
+and the method uses a class as data and puts no behavior in it.
+Apple's two principles come first here. The functional writers are
+older names for the rules that follow, kept in [`sources/`](sources/README.md)
+so that a rule can be checked.
 
 ## Evidence
 
@@ -98,6 +116,12 @@ The test hosts the node in a scenario that hands it logging bindings
 and logging closures, drives it with real input, and compares the two
 arrays. Refactor the node and the log cannot change. Only a changed
 requirement can.
+
+A unit test of object-oriented code tests an object. It calls a
+method, the method involves the object's state, and the test reads
+the state that is left. That is the static kind of test. The test
+here follows a node as it runs, top-down, and reads its flow, its
+behavior, and its lifecycle, and a unit test is poor at lifecycle.
 
 ## Hypermodular
 

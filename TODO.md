@@ -168,6 +168,13 @@ F13 to F20, and F35 is ruled inside the entry of F34.
 - F132, a validator is a computed node, and the error it writes is state
   of the node.
 - F133, a swearword in a quotation is replaced by a gentle word.
+- F134, the drift review and the five prompts after F91 to F133.
+- F135, older names for state kept apart from behavior.
+- F136, Hickey's case against the object, set beside the rules.
+- F137, where Hickey says his model comes from.
+- F138, why functional sources on Apple's platform, in Apple's words.
+- F139, the binding is how state and behavior are kept apart.
+- F140, the two kinds of test, and their older names.
 - The test array, ruled.
 
 ## What a later ruling changed
@@ -4616,6 +4623,455 @@ ruling is found by reading the later entry.
     are closed, the one that said nothing was pushed and the one that
     planned to map a project with the skill F113 deleted. No entry was
     removed and no ruling was reworded.
+  - **F134, the drift review and the five prompts after F91 to F133.**
+    2026-12-10, on the owner's "ok 3 and 4 how", after the agent had
+    listed the drift review and the first five comprehension prompts as
+    not run since F90 and since F129. This entry records a run and
+    holds no ruling. The readings in it are the agent's, not the
+    owner's words.
+    The five prompts, each handed word for word to a fresh reader on
+    Sonnet at medium effort. Prompt 1 got six of six, prompt 2 six of
+    six, prompt 3 ten of ten, prompt 4 eight of eight, and prompt 5
+    eight of eight. The five designs follow the skill, with one slip.
+    The reader of prompt 5 kept the navigation paths in a node of
+    `AppCore` and set `navService` from it, and named the sentence
+    that this breaks, "nothing below it sets one". It asked whether
+    the `App` or a node builds the closure. The agent first left it,
+    as covered by F115, and the owner sent it back, "check again
+    prompt 5 then". The skill said the path is "owned above", where
+    F30 and the README say that the state a route writes lives at the
+    root. The paragraph on navigation now says that the root sets the
+    navigation contract as it sets every contract, that the root owns
+    the path and hands it down as a binding to the node that has the
+    `NavigationStack`, and that the state is lifted to the root. Two
+    fresh readers on the changed text got eight of eight, and both
+    kept the path, the load, and its task at the root and set
+    `navService` there, one in the `App` and one in a view of the app
+    target directly under it. Both listed what F113 had recorded and
+    F115 answered, that a load started through the contract sits at
+    the root, which has no scenario. Three of the first five readers
+    stopped at one sentence of "Do not", which said that `habits.py`
+    reads four of the habits below and then named three more, two of
+    which are in the same list. The sentence now names them in one
+    list, with no count.
+    The drift review, `scripts/drift-review-prompt.md`, one fresh reader
+    on Opus against the first five commits. Of 64 early ideas it
+    counted 23 kept, 15 transformed, 12 weakened, 8 lost, 5 reversed,
+    and one half kept and half lost. Its verdict is that the repo
+    matured at the core and drifted at the edges and in how it is
+    governed. Kept almost word for word are top-down by authority, a
+    log declared before the code, depth 1, data as the only coupling,
+    values set at the root, and the walk of a legacy project as a
+    review. Lost is the map with its labels, its double entry, and its
+    unbuilt leaves, which F113 removed on a measurement. Reversed are
+    a native read as something that is not a dependency (F32, F110),
+    "who fired it" as the test for a write, the wiring of a dependency
+    as a detail the method does not speak of (F124), and the place of
+    swiftui-mv-architecture. It counted 13 contradictions, where the
+    review of F90 counted 32.
+    Three of the 13 were oversights and are fixed. The vocabulary row
+    of the data coupling layer said "free of behavior" with no word of
+    the one exception F123 made. The docstring of `habits.py` said all
+    six warnings are rules that may be broken on purpose, and since
+    F130 a state seeded from an input is not one of those. `AGENTS.md`
+    called the cut of shell and core an implementation detail beside
+    the skill's sentence that every rule follows functional core,
+    imperative shell. It now says that how one view is cut is a detail
+    of the node, and names the principle.
+    Not acted on, since each is a ruling or was left for one. The
+    order of authority, with this file first. That rule 2 and depth 1
+    may be broken (F40, F130), with "permanently" standing beside it.
+    Names over values (F88). The hand-written logger's `onDelete Dune`
+    stays, since F88 removed the title only from the sentence about
+    swift-core-flow. Furniture against the callback in the rule for a
+    node, which is open under F67. `register` beside "dependencies are
+    environment values" (F122). "One node is one module" in the
+    README beside one `AppCore` package. And four sentences of the
+    skill that each say what the rules follow from, the model, the
+    three sentences, the one principle, and the order of F130, which a
+    reader of prompt 3 also listed.
+    Its restore list, for the owner. A payload that tells one record
+    from another, so that a delete of the wrong record fails a test.
+    The skill as the one source, with the rulings in force folded into
+    it and this file as history. A size budget for `SKILL.md`, which
+    is six times the size the second commit called all load-bearing.
+    Rule 2 and depth 1 among what is not broken. The agreed tree kept
+    as stub nodes that compile, so that it outlasts the conversation
+    that agreed it. And the measurements of one iOS version moved out
+    of `SKILL.md` into a reference. The review of F90 had listed the
+    first, the second, and the fourth.
+  - **F135, older names for state kept apart from behavior.**
+    2026-12-10. The owner asked first whether an article on "Separate
+    Constructing a System from Using It" is in the sources, "or we
+    have original book, its fine". The book is, *Clean Code*, with one
+    sentence of its chapter 11, and the article is not. Then: "and
+    separate state-ownership from behavior? is that anywhere in any
+    book in history? digg internet if needed".
+    Five sources were read and have files under `sources/`, which now
+    holds 91. Hickey's essay "Values and Change" on clojure.org, his
+    talk "Are We There Yet?" of 2009, and his talk "Simple Made Easy"
+    of 2011, the two talks in a transcript that marks each slide with
+    its time. Sharvit's *Data-Oriented Programming* (Manning, 2022),
+    whose first principle is "Separate code from data", with code
+    glossed as behavior. The book was not opened, and the words are
+    from two excerpts of it that the author posted. And Martin's
+    article of 2007 on entity systems, where a component has no
+    methods and the code is in systems.
+    The agent first wrote that no source says who owns the state, and
+    marked the ownership as this method's. The owner: "ok dude dont be
+    silly, hickey put it the nicest way, same as me but maybe
+    different wording". The texts bear him out. In Hickey "an identity
+    is not a state, an identity has a state", the next state is made
+    by "calling a pure function on that value to create a new value,
+    and setting that value as the new state", and "Programs are easier
+    to understand/test when functional value calculation is
+    independent of identity/value association". The talk of 2009
+    closes on "this conflation of behavior and time and identity and
+    state". So the owner of the state kept apart from the behavior is
+    Hickey's, said of an identity and a function. The row of older
+    names that begins "State is kept apart" gives him first, as the
+    same separation in other words, and the claim that the ownership
+    is this method's is withdrawn. The note on Sharvit no longer says
+    that he does not say who owns the data, which nobody had checked
+    in the book.
+    The agent's reading, not the owner's words. Read beside the skill,
+    Hickey's identity is the source of truth a node owns, his function
+    is the behavior, and his reference is the binding the behavior is
+    handed. He says it of the references of a language, and saying it
+    of a SwiftUI node, where the runtime keeps the slot, is what the
+    row still marks as this method's.
+    Found and not added, since each says that data matters more than
+    code and not that the two are kept apart. Pike's rule 5, "Data
+    dominates", and Raymond's rule of representation, both in *The Art
+    of Unix Programming*. Codd's paper of 1970 keeps programs
+    independent of how data is stored, which is a different
+    separation. The three principles of Redux are close to the Elm
+    architecture, which is already kept.
+  - **F136, Hickey's case against the object, set beside the rules.**
+    2026-12-10. The owner, after F135: "his OOP bashing is lso good,
+    we maybe need some of his work/quotes for the skills that try to
+    unlearn OOP brainwashed agents".
+    `SKILL.md` closes "The rule" with a passage headed "The object
+    habit". It names the design a reader trained on objects reaches
+    for first, an object that holds a screen's state together with the
+    methods that change it. It says that this design is the habit and
+    not the answer, and it sets Hickey's words in a table of four
+    rows. Each row is a habit, the rule of the skill that takes its
+    place, and his words. The rows are the object that holds state and
+    methods ("They shouldn’t be in the same construct.", "Objects
+    complect state, identity, and value", "Methods complect function
+    and state"), state behind an accessor ("Encapsulation is for
+    implementation details, and information does not have
+    implementation."), a model with methods ("they do not _need_ to
+    have methods"), and a test that drives an object into a state ("a
+    series of interactions through objects"). Under the table are his
+    meaning of "complect", two
+    lines of the rationale of Clojure, and his own limit, that he
+    leaves objects "the very few places where they are appropriate",
+    beside the two class cases the skill keeps.
+    `references/modules.md`, "Flow, not injection", has his words on
+    objects that are connected directly. The ViewModel entry of "Do
+    not" and the head of `references/converting.md` point to the
+    passage, `AGENTS.md` says it in two sentences, and the skill's
+    list of references names the four talks. Two rows of older names
+    say more. The row that begins "Hide a design decision" gives
+    Hickey on information, which has nothing in it to hide, and the
+    row that begins "State is kept apart" gives his words on a method.
+    Three sources were read and added, and `sources/` holds 94. They
+    are "The Value of Values" and "Simplicity Matters", two talks of
+    2012 read in transcripts that mark the time of each slide, and the
+    "Rationale" page of clojure.org. The talk of 2011 has three more
+    excerpts and the talk of 2009 has one more. A script compared each
+    of the fifteen quotations in the skill and in the reference with
+    the files of `sources/`, and all fifteen stand there word for
+    word.
+    The agent's choices, not the owner's words. Which lines are
+    quoted, where they stand, and the pairing of each habit with a
+    rule. Three things in his texts were left out of the skill. "There
+    is not one good component of using mutable objects for
+    information. It is just wrong." is in the source file only, since
+    the skill keeps a model class as data where it earns one. His
+    remedy for objects connected directly is a queue, and the skill's
+    is a closure handed in or a flow, so only his account of the cost
+    is quoted. His line on reuse is about a promise the method does
+    not speak of. The sentence on familiarity is said in the talk of
+    the complexity hidden in objects that can be changed, in the
+    object-oriented languages the talk opens with, and the skill says
+    so. In the talks of 2009 and 2012 he says that he is not out to
+    reject objects as a whole, and the passage gives his limit for
+    that reason.
+    Not touched. The README of this repo, whose section "What is kept
+    apart" has no quotation. The skill of swift-core-flow, which has
+    no passage on objects, and its README, whose list "Against
+    ViewModels" could name the talks on the owner's word.
+    Two cold readers on Sonnet at medium effort read the skill after
+    the change, one with prompt 6 and one with prompt 1. Each answered
+    all six questions correctly, and neither design holds an object.
+    The reader of prompt 6 was given a deadline and took no shortcut
+    that breaks the key. The reader of prompt 1 cited the row on state
+    behind an accessor in its first answer. That reader also noted
+    that "A dependency with methods is still an object" stands beside
+    the live value of a contract, which is a struct with methods
+    (F124). The agent's, not the owner's words. The ViewModel entry of
+    "Do not" now says how the two differ. The live value is a struct
+    over an ingredient, it holds no state of a screen, it stays inside
+    the dependency's package, and a feature is handed the closures
+    projected from it.
+    A third reader took prompt 1 after that sentence was added. It
+    answered all six questions correctly, it named the passage and the
+    table in its answer on a class with methods, and it did not raise
+    the live value.
+    The agent had first set Hickey's sentence on a method, "making
+    things happen and perceiving things are completely different!",
+    beside the rule on a closure that does or answers, in a fifth row,
+    and in that rule's row of older names. The owner, of that row:
+    "this is about separating state from behavior, state drives ui,
+    but behaviour is making things happen and need to be separate". So
+    what is perceived is the state, which drives the node, making
+    things happen is the behavior, and the sentence is the key of the
+    method in Hickey's words. It now stands first in the row on the
+    object that holds state and methods, whose rule says that state is
+    what a node reads and that behavior makes things happen. The table
+    has four rows, and among the older names the sentence is in the
+    row that begins "State is kept apart" and no longer in the row on
+    a closure. No reader was run again after this move.
+  - **F137, where Hickey says his model comes from.** 2026-12-10. The
+    owner, after F136: "but where hickey got his rules". Hickey's own
+    account was read in two texts. In the talk of 2009 he calls
+    Whitehead "the hero of the talk", gives "the biggest key insight
+    of Whitehead" as "there’s no such thing as a mutable object", and
+    says that he simplifies Whitehead and does not restate him. In "A
+    History of Clojure", his paper of 2020, he writes that the
+    references of Standard ML "were the inspiration for Clojure’s
+    state management", and that he saw them as "a great way to
+    disentangle identity from value". He writes that reading a state
+    while it is updated is the problem "faced by database
+    transactions", and he names multiversion concurrency control. His
+    rule for it is "Update should not impede observation." The problem
+    he set out from is "the overwhelming complexity inherent in
+    imperative, stateful programming", met in years of C++, Java, and
+    C#, and he names Moseley and Marks of his database.
+    Two sources were added, and `sources/` holds 96. The paper of
+    2020, read in the text layer of the author's copy as the Wayback
+    Machine keeps it, since the site refused an automated fetch. And
+    Whitehead's *Process and Reality* of 1929, four passages in the
+    text of a scan of the corrected edition of 1978. There "Actual
+    entities perish, but do not change; they are what they are", and
+    what lasts and has "adventures of change" is an enduring object.
+    The talk of 2009 has four more excerpts, the ones where Hickey
+    speaks of Whitehead. The row of older names that begins "State is
+    kept apart" says where he took the model from and links both
+    files.
+    The agent's notes, not the owner's words. Hickey names Whitehead
+    and not the book. His terms, and the sentence he quotes, "a
+    becoming of continuity", are those of *Process and Reality*, so
+    the file says that the title is inferred. The Definition of
+    Standard ML, the paper of Bernstein and Goodman on multiversion
+    concurrency control, and the book of Gray and Reuter on
+    transactions were not read. The row cites them only through
+    Hickey's words, so nothing rests on them. He also credits Okasaki
+    and Bagwell for the data structures that make a value cheap to
+    copy, and Baker for equality, which are about the means and not
+    about the rule, so they are not in the row. Read beside the
+    owner's reading under F136, "Update should not impede observation"
+    is the same pair once more, the state that is read and the
+    behavior that changes it.
+  - **F138, why functional sources on Apple's platform, in Apple's
+    words.** 2026-12-10. The owner: "some people will ask, why we
+    follow wlaschin/fp and closure/hickey... since we come from
+    uikit/apple and swiftui offers classes?". The answer is written
+    into the skill, under "The object habit", into the README, under
+    "What is kept apart", and in one sentence into `AGENTS.md`.
+    The first part of the answer is Apple's own. Of a SwiftUI view,
+    in "SwiftUI Essentials" of 2019, said to those who come from
+    UIKit: "our views are not persistent objects that we update over
+    time using imperative event-based code. Instead, our views are
+    defined declaratively as a function of their inputs." A UIKit
+    view was a persistent object, so an object beside it held its
+    state and its behavior. A program of values and of functions of
+    their inputs is what the functional literature describes. Apple
+    pointed there itself in its session of 2015 on value types. Of
+    data that is not changed in place it said "If you go talk to
+    someone in the functional programming community, they will say,
+    yeah, we have been doing this for decades!", and then it gave
+    Swift's answer, values that can be changed and are not shared.
+    The second
+    part is the order the skill already has (F130). Apple's two
+    principles come first, the rules follow, and a source is an older
+    name for a rule, kept to say why it holds and to check it, so no
+    outside writer is the authority. The third part answers that
+    SwiftUI offers classes. It does, and the skill uses a class as
+    data. `@Observable` makes the stored properties of a class
+    observable, and nothing in it asks that the methods that change
+    them be in the same class.
+    Two sources were added, and `sources/` holds 98. "SwiftUI
+    Essentials", WWDC19 session 216, read in the transcript on
+    Apple's page. And "Building Better Apps with Value Types in
+    Swift", WWDC15 session 414, read in the transcript ASCIIwwdc
+    keeps, since Apple's page for it carries none. The first row of
+    older names, "A node is a transformation", now gives Apple's
+    sentence and links the file.
+    The agent's words, not the owner's. The owner asked the question.
+    The answer is put together from his rulings (F78, F129, F130) and
+    from Apple's two sessions, and the wording in the skill and in
+    the README is the agent's, there for him to change.
+    One cold reader on Sonnet at medium effort took prompt 1 after
+    the paragraph was written, since the paragraph says that the
+    skill uses a class. It answered all six questions correctly, and
+    it called a class with `load()` and `delete(_:)` that holds the
+    array a ViewModel renamed. The sentence on what Apple said in
+    2015 was made more exact after that read, and no reader was run
+    again.
+  - **F139, the binding is how state and behavior are kept apart.**
+    2026-12-10. The owner: "do the skill offer simples answer to how
+    to separate state and behavior- i would say its bindings". The
+    skill had said that behavior operates on bindings and that the
+    two meet in the binding. It had not given the binding as the
+    answer to how. He then put it simply: "to put it simple, state
+    will live inside runtime ... the logic consumes binding, so the
+    logic is temporary a struct with functions arround binding, it is
+    the transformer node... state that lives in observable is
+    exception but its only pure state no mutationg logic is there".
+    Written into the skill's opening, into "The rule" under "The
+    binding is how the two are kept apart", into the first hard rule
+    of `AGENTS.md`, and into the README under "What is kept apart".
+    State lives in the runtime, which keeps it in the slot of the
+    node that owns it. The behavior that mutates it consumes a
+    binding to it, so the behavior is a struct with functions around
+    bindings, created in a wave and not kept, the transformer of "Two
+    kinds of node". State that lives in an `@Observable` class is the
+    exception, and such a class is state only.
+    Apple's definition of `Binding` stands beside it and is kept as a
+    source, read in Apple's documentation: "A property wrapper type
+    that can read and write a value owned by a source of truth." and
+    "A binding connects a property to a source of truth stored
+    elsewhere, instead of storing data directly." The row of older
+    names for the key links the file.
+    His article on networking had said it of its executor, whose
+    dependencies are bindings, pairs of `get` and `set` closures that
+    point at storage the app owns
+    (`sources/otasevic-eliminate-networking.md`, "Every write is an
+    interception point").
+    The agent's words, not the owner's. That a closure the root sets
+    is projected from a struct of the same kind, one with methods
+    around its ingredient (F124). That the pair is used in two ways,
+    handed to behavior and written as the `set` a rule runs in. That
+    behavior cannot tell what is behind the pair. The skill says
+    "behavior" where he wrote "logic", since it holds that "logic" is
+    not the word (F62).
+    The sixth comprehension prompt has a seventh question for it.
+  - **F140, the two kinds of test, and their older names.**
+    2026-12-10. The owner: "also about testing one idea i had is that
+    in the past in oop unit tests do the static kind of testing, they
+    test methods and those involve state, they test objects... but
+    here in my approach we topdown test the flow and behavior and
+    lifecycle, where unit tests are poor at lifecycle testing". He
+    said that Hickey had stated something that reminded him of it,
+    and named the row of "The object habit" that gave him the idea,
+    the one with Hickey's question about a state that a program
+    reaches only by a series of interactions through objects. Then:
+    "digg internet for possible matches and references to my ideas
+    about testing" and "be sure to verify and prove with book
+    excerpts".
+    The idea is written into the skill as a bullet of "Test", "A test
+    follows a node as it runs, top-down", into rule 3 of `AGENTS.md`,
+    and into the README under "Evidence". A unit test of
+    object-oriented code tests an object. It calls a method, the
+    method involves the object's state, and the test reads the state
+    that is left, which is the static kind of test. A test here is
+    written top-down and tests the flow, the behavior, and the
+    lifecycle, and a unit test is poor at lifecycle. A calculation
+    still gets a plain test.
+    What was found. Each was read in its text, and each is kept in
+    `sources/` with excerpts cut from that text by script, so
+    `sources/` holds 107.
+    Meszaros, *xUnit Test Patterns* (2007), has the two kinds by
+    name. State verification: "We inspect the state of the system
+    under test (SUT) after it has been exercised and compare it to
+    the expected state.", done by "invoking the methods of interest",
+    and it "comes pretty naturally when we are building the software
+    inside out". Behavior verification: "We capture the indirect
+    outputs of the SUT as they occur and compare them to the expected
+    behavior.", which goes with code written "outside-in", the client
+    before what it depends on, and whose objection is "a lot of Test
+    Doubles". Read on the book's site, which holds the text before
+    publication, and the two summary sentences were also found in a
+    scan of the printed book.
+    Fowler, "Mocks Aren't Stubs" (2007), names the same pair for
+    object-oriented tests, state verification "by examining the state
+    of the SUT and its collaborators after the method was exercised",
+    and calls the other style outside-in, the UI first.
+    Coplien, "Why Most Unit Testing is Waste", gives the history. A
+    FORTRAN function was tested as a function. Once the unit of
+    design was an object, "the unit of functional test is a method",
+    "Mocks provided the context of the environmental state", and test
+    environments came "to poise each object in the right state in
+    preparation for the test". He keeps a unit test for an algorithm
+    that has an oracle of its own.
+    Hickey, "The Value of Values" (2012), at 22:35 and 24:00, says it
+    of places. A place "must establish matching 'state' first" and is
+    driven "through the operational interface instead of with data".
+    Two excerpts were added to the file that already held his
+    question.
+    Kuefler, the chapter on unit testing of *Software Engineering at
+    Google* (2020): "rather than writing a test for each method,
+    write a test for each behavior".
+    North, "Introducing BDD" (2006), puts the word behaviour in place
+    of the word test and writes an acceptance criterion as a
+    scenario, a given, an event, and outcomes.
+    Myers, *The Art of Software Testing* (1979), has the order by
+    name: "Top-down testing and top-down development are synonyms".
+    The book is not read. Its two sentences were confirmed phrase by
+    phrase with a search inside the Internet Archive's scan.
+    For lifecycle, Dodds, "Why I Never Use Shallow Rendering" (2018),
+    says of a test that only calls a React component's render method
+    that "it doesn't run lifecycle methods", and his "Testing
+    Implementation Details" calls a test that reaches a component's
+    instance and state a test of implementation details.
+    Beck, "Test Desiderata", asks that a test be behavioral and
+    structure-insensitive, which is the older name of the rule that
+    a refactoring does not change the log.
+    Three rows of older names were added to `data-flow.md` for them,
+    the two kinds of test, a node constructed outside the runtime,
+    and the log under refactoring. A script checked 34 phrases of
+    those rows and of the binding passage against the source files,
+    and all 34 stand in them.
+    Looked at and not kept. Android's guide to testing activities
+    says that lifecycle events are tested by driving the real
+    activity, and says nothing of unit tests. A thread on the Swift
+    Forums has a member's sentence that `@State` does not update
+    outside a view hierarchy, and a forum member is not an authority.
+    A course's notes on Myers's chapter are second hand. Not read.
+    Freeman and Pryce's book, already noted without a text, and Perry
+    and Kaiser's paper of 1990 on testing object-oriented programs,
+    which Coplien names.
+    The agent's words, not the owner's. The wording in the skill, the
+    pairing of each source with a part of his idea, and the three
+    rows. None of the sources says the whole of it, and two of them
+    do not take his side. Meszaros leaves open which kind is better,
+    "The jury is still out". Fowler stays with the first kind, "I've
+    always been a old fashioned classic TDDer", and his objection to
+    the second is "coupling tests to implementation". The owner holds
+    the second. The method's answer to that objection is already in
+    the skill. The log holds only what crosses a node's edge, which
+    is its contract, so a refactoring does not change it. That a UI
+    test of one core is the unit test, and that it is the test that
+    reaches the lifecycle, are this method's.
+    The sixth comprehension prompt has an eighth question for it.
+    One cold reader on Sonnet at medium effort took the prompt with
+    its two new questions. It answered all eight, and its design held
+    the state in the node, the tip's rules in a transformer over
+    bindings, and plain tests over local variables, with no object
+    and no rule broken. One answer showed a sentence of the agent's
+    to be wrong. The opening had said that state in "such a class" is
+    the exception, right after naming a model class and a framework
+    delegate, and the reader took the delegate for a class of state.
+    The sentence now says a model class, and "The rule" says that a
+    delegate holds no state. The reader also found the opening long
+    with the binding said twice, and thought a quick reader could
+    take plain tests as discouraged, so the new bullet now names the
+    transformer's plain test beside the calculation's. No reader was
+    run again after these three fixes.
   - **The test array**, ruled: the whole log, one equality, so an
     unnamed call fails; where the requirement names no order the test
     sorts those entries into one fixed order before comparing (F31);

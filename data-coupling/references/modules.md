@@ -388,6 +388,11 @@ Dependency injection is an OOP patch. Objects fuse state and behavior,
 so before anything can run an object graph must be assembled with
 constructors, containers, and resolvers. That graph is invisible,
 global, and frozen at assembly time, and every screen depends on it.
+Rich Hickey names what the direct connection costs. Of "systems with
+directly connected objects" he says "if thing A calls thing B, you
+just complected it", since "A has to know where B is in order to call
+B" ([Simple Made Easy](../../sources/hickey-2011-simple-made-easy.md),
+at 54:40).
 
 Here there is no object graph, so there is nothing to inject into. A
 capability is a value, and it travels the same reactive dataflow graph

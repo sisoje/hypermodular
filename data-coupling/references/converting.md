@@ -9,6 +9,9 @@ node, are the worklist.
 Read this when a ViewModel, a store, a coordinator, a reducer, or a
 dependency container is in front of you and the task is to bring the
 screen it serves under the method, or to add a feature beside it.
+`SKILL.md` names the habit behind them at the end of "The rule", under
+"The object habit", and sets Rich Hickey's case against it beside the
+rules.
 
 ## The walk
 
