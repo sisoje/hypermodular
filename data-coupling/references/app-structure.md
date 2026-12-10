@@ -13,16 +13,16 @@ AddressForm/
   Packages/
     DataCoupling/
       Package.swift
-      Sources/                       the layer: Models/ Values/ Enums/ Services/
+      DataCoupling/                  the layer: Models/ Values/ Enums/ Services/
     AppCore/
       Package.swift
-      Sources/                       the nodes, their cores, transformers, and rules
-      Tests/                         plain tests of calculations and transformers
+      AppCore/                       the nodes, their cores, transformers, and rules
+      AppCoreTests/                  plain tests of calculations and transformers
     Dependencies/
       AddressFile/                   one package per dependency that does I/O
         Package.swift
-        Sources/AddressFile.swift
-        Tests/                       the one integration test of its boundary
+        AddressFile/AddressFile.swift
+        AddressFileTests/            the one integration test of its boundary
   App/
     generate.sh                      the script that writes the Xcode project
     AddressForm.xcodeproj/           its output, one JSON file, committed
@@ -41,10 +41,11 @@ which makes it the app's core, and the app target, the one place that
 builds the live values, is its shell. The Xcode
 project is written into `App/` by the script beside it, and both are
 committed. Every package is a folder under `Packages/`, and every
-dependency is a folder under `Packages/Dependencies/`. A package's
-files are in two folders, `Sources` and `Tests`, and no folder under
-them repeats the package's name. A file's path names its package
-once, `Packages/AppCore/Sources/AddressScreen.swift`. No map of the
+dependency is a folder under `Packages/Dependencies/`. A package has
+one folder per target, beside its manifest and named as the target,
+`AppCore` and `AppCoreTests`. There is no `Sources` and no `Tests`
+folder above them. A file is at
+`Packages/AppCore/AppCore/AddressScreen.swift`. No map of the
 app is kept. The tree and the dependencies are read off the code.
 
 ## Who sees whom
@@ -68,10 +69,10 @@ The layer depends on swift-core-flow and re-exports it. `AppCore`
 re-exports the layer. Each is one file of one line.
 
 ```swift
-// Packages/DataCoupling/Sources/Exports.swift
+// Packages/DataCoupling/DataCoupling/Exports.swift
 @_exported import CoreFlow
 
-// Packages/AppCore/Sources/Exports.swift
+// Packages/AppCore/AppCore/Exports.swift
 @_exported import DataCoupling
 ```
 
@@ -107,20 +108,20 @@ let package = Package(
         .target(
             name: "AddressFile",
             dependencies: [.product(name: "DataCoupling", package: "DataCoupling")],
-            path: "Sources"),
+            path: "AddressFile"),
         .testTarget(
             name: "AddressFileTests",
             dependencies: ["AddressFile"],
-            path: "Tests"),
+            path: "AddressFileTests"),
     ],
     swiftLanguageModes: [.v6]
 )
 ```
 
-A package has one library target, and each target names its folder,
-`path: "Sources"` and `path: "Tests"`. Without the two lines SwiftPM
-looks for `Sources/AddressFile/` and `Tests/AddressFileTests/`, a
-folder named as the package inside the package.
+A package has one library target and one test target, and each
+names its folder, `path: "AddressFile"` and `path: "AddressFileTests"`.
+Without the two lines SwiftPM looks for `Sources/AddressFile/` and
+`Tests/AddressFileTests/`, one folder deeper.
 
 `DataCoupling` lists swift-core-flow and nothing else. `AppCore` lists
 `DataCoupling` and has an `AppCoreTests` target. The layer's two lines
@@ -145,7 +146,7 @@ entity's query reads one of its contracts, it also exposes `register`
 for `App.init` (the app-intents skill). It exposes nothing else.
 
 ```swift
-// Packages/Dependencies/AddressFile/Sources/AddressFile.swift
+// Packages/Dependencies/AddressFile/AddressFile/AddressFile.swift
 import DataCoupling
 import Foundation
 import SwiftUI
@@ -312,7 +313,7 @@ brief or the machine gives.
   is among those it reads. It skips build folders, `.build`,
   `DerivedData`, `SourcePackages`.
 - **Plain tests** of pure calculations and transformers are in
-  `AppCore/Tests/`, run with `swift test`. No view runtime. The
+  `AppCore/AppCoreTests/`, run with `swift test`. No view runtime. The
   package builds for the Mac to run them, so a modifier that exists
   only on iOS sits behind `#if os(iOS)`.
 - **The boundary's integration test** is in the dependency's own
@@ -350,8 +351,8 @@ brief or the machine gives.
       I/O dependency under `Packages/Dependencies/`.
 - [ ] The layer re-exports swift-core-flow, and `AppCore` re-exports
       the layer. No feature file imports either by name.
-- [ ] Each manifest points its target at `Sources` and its test
-      target at `Tests`, and no folder repeats the package's name.
+- [ ] Each manifest points each target at the folder named as the
+      target, beside the manifest, with no `Sources` or `Tests` above.
 - [ ] No dependency's manifest lists `AppCore` or another dependency.
 - [ ] Each dependency's public surface is its `inject` function, and
       a `register` function where an App Intent or an entity's query

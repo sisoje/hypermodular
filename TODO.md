@@ -159,8 +159,8 @@ F13 to F20, and F35 is ruled inside the entry of F34.
   reads three habits more closely, a sheet's dismissal is written more
   than once, and an edit over an optional value is an optional of it.
 - F127, no package sets the main-actor default.
-- F128, a package's files are in `Sources` and `Tests`, and no folder
-  repeats its name.
+- F128, a package has one folder per target beside its manifest, and
+  no `Sources` or `Tests` folder.
 - F129, what is kept apart, and the reason.
 - F130, the rules have an order, and two things are not broken for
   practicality.
@@ -4232,8 +4232,9 @@ ruling is found by reading the later entry.
     two sentences on it in `modules.md` no longer say that it is on
     the main actor. The garden and the address list were built and
     tested as packages and not run as apps.
-  - **F128, a package's files are in `Sources` and `Tests`, and no
-    folder repeats its name.** 2026-12-09. The owner, on the packages
+  - **F128, a package has one folder per target beside its manifest,
+    and no `Sources` or `Tests` folder.** 2026-12-09, changed
+    2026-12-10. The owner, on the packages
     of an app as Xcode shows them: "these local packages have sources
     and tests but in sources again folder name... its weird
     structure... its hard to navigate from xcode, what you suggest?".
@@ -4253,6 +4254,15 @@ ruling is found by reading the later entry.
     test` built and passed in the two packages that have tests, on
     Swift 6.4.4.
     Not measured. How Xcode's navigator draws it.
+    Changed on 2026-12-10. The owner: "we want to have folders per
+    target but eliminate sources and tests top dirs and put dirs
+    directly on package level", and that F128 itself is to be changed.
+    A package's folders are its targets, beside `Package.swift` and
+    named as the targets, and the manifest points each target at its
+    folder, `path: "AddressFile"` and `path: "AddressFileTests"`. A
+    file is at `Packages/AppCore/AppCore/AddressScreen.swift`. The
+    measurement above was of the first form, and the second was not
+    built.
   - **F129, what is kept apart, and the reason.** 2026-12-09. The
     owner asked whether the repo says something about separating UI
     and logic, which he called the OOP mindset, and went on: "in

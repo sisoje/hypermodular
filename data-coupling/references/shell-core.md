@@ -408,7 +408,7 @@ The contract, in the layer. `@LazyQueries` writes its initializer and
 `defaultQueries`, which the entry defaults to:
 
 ```swift
-// Packages/DataCoupling/Sources/Services/QueryService.swift
+// Packages/DataCoupling/DataCoupling/Services/QueryService.swift
 import SwiftData
 import SwiftUI
 
@@ -450,7 +450,7 @@ member, a closure with the member's arguments that returns the
 `Query`, and here that closure builds the `Query` over the descriptor:
 
 ```swift
-// Packages/Dependencies/BookStore/Sources/BookStore.swift
+// Packages/Dependencies/BookStore/BookStore/BookStore.swift
 struct BookStoreInjector: ViewModifier {
     /// The store, or why it did not open.
     @State private var opened: Result<ModelContainer, any Error> = Result { try ModelContainer(for: Book.self) }
