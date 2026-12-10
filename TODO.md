@@ -175,6 +175,8 @@ F13 to F20, and F35 is ruled inside the entry of F34.
 - F138, why functional sources on Apple's platform, in Apple's words.
 - F139, the binding is how state and behavior are kept apart.
 - F140, the two kinds of test, and their older names.
+- F141, only a data flow can support the method, and what a server has
+  of one.
 - The test array, ruled.
 
 ## What a later ruling changed
@@ -5072,6 +5074,108 @@ ruling is found by reading the later entry.
     take plain tests as discouraged, so the new bullet now names the
     transformer's plain test beside the calculation's. No reader was
     run again after these three fixes.
+  - **F141, only a data flow can support the method, and what a server
+    has of one.**
+    2026-12-10. The owner asked in passing, "all these techniques, are
+    they applicable to backend?", and then "which backend tech can
+    support this? and which can not? which language and frameworks". The
+    agent answered that most of them carry over, and it listed
+    frameworks in which a server calls a function once for each request.
+    The owner: "but dude swiftui is reactive, data flow only can support
+    this, and waves of creation happen when node is dirty ... dude you
+    seem to be wrong". On where the findings go he said "write in todo
+    maybe" and "maybe keep in this repo for future work on backend". So
+    this entry is the record, and no skill is changed by it. The skills
+    stay in SwiftUI.
+    His ruling. SwiftUI is reactive, and only a data flow can support
+    the method. A wave of creation happens when a node is dirty, which
+    the skill calls invalidated, and a runtime is what makes the wave.
+    The skill already defines SwiftUI as "a reactive dataflow system of
+    dependency nodes", and `data-flow.md` has the row "The network is
+    reactive, so the nodes do not have to be".
+    What was wrong in the first answer. It mapped a node to a function
+    that a server calls once for a request. It kept the transformation
+    and dropped the network. Nothing keeps state for such a function,
+    nothing records what it read, and nothing runs it again when that
+    changes. Cutting it into a pure decision and the calls around it is
+    functional core, imperative shell, which is one source of the method
+    and not the method. The rules that are plain code hold there as
+    anywhere, a contract as a struct of closures, values set at one
+    root, a logger in place of a boundary in a test, a write that
+    returns nothing. The cause was that the agent searched `sources/`
+    for words about servers and read Seemann and Wlaschin. It did not
+    read the sources on data flow, Morrison, Kahn, and Cooper's two
+    talks.
+    What follows is the agent's reading and not the owner's words. The
+    question for a server is what its runtime does. Three things make
+    the scheme. The runtime keeps the state, it records what a function
+    read, and it runs the function again when that has changed.
+    What was read. Eleven texts, each fetched on 2026-12-10 and cut by
+    script, kept under `sources/backend/` with a `README.md`. They are
+    sources of this finding and of no rule, so they have a folder of
+    their own, and the index of `sources/` does not list them. Ten are
+    the documentation of a server technology, and the sorting of the ten
+    is the agent's and is no claim of any of them.
+    The runtime keeps the state, records what a function read, and runs
+    it again. Convex, in its queries: "Convex tracks the dependencies to
+    your query functions, including database changes, and triggers the
+    subscription in the client libraries." Skip, in its mappers: "Skip
+    tracks dependencies in a computation graph", and "mappers must be
+    deterministic and side-effect free, so that the reactive runtime can
+    re-execute them as needed". Jane Street's Incremental, a library
+    used inside a program: "A node should be recomputed if it is both
+    necessary and stale." Phoenix LiveView, which draws a screen from
+    the server: "Any time a stateful view changes or updates its socket
+    assigns, it is automatically re-rendered and the updates are pushed
+    to the client." These four are the closest. A query of Convex is
+    still one node that creates no child, and LiveView is user interface
+    again.
+    The runtime keeps a derived view up to date by applying each change
+    to the result. Materialize "updates results as data is written,
+    instead of recomputing them on every read". In Rama "A topology is a
+    dataflow-based distributed computation", and a reactive query is
+    sent "the minimal "diff" encapsulating the change". Nothing is made
+    again there, and no code of the reader's is run a second time.
+    The runtime passes records through a fixed graph of processes. In
+    Kafka Streams "a processor topology is a graph of stream processors
+    (nodes) that are connected by streams (edges)". Flink's applications
+    "are composed of streaming dataflows that may be transformed by
+    user-defined operators". NiFi's "fundamental design concepts closely
+    relate to the main ideas of Flow Based Programming", and "Node-RED
+    is a flow-based programming tool". Records flow and state does not.
+    No node is invalidated, and a process runs on and may keep state of
+    its own, as the row on Kahn says of a Kahn process.
+    The runtime calls a function once for each request. That is a
+    request handler, in any language and any framework, and it has none
+    of the scheme.
+    Three of the texts hold more. Convex keeps three kinds of function
+    apart. A query is deterministic, and queries "cannot fetch from
+    third party APIs". A mutation reads and writes through `db`, and
+    "Mutations run transactionally." An action calls a third party and
+    reaches the database "indirectly by calling queries and mutations".
+    Read by the method they are a node, a behavior over state it does
+    not hold, and a boundary. Flink hands a function a handle to the
+    state it keeps for the key of the current record. The value is "set
+    using update(T) and retrieved using T value()", and "these state
+    objects are only used for interfacing with state", which is what a
+    binding is. Incremental's `bind` calls its function again when the
+    function's input changes, "which will construct a new DAG", and "the
+    old [t3] will be invalidated". That is the nearest thing outside
+    SwiftUI to a wave of creation. The library is the one that "Where
+    the model came from" names with Acar, in
+    `sources/minsky-introducing-incremental.md`.
+    The eleventh text makes the case for a server. Kleppmann, "Turning
+    the database inside-out with Apache Samza" (2015), builds views that
+    are "derived from the data in the log", has each new event update
+    them, and says "the server can push any changes to the client". He
+    sets beside it the user interface "that can be updated from a
+    stream", naming React and Elm, and he calls "database-driven backend
+    services" "the weakest link in this entire data transformation
+    pipeline". Of request and response: "There’s generally no provision
+    for an ongoing stream of responses."
+    Not done. Nothing was built or measured on a server. No skill, no
+    prompt, and no row of the older names was changed, and `sources/`
+    itself still holds 107.
   - **The test array**, ruled: the whole log, one equality, so an
     unnamed call fails; where the requirement names no order the test
     sorts those entries into one fixed order before comparing (F31);

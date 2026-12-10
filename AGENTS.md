@@ -35,7 +35,10 @@ the method, an intent as data the system fills and runs, declared at
 the data level (F122, F123, F124). `sources/` keeps the outside
 sources of the method, of the owner's articles, and of the README of
 swift-core-flow, each with its own words, and the owner's six
-articles whole, for checking a rule and improving it (F131). It is beside the skills and not inside one, since
+articles whole, for checking a rule and improving it (F131). Its
+folder `backend/` keeps eleven texts on what a server technology has
+of the runtime the method needs, read for F141 and kept for future
+work on a backend. They are sources of no rule. It is beside the skills and not inside one, since
 hypermodular is how the apps are made and the sources are for the
 whole of it. There is no
 build step. The
